@@ -1,0 +1,140 @@
+# 13. Репозиторий
+
+## Назначение
+
+Этот файл задаёт устройство монорепозитория, точки входа пакета, правила зависимостей между модулями и набор инструментов.
+
+## Структура
+
+```
+packages/
+  core/                       — пакет npm `lilideck`
+    src/
+      index.ts                — точка входа `lilideck`
+      schema/                 — схемы Zod общих типов: колода, слайд, текст, цвет
+      features/
+        index.ts              — реестр схем и проекций outline
+        shape/  image/  table/  chart/
+                              — schema.ts, import.ts, export.ts, render.ts, outline.ts, fixtures/
+      assets/                 — ворота, обходчики PNG, JPEG, GIF, хранилище в памяти
+      diagnostics/            — Result, Diagnostic, реестр кодов
+      internal/
+        zip/                  — чтение по центральному каталогу, запись
+        xml/                  — модель узла, чтение через sax, писатель
+        inline_markdown/      — разбор и сериализация
+        units.ts              — пересчёт единиц
+      validate.ts  normalize.ts  outline.ts
+      import/                 — точка входа `lilideck/import`
+      export/                 — точка входа `lilideck/export`
+      render/                 — точка входа `lilideck/render`
+      semantic/               — точка входа `lilideck/semantic`
+      bundle/                 — точка входа `lilideck/bundle`
+    schema/                   — сгенерированные JSON Schema
+apps/
+  preview/                    — приложение предпросмотра, не публикуется
+tools/
+  visual/                     — обвязка LibreOffice в Docker, не публикуется
+docs/
+  spec/                       — эта спецификация
+```
+
+Имена папок — в `snake_case`. Весь код — на TypeScript, файлов `.js` в исходниках нет.
+
+## Точки входа
+
+Один пакет `lilideck`; лишний код отсекается точками входа. Связь версии пакета с версией формата задана в [09-extensibility.md](09-extensibility.md#развитие-формата): до 1.0 они совпадают, после 1.0 независимы.
+
+| Точка входа | Что экспортирует | Зависимости времени выполнения |
+|---|---|---|
+| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `createMemoryAssetStore`, типы диагностик | `zod` |
+| `lilideck/import` | `importPptx` | `zod`, `fflate`, `sax` |
+| `lilideck/export` | `exportPptx` | `zod`, `fflate` |
+| `lilideck/render` | `renderSlide` | `zod` |
+| `lilideck/semantic` | `apply`, `validateTemplate`, `defaultTemplate`, типы операций и шаблона, `TextMeasurer` | `zod` |
+| `lilideck/bundle` | `packBundle`, `unpackBundle` | `zod`, `fflate` |
+| `lilideck/schema/*.json` | JSON Schema: `deck-1.0.json`, `ops-1.0.json`, `template-1.0.json` | нет |
+
+Каждая точка входа экспортирует и типы своих параметров и результатов: `ImportOptions`, `ImportLimits`, `ExportOptions`, `RenderOptions`, `AssetGateOptions` и так далее.
+
+Пакет — только ESM. В `package.json`: `"type": "module"`, `"sideEffects": false`, карта `exports` с типами для каждой точки входа, `"engines": { "node": ">=22" }`.
+
+## Правила зависимостей
+
+| Модуль | Может импортировать |
+|---|---|
+| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts` | только модули корня |
+| `import/` | корень, `internal/zip`, `internal/xml`, `features/*/import.ts` |
+| `export/` | корень, `internal/zip`, `internal/xml`, `features/*/export.ts` |
+| `render/` | корень, `features/*/render.ts` |
+| `semantic/` | корень |
+| `bundle/` | корень, `internal/zip` |
+
+- `import/`, `export/`, `render/`, `semantic/` и `bundle/` не импортируют друг друга.
+- Части одной фичи не импортируют друг друга, кроме `schema.ts`.
+- `fflate` импортируется только из `internal/zip`, `sax` — только из `internal/xml`. Так библиотеку можно заменить, не трогая остальной код.
+- Из `fflate` используются только потоки deflate и inflate. Функции `unzip`, `unzipSync`, `zip`, `zipSync` запрещены, см. [08-security.md](08-security.md#цепочка-поставки).
+- Правила проверяет линтер; нарушение проваливает CI.
+
+## Изоморфность
+
+- В `packages/core/src` запрещены импорты модулей Node (`node:*`, `fs`, `path`, `buffer`, `stream` и другие) и глобальные объекты `Buffer` и `process`. Проверяет линтер.
+- Двоичные данные — только `Uint8Array`. Хеш — через Web Crypto. Текст — через `TextEncoder` и `TextDecoder`.
+- Поддерживаются Node 22 и новее, две последние версии Chrome, Firefox и Safari, Web Workers.
+- `sax` распространяется как модуль CommonJS с необязательной зависимостью от потоков Node. Сборка ДОЛЖНА включать его в пакет так, чтобы точка входа `lilideck/import` работала в браузере без полифилов; это проверяется тестом в браузере на собранном пакете.
+
+## Зависимости
+
+| Пакет | Назначение | Версия |
+|---|---|---|
+| `zod` | схемы, проверка, генерация JSON Schema | Zod 4, точная версия |
+| `fflate` | поток deflate при чтении и записи zip | точная версия не ниже 0.8.3 |
+| `sax` | чтение XML | точная версия, на 3 декабря 2026 последняя — 1.6.1 |
+
+Версии зависимостей времени выполнения записываются в `package.json` без диапазонов. Новая зависимость времени выполнения добавляется только решением, записанным в [decisions.md](decisions.md).
+
+## Инструменты
+
+| Задача | Инструмент |
+|---|---|
+| рабочие пространства | pnpm |
+| язык | TypeScript в строгом режиме, включая `noUncheckedIndexedAccess` и `exactOptionalPropertyTypes` |
+| тесты | Vitest, включая браузерный режим |
+| сборка ядра | tsdown: отдельный файл и файл типов на каждую точку входа |
+| линтер и форматирование | ESLint и Prettier |
+| версии и журнал изменений | changesets |
+| CI | GitHub Actions |
+| приложение | SvelteKit, Svelte 5 |
+
+### Команды
+
+| Команда | Действие |
+|---|---|
+| `pnpm build` | сборка ядра и приложения |
+| `pnpm test` | тесты в Node |
+| `pnpm test:browser` | тесты в браузере |
+| `pnpm test:visual` | визуальная регрессия в Docker |
+| `pnpm test:fuzz` | фаззинг; бюджет времени задаётся параметром |
+| `pnpm lint` | линтер и проверка форматирования |
+| `pnpm typecheck` | проверка типов |
+| `pnpm check:features` | полнота фич, см. [09-extensibility.md](09-extensibility.md#проверка-полноты) |
+| `pnpm check:diagnostics` | сверка реестра кодов с [10-diagnostics.md](10-diagnostics.md) |
+| `pnpm gen:schema` | генерация JSON Schema из схем Zod |
+| `pnpm dev` | запуск приложения предпросмотра |
+
+Сгенерированные JSON Schema хранятся в репозитории. CI проваливается, если повторная генерация даёт отличие.
+
+## Соглашения по коду
+
+- Идентификаторы, комментарии, сообщения коммитов и тексты диагностик — на английском.
+- Публичные функции ядра — чистые или явно асинхронные; глобального изменяемого состояния нет.
+- Публичные функции не бросают исключений из-за входных данных, см. [10-diagnostics.md](10-diagnostics.md#правила).
+- Типы выводятся из схем Zod; рукописный тип, дублирующий схему, не заводится.
+- Каждое изменение формата или публичного API сопровождается записью changeset и, если нужно, правкой спецификации в том же запросе на слияние.
+
+## Критерии приёмки
+
+- `pnpm install && pnpm build && pnpm test` проходит на чистой копии репозитория.
+- Собранный пакет импортируется в Node 22 и в браузере через каждую точку входа.
+- Сборка, использующая только `lilideck`, не содержит кода `fflate` и `sax`.
+- Линтер отклоняет импорт модуля Node в ядре и импорт между точками входа.
+- Повторная генерация JSON Schema не меняет файлов в репозитории.
