@@ -1,0 +1,644 @@
+{
+  "version": "0.1",
+  "size": {
+    "w": 960,
+    "h": 540
+  },
+  "assets": {
+    "f5e667b51ff7b081b7439e0069da19ee": {
+      "type": "image/png",
+      "bytes": 60743,
+      "width": 600,
+      "height": 400
+    }
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "layout": "title",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 540,
+          "fill": {
+            "color": "#2563EB"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 150,
+          "w": 864,
+          "h": 140,
+          "slot": "title",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Итоги 2026 года",
+                    "font": "Arial",
+                    "size": 44,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "valign": "bottom"
+          },
+          "role": "title"
+        },
+        {
+          "id": "e3",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 302,
+          "w": 864,
+          "h": 60,
+          "slot": "subtitle",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Отдел продаж · Москва, декабрь 2026",
+                    "font": "Arial",
+                    "size": 22,
+                    "color": "#52606D"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Поприветствовать зал и назвать три главные цифры года."
+    },
+    {
+      "id": "s2",
+      "layout": "section",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e4",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 540,
+          "fill": {
+            "color": "#2563EB"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 190,
+          "w": 864,
+          "h": 100,
+          "slot": "title",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Part 1. Results",
+                    "font": "Arial",
+                    "size": 36,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "valign": "bottom"
+          },
+          "role": "title"
+        },
+        {
+          "id": "e6",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 302,
+          "w": 864,
+          "h": 48,
+          "slot": "subtitle",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "What changed this year and why it matters",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#52606D"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "layout": "title-content",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e7",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 64,
+          "slot": "title",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Главное за год",
+                    "font": "Arial",
+                    "size": 30,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "valign": "middle"
+          },
+          "role": "title"
+        },
+        {
+          "id": "e8",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 124,
+          "w": 864,
+          "h": 368,
+          "slot": "body",
+          "text": {
+            "paragraphs": [
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Выручка выросла на ",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  },
+                  {
+                    "text": "18%",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933",
+                    "bold": true
+                  },
+                  {
+                    "text": " — до 2,4 млрд ₽",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Отток клиентов снизился",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "с 9,1% до 6,8%",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ],
+                "level": 1
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "лучший результат за пять лет",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ],
+                "level": 1
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Запустили ",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  },
+                  {
+                    "text": "самообслуживание",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933",
+                    "italic": true
+                  },
+                  {
+                    "text": " для малого бизнеса",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Подробности — ",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  },
+                  {
+                    "text": "в годовом отчёте",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1D4ED8",
+                    "underline": true,
+                    "link": {
+                      "url": "https://example.com/report-2026"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "role": "body"
+        }
+      ],
+      "notes": "Начать с выручки, затем перейти к оттоку."
+    },
+    {
+      "id": "s4",
+      "layout": "two-columns",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e9",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 64,
+          "slot": "title",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Before and after",
+                    "font": "Arial",
+                    "size": 30,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "valign": "middle"
+          },
+          "role": "title"
+        },
+        {
+          "id": "e10",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "slot": "left",
+          "text": {
+            "paragraphs": [
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Manual onboarding",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Two-week setup",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Support by email only",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              }
+            ]
+          },
+          "role": "body"
+        },
+        {
+          "id": "e11",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 492,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "slot": "right",
+          "text": {
+            "paragraphs": [
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Self-service onboarding",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "One-day",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933",
+                    "bold": true
+                  },
+                  {
+                    "text": " setup",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "list": "bullet",
+                "runs": [
+                  {
+                    "text": "Chat support in 4 hours",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              }
+            ]
+          },
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "layout": "image-text",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e12",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 64,
+          "slot": "title",
+          "text": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "The new office",
+                    "font": "Arial",
+                    "size": 30,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ],
+            "valign": "middle"
+          },
+          "role": "title"
+        },
+        {
+          "id": "e13",
+          "type": "image",
+          "x": 48,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "crop": {
+            "l": 0.1196,
+            "t": 0,
+            "r": 0.1196,
+            "b": 0
+          },
+          "slot": "image",
+          "asset": "f5e667b51ff7b081b7439e0069da19ee",
+          "alt": "Abstract blue and teal gradient standing in for an office photo"
+        },
+        {
+          "id": "e14",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 492,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "slot": "body",
+          "text": {
+            "paragraphs": [
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "runs": [
+                  {
+                    "text": "We moved to a bigger space in the city center.",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "lineSpacing": 1.15,
+                "spaceAfter": 6,
+                "runs": [
+                  {
+                    "text": "Every team now sits on one floor, next to the customer lounge.",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              }
+            ]
+          },
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "layout": "quote",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e15",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 120,
+          "y": 150,
+          "w": 720,
+          "h": 190,
+          "slot": "quote",
+          "text": {
+            "paragraphs": [
+              {
+                "align": "center",
+                "runs": [
+                  {
+                    "text": "Лучший способ предсказать будущее — создать его.",
+                    "font": "Arial",
+                    "size": 30,
+                    "color": "#1F2933",
+                    "italic": true
+                  }
+                ]
+              }
+            ],
+            "valign": "middle"
+          }
+        },
+        {
+          "id": "e16",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 120,
+          "y": 352,
+          "w": 720,
+          "h": 40,
+          "slot": "author",
+          "text": {
+            "paragraphs": [
+              {
+                "align": "center",
+                "runs": [
+                  {
+                    "text": "Питер Друкер",
+                    "font": "Arial",
+                    "size": 18,
+                    "color": "#52606D"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "layout": "blank",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [],
+      "notes": "Questions and answers."
+    }
+  ],
+  "template": "default"
+}

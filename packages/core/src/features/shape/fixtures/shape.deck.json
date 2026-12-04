@@ -1,0 +1,87 @@
+{
+  "version": "0.1",
+  "size": { "w": 960, "h": 540 },
+  "assets": {},
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "color": "#FFFFFF" },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48, "y": 40, "w": 864, "h": 64,
+          "role": "title",
+          "text": {
+            "valign": "middle",
+            "inset": { "l": 0, "t": 0, "r": 0, "b": 0 },
+            "wrap": false,
+            "paragraphs": [
+              {
+                "align": "center",
+                "runs": [{ "text": "Shapes and text", "font": "Arial", "size": 32, "color": "#1F2933", "bold": true }]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e2",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48, "y": 124, "w": 420, "h": 368,
+          "role": "body",
+          "fill": { "color": "#F5F7FA", "opacity": 0.5 },
+          "stroke": { "color": "#9AA5B1", "width": 1.5, "opacity": 0.8 },
+          "text": {
+            "valign": "bottom",
+            "paragraphs": [
+              { "list": "bullet", "runs": [{ "text": "Level 0", "font": "Arial", "size": 20, "color": "#1F2933" }] },
+              { "list": "bullet", "level": 1, "runs": [{ "text": "Level 1", "font": "Arial", "size": 18, "color": "#1F2933", "italic": true }] },
+              { "list": "number", "level": 2, "runs": [{ "text": "Level 2", "font": "Arial", "size": 16, "color": "#1F2933", "underline": true }] },
+              {
+                "align": "justify",
+                "lineSpacing": 1.5,
+                "spaceBefore": 6,
+                "spaceAfter": 12,
+                "runs": [
+                  { "text": "Line one\nline two\twith a tab ", "font": "Times New Roman", "size": 14, "color": "#52606D", "strike": true },
+                  { "text": "a web link", "font": "Arial", "size": 14, "color": "#0B69A3", "underline": true, "link": { "url": "https://example.com/report" } },
+                  { "text": " and ", "font": "Arial", "size": 14, "color": "#52606D" },
+                  { "text": "a slide link", "font": "Arial", "size": 14, "color": "#0B69A3", "underline": true, "link": { "slide": "s2" } }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e3",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 492, "y": 124, "w": 200, "h": 120,
+          "rotation": 30,
+          "flipH": true,
+          "fill": { "color": "#3E7CB1" }
+        },
+        {
+          "id": "e4",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 712, "y": 124, "w": 200, "h": 120,
+          "rotation": 315.5,
+          "flipV": true,
+          "stroke": { "color": "#1F2933", "width": 4 },
+          "text": {
+            "paragraphs": [{ "runs": [{ "text": "", "font": "Arial", "size": 12, "color": "#1F2933" }] }]
+          }
+        }
+      ],
+      "notes": "Notes with\nseveral\tlines."
+    },
+    {
+      "id": "s2",
+      "background": { "color": "#1F2933" },
+      "elements": []
+    }
+  ]
+}

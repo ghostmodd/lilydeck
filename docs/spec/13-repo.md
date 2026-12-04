@@ -23,7 +23,8 @@ packages/
         xml/                  — модель узла, чтение через sax, писатель
         inline_markdown/      — разбор и сериализация
         units.ts              — пересчёт единиц
-      validate.ts  normalize.ts  outline.ts
+        crc32.ts  macrotask.ts
+      validate.ts  normalize.ts  outline.ts  create_deck.ts
       import/                 — точка входа `lilideck/import`
       export/                 — точка входа `lilideck/export`
       render/                 — точка входа `lilideck/render`
@@ -46,7 +47,7 @@ docs/
 
 | Точка входа | Что экспортирует | Зависимости времени выполнения |
 |---|---|---|
-| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `createMemoryAssetStore`, типы диагностик | `zod` |
+| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `createMemoryAssetStore`, ворота `admitAsset` и сверка `compareAssetRef` для хранилищ хоста, типы диагностик | `zod` |
 | `lilideck/import` | `importPptx` | `zod`, `fflate`, `sax` |
 | `lilideck/export` | `exportPptx` | `zod`, `fflate` |
 | `lilideck/render` | `renderSlide` | `zod` |
@@ -62,7 +63,7 @@ docs/
 
 | Модуль | Может импортировать |
 |---|---|
-| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts` | только модули корня |
+| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `internal/ooxml/`, `internal/crc32.ts`, `internal/macrotask.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts`, `create_deck.ts` | только модули корня |
 | `import/` | корень, `internal/zip`, `internal/xml`, `features/*/import.ts` |
 | `export/` | корень, `internal/zip`, `internal/xml`, `features/*/export.ts` |
 | `render/` | корень, `features/*/render.ts` |
@@ -71,6 +72,8 @@ docs/
 
 - `import/`, `export/`, `render/`, `semantic/` и `bundle/` не импортируют друг друга.
 - Части одной фичи не импортируют друг друга, кроме `schema.ts`.
+- Части фич берут общий код своей точки входа только через её `contract.ts`: `features/*/export.ts` — из `export/` только `contract.ts` (он реэкспортирует писатель DrawingML), `features/*/render.ts` — из `render/` только `contract.ts` и `read.ts`.
+- `apps/*` импортируют только публичные точки входа пакета `lilideck`; правило проверяется и в `.ts`, и в `.svelte` (парсер `svelte-eslint-parser`).
 - `fflate` импортируется только из `internal/zip`, `sax` — только из `internal/xml`. Так библиотеку можно заменить, не трогая остальной код.
 - Из `fflate` используются только потоки deflate и inflate. Функции `unzip`, `unzipSync`, `zip`, `zipSync` запрещены, см. [08-security.md](08-security.md#цепочка-поставки).
 - Правила проверяет линтер; нарушение проваливает CI.

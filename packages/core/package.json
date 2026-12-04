@@ -1,0 +1,70 @@
+{
+  "name": "lilideck",
+  "version": "0.1.0",
+  "description": "Lightweight JSON model of presentations: pptx import/export, HTML render, deck operations.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./import": {
+      "types": "./dist/import.d.ts",
+      "default": "./dist/import.js"
+    },
+    "./export": {
+      "types": "./dist/export.d.ts",
+      "default": "./dist/export.js"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
+    "./semantic": {
+      "types": "./dist/semantic.d.ts",
+      "default": "./dist/semantic.js"
+    },
+    "./bundle": {
+      "types": "./dist/bundle.d.ts",
+      "default": "./dist/bundle.js"
+    },
+    "./schema/*.json": "./schema/*.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test": "vitest run --project node",
+    "test:browser": "vitest run --project browser",
+    "test:fuzz": "vitest run --project fuzz",
+    "check:features": "node scripts/check_features.ts",
+    "check:diagnostics": "node scripts/check_diagnostics.ts",
+    "gen:schema": "node scripts/gen_schema.ts",
+    "visual:cases": "node --experimental-transform-types --no-warnings scripts/export_visual_cases.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "sax": "1.6.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/sax": "^1.2.7",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "ajv": "^8.20.0",
+    "fast-check": "^4.11.0",
+    "parse5": "^8.1.1",
+    "playwright": "^1.65.2",
+    "tsdown": "^0.23.8",
+    "vitest": "^5.1.2"
+  }
+}

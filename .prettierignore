@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+pnpm-lock.yaml
+docs/
+.omc/
+.claude/
+.agents/
+skills-lock.json
+CLAUDE.md
+packages/core/schema/
+**/fixtures/**
+**/.svelte-kit/
+packages/core/.vitest/
+**/.vitest/

@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "size": { "w": 960, "h": 540 },
+  "template": "default",
+  "assets": {
+    "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d": {
+      "type": "image/png",
+      "bytes": 48213,
+      "width": 1200,
+      "height": 800
+    }
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "layout": "image-text",
+      "background": { "color": "#FFFFFF" },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 64,
+          "slot": "title",
+          "role": "title",
+          "text": {
+            "valign": "middle",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Итоги квартала",
+                    "font": "Arial",
+                    "size": 30,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "e2",
+          "type": "image",
+          "x": 48,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "slot": "image",
+          "asset": "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d",
+          "crop": { "l": 0.1196, "t": 0, "r": 0.1196, "b": 0 },
+          "alt": "Команда на конференции"
+        },
+        {
+          "id": "e3",
+          "type": "shape",
+          "geometry": "rect",
+          "x": 492,
+          "y": 124,
+          "w": 420,
+          "h": 368,
+          "slot": "body",
+          "role": "body",
+          "text": {
+            "paragraphs": [
+              {
+                "list": "bullet",
+                "lineSpacing": 1.15,
+                "runs": [
+                  {
+                    "text": "Выручка выросла на 18%",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933"
+                  }
+                ]
+              },
+              {
+                "list": "bullet",
+                "lineSpacing": 1.15,
+                "runs": [
+                  { "text": "Отток снизился на ", "font": "Arial", "size": 20, "color": "#1F2933" },
+                  {
+                    "text": "2 п.п.",
+                    "font": "Arial",
+                    "size": 20,
+                    "color": "#1F2933",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Начать с выручки, затем перейти к оттоку."
+    }
+  ]
+}

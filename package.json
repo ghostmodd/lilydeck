@@ -1,0 +1,40 @@
+{
+  "name": "lilideck-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.3.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm --filter lilideck run test",
+    "test:browser": "pnpm --filter lilideck run test:browser",
+    "test:browser:linux": "bash tools/browser/run.sh test",
+    "test:browser:update-linux": "bash tools/browser/run.sh update",
+    "test:visual": "bash tools/visual/run.sh",
+    "visual:cases": "pnpm --filter lilideck run visual:cases",
+    "test:fuzz": "pnpm --filter lilideck run test:fuzz",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "check:features": "pnpm --filter lilideck run check:features",
+    "check:diagnostics": "pnpm --filter lilideck run check:diagnostics",
+    "gen:schema": "pnpm --filter lilideck run gen:schema",
+    "dev": "pnpm -r --if-present --parallel run dev",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.14.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.60.1",
+    "svelte-eslint-parser": "^1.12.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.72.2"
+  }
+}

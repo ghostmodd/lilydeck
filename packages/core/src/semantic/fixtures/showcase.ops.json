@@ -1,0 +1,81 @@
+[
+  {
+    "op": "addSlide",
+    "layout": "title",
+    "slots": {
+      "title": "Итоги 2026 года",
+      "subtitle": "Отдел продаж · Москва, декабрь 2026"
+    },
+    "notes": "Поприветствовать зал и назвать три главные цифры года."
+  },
+  {
+    "op": "addSlide",
+    "layout": "section",
+    "slots": {
+      "title": "Part 1. Results",
+      "subtitle": "What changed this year and why it matters"
+    }
+  },
+  {
+    "op": "addSlide",
+    "layout": "title-content",
+    "slots": {
+      "title": "Главное за год",
+      "body": [
+        "Выручка выросла на **18%** — до 2,4 млрд ₽",
+        {
+          "text": "Отток клиентов снизился",
+          "children": [
+            "с 9,1% до 6,8%",
+            "лучший результат за пять лет"
+          ]
+        },
+        "Запустили *самообслуживание* для малого бизнеса",
+        "Подробности — [в годовом отчёте](https://example.com/report-2026)"
+      ]
+    },
+    "notes": "Начать с выручки, затем перейти к оттоку."
+  },
+  {
+    "op": "addSlide",
+    "layout": "two-columns",
+    "slots": {
+      "title": "Before and after",
+      "left": [
+        "Manual onboarding",
+        "Two-week setup",
+        "Support by email only"
+      ],
+      "right": [
+        "Self-service onboarding",
+        "**One-day** setup",
+        "Chat support in 4 hours"
+      ]
+    }
+  },
+  {
+    "op": "addSlide",
+    "layout": "image-text",
+    "slots": {
+      "title": "The new office",
+      "image": {
+        "asset": "f5e667b51ff7b081b7439e0069da19ee",
+        "alt": "Abstract blue and teal gradient standing in for an office photo"
+      },
+      "body": "We moved to a bigger space in the city center.\nEvery team now sits on one floor, next to the customer lounge."
+    }
+  },
+  {
+    "op": "addSlide",
+    "layout": "quote",
+    "slots": {
+      "quote": "Лучший способ предсказать будущее — создать его.",
+      "author": "Питер Друкер"
+    }
+  },
+  {
+    "op": "addSlide",
+    "layout": "blank",
+    "notes": "Questions and answers."
+  }
+]

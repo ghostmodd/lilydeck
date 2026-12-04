@@ -1,0 +1,30 @@
+{
+  "name": "preview",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter lilideck run build && vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "pnpm --filter lilideck run build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p e2e",
+    "test:e2e": "vite build && playwright test"
+  },
+  "dependencies": {
+    "lilideck": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.1",
+    "svelte-check": "^4.7.9",
+    "typescript": "6.0.3",
+    "vite": "^8.4.1"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}

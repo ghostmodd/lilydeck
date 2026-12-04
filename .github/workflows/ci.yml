@@ -1,0 +1,130 @@
+# Continuous integration per docs/spec/11-testing.md, "Непрерывная интеграция".
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Long fuzzing run (11-testing.md): nightly.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Types, lint, registries, schema
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      # Includes the dependency rules between entry points and the isomorphism rules.
+      - run: pnpm lint
+      - run: pnpm check:diagnostics
+      - run: pnpm check:features
+      - name: JSON Schema is up to date
+        run: |
+          pnpm gen:schema
+          git diff --exit-code -- packages/core/schema
+      - name: Known vulnerabilities in dependencies
+        run: pnpm audit --prod
+
+  test-node:
+    name: Tests (Node ${{ matrix.node }})
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, current]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: Fuzzing, short budget
+        run: pnpm test:fuzz
+        env:
+          FUZZ_SECONDS: "10"
+
+  test-browser:
+    name: Tests (browser, pinned container)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The same image that made the committed *-linux.png references (tools/browser, D1):
+      # screenshots are compared, never skipped. CI=true makes a missing reference an error.
+      - run: bash tools/browser/run.sh test
+
+  build:
+    name: Build and entry points
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Every entry point imports in Node
+        working-directory: packages/core
+        run: |
+          for entry in lilideck lilideck/import lilideck/export lilideck/render lilideck/semantic lilideck/bundle; do
+            node --input-type=module -e "await import('$entry')"
+          done
+      # D6: builds the package, follows the chunk imports of dist/index.js (no fflate or sax code)
+      # and of dist/render.js (no import/export code).
+      - name: Bundle contents
+        run: pnpm --filter lilideck exec vitest run --project node test/node/bundle_content.test.ts
+
+  visual:
+    name: Visual regression (Docker)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:visual
+
+  fuzz-long:
+    name: Fuzzing, long budget
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:fuzz
+        env:
+          FUZZ_SECONDS: "1800"

@@ -1,0 +1,35 @@
+[
+  {
+    "op": "addSlide",
+    "layout": "title",
+    "slots": { "title": "Итоги третьего квартала", "subtitle": "Отдел продаж, октябрь 2026" }
+  },
+  {
+    "op": "addSlide",
+    "layout": "title-content",
+    "slots": {
+      "title": "Главное",
+      "body": [
+        "Выручка выросла на **18%**",
+        { "text": "Отток снизился", "children": ["на 2 п.п. к прошлому кварталу"] },
+        "Подробности — [в отчёте](https://example.com/report)"
+      ]
+    },
+    "notes": "Начать с выручки."
+  },
+  {
+    "op": "addSlide",
+    "layout": "title-chart",
+    "slots": {
+      "title": "Выручка по кварталам",
+      "chart": {
+        "chart": "bar",
+        "categories": ["Q1", "Q2", "Q3"],
+        "series": [
+          { "name": "2025", "values": [120, 135, 150] },
+          { "name": "2026", "values": [140, 160, 177] }
+        ]
+      }
+    }
+  }
+]

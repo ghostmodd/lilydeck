@@ -1,0 +1,48 @@
+{
+  "version": "0.1",
+  "size": { "w": 960, "h": 540 },
+  "assets": {
+    "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d": { "type": "image/png", "bytes": 48213, "width": 1200, "height": 800 },
+    "9b1e2f3a4c5d6e7f8091a2b3c4d5e6f7": { "type": "image/jpeg", "bytes": 120400, "width": 4032, "height": 3024, "orientation": 6 }
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "image": "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d" },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "image",
+          "x": 48, "y": 124, "w": 420, "h": 368,
+          "asset": "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d",
+          "crop": { "l": 0.1196, "t": 0, "r": 0.1196, "b": 0 },
+          "alt": "Team at the conference"
+        },
+        {
+          "id": "e2",
+          "type": "image",
+          "x": 600, "y": 100, "w": 240, "h": 180,
+          "rotation": 90,
+          "asset": "9b1e2f3a4c5d6e7f8091a2b3c4d5e6f7",
+          "mask": "ellipse",
+          "opacity": 0.75,
+          "link": { "url": "https://example.com/photo" }
+        },
+        {
+          "id": "e3",
+          "type": "image",
+          "x": 600, "y": 320, "w": 150, "h": 100,
+          "flipH": true,
+          "flipV": true,
+          "asset": "3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d",
+          "link": { "slide": "s2" }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "background": { "color": "#FFFFFF" },
+      "elements": []
+    }
+  ]
+}

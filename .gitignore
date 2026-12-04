@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vitest/
+test-results/
+.DS_Store
+.svelte-kit/
