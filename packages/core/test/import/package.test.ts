@@ -350,21 +350,15 @@ describe("05 slide walk", () => {
     expect(deck.slides[0]?.notes).toBe("First\n\nThird\twith tab");
   });
 
-  it("05 walk: tables and charts (release 0.1), SmartArt and content parts are dropped with import/element-dropped", async () => {
+  it("05 walk: SmartArt, OLE frames and content parts are dropped with import/element-dropped", async () => {
     const tree =
-      graphicFrame("http://schemas.openxmlformats.org/drawingml/2006/table", "<a:tbl/>") +
-      graphicFrame(
-        "http://schemas.openxmlformats.org/drawingml/2006/chart",
-        '<c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rIdC"/>',
-        5,
-      ) +
+      graphicFrame("http://schemas.openxmlformats.org/presentationml/2006/ole", "", 5) +
       graphicFrame("http://schemas.openxmlformats.org/drawingml/2006/diagram", "", 6) +
       '<p:contentPart r:id="rIdInk"/>';
     const { diagnostics, deck } = await importOk(buildPptx({ slides: [{ tree }] }));
     expect(deck.slides[0]?.elements).toEqual([]);
     expect(diagnostics.map((d) => [d.code, d.data?.["kind"]])).toEqual([
-      ["import/element-dropped", "table"],
-      ["import/element-dropped", "chart"],
+      ["import/element-dropped", "ole"],
       ["import/element-dropped", "diagram"],
       ["import/element-dropped", "content-part"],
     ]);

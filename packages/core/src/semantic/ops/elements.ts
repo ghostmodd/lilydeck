@@ -66,7 +66,8 @@ export function updateElement(
   if (!batch.assets.refs(candidate, setPath)) return;
   const updated = batch.finish(candidate, (inner) => setPath + inner, element.id);
   if (updated === undefined) return;
-  if ("text" in op.set || "asset" in op.set) checkElementContent(updated, batch, setPath);
+  if (["text", "asset", "rows", "columns"].some((field) => field in op.set))
+    checkElementContent(updated, batch, setPath);
   found.slide.elements[found.index] = updated;
 }
 

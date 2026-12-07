@@ -1,0 +1,250 @@
+{
+  "version": "0.1",
+  "size": { "w": 960, "h": 540 },
+  "assets": {},
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "color": "#FFFFFF" },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "table",
+          "x": 130,
+          "y": 96,
+          "w": 700,
+          "h": 148,
+          "columns": [200, 150, 150, 200],
+          "rows": [
+            {
+              "height": 40,
+              "cells": [
+                {
+                  "colSpan": 2,
+                  "fill": { "color": "#1F2933" },
+                  "border": { "b": { "color": "#3E7CB1", "width": 3 } },
+                  "text": {
+                    "valign": "middle",
+                    "paragraphs": [
+                      {
+                        "align": "center",
+                        "runs": [
+                          {
+                            "text": "Region",
+                            "font": "Arial",
+                            "size": 16,
+                            "color": "#FFFFFF",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                null,
+                {
+                  "fill": { "color": "#1F2933" },
+                  "border": { "b": { "color": "#3E7CB1", "width": 3 } },
+                  "text": {
+                    "valign": "middle",
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [
+                          {
+                            "text": "Q1",
+                            "font": "Arial",
+                            "size": 16,
+                            "color": "#FFFFFF",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fill": { "color": "#1F2933" },
+                  "border": { "b": { "color": "#3E7CB1", "width": 3 } },
+                  "text": {
+                    "valign": "middle",
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [
+                          {
+                            "text": "Q2",
+                            "font": "Arial",
+                            "size": 16,
+                            "color": "#FFFFFF",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "height": 36,
+              "cells": [
+                {
+                  "rowSpan": 2,
+                  "fill": { "color": "#F5F7FA" },
+                  "border": { "r": { "color": "#9AA5B1", "width": 1 } },
+                  "text": {
+                    "valign": "middle",
+                    "paragraphs": [
+                      {
+                        "runs": [
+                          {
+                            "text": "North",
+                            "font": "Arial",
+                            "size": 14,
+                            "color": "#1F2933",
+                            "italic": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": {
+                    "paragraphs": [
+                      {
+                        "runs": [
+                          { "text": "East", "font": "Arial", "size": 14, "color": "#1F2933" }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "border": { "b": { "color": "#3E7CB1", "width": 2 } },
+                  "text": {
+                    "valign": "bottom",
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [{ "text": "10", "font": "Arial", "size": 14, "color": "#1F2933" }]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": {
+                    "inset": { "l": 12, "t": 2, "r": 12, "b": 2 },
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [{ "text": "12", "font": "Arial", "size": 14, "color": "#1F2933" }]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "height": 36,
+              "cells": [
+                null,
+                {
+                  "border": { "l": { "color": "#9AA5B1", "width": 1 } }
+                },
+                {
+                  "border": { "t": { "color": "#3E7CB1", "width": 2 } },
+                  "text": {
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [{ "text": "8", "font": "Arial", "size": 14, "color": "#1F2933" }]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fill": { "color": "#3E7CB1", "opacity": 0.25 },
+                  "text": {
+                    "paragraphs": [
+                      {
+                        "align": "right",
+                        "runs": [{ "text": "9", "font": "Arial", "size": 14, "color": "#1F2933" }]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "height": 36,
+              "cells": [
+                {
+                  "border": { "t": { "color": "#1F2933", "width": 1.5 } },
+                  "text": {
+                    "paragraphs": [
+                      {
+                        "runs": [
+                          {
+                            "text": "Total",
+                            "font": "Arial",
+                            "size": 14,
+                            "color": "#1F2933",
+                            "bold": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "colSpan": 3,
+                  "border": {
+                    "t": { "color": "#1F2933", "width": 1.5 },
+                    "b": { "color": "#1F2933", "width": 1.5, "opacity": 0.5 }
+                  },
+                  "text": {
+                    "paragraphs": [
+                      {
+                        "align": "center",
+                        "runs": [
+                          {
+                            "text": "39 ",
+                            "font": "Arial",
+                            "size": 14,
+                            "color": "#1F2933",
+                            "bold": true
+                          },
+                          { "text": "units", "font": "Arial", "size": 14, "color": "#1F2933" }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "background": { "color": "#FFFFFF" },
+      "elements": [
+        {
+          "id": "e2",
+          "type": "table",
+          "x": 380,
+          "y": 220,
+          "w": 200,
+          "h": 100,
+          "columns": [200],
+          "rows": [{ "height": 100, "cells": [{}] }]
+        }
+      ]
+    }
+  ]
+}

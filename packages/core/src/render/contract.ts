@@ -75,6 +75,14 @@ export interface RenderContext {
   fontFamily(font: unknown): string;
 
   /**
+   * Estimated width in points of a single-line string at `size` points, from the built-in
+   * Arial table (04-semantic.md, "Подгонка текста"; decisions.md I118), whatever the font.
+   * A value that is not a string counts as empty; a size that is not a positive finite
+   * number gives 0.
+   */
+  textWidth(text: unknown, size: unknown): number;
+
+  /**
    * Element from the tag whitelist with whitelisted attribute names (checked by type and
    * at run time); values are escaped and double-quoted, `style` takes declarations with
    * whitelisted properties. `href` and `src` must already be checked URLs.

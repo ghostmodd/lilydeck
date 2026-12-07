@@ -13,6 +13,10 @@ export type Units = typeof units;
  * DrawingML writers shared by feature exporters, the mirror of the readers re-exported by
  * `import/contract.ts`. Features reach `export/` only through this module.
  */
+/** Minimal SpreadsheetML workbook writer (decisions.md I130): the workbook of a chart. */
+export { SHEET_NAME, columnName, sheetRange, workbook } from "./spreadsheet.ts";
+export type { SheetCell } from "./spreadsheet.ts";
+
 export {
   bodyProperties,
   fillProperties,
@@ -69,6 +73,28 @@ export interface ExportContext {
     relationshipType: string;
     content: XmlFragment;
   }): string;
+
+  /**
+   * Registers a binary part (e.g. the `.xlsx` workbook of a chart) with an override content
+   * type, stored without compression. No relationship is made; use `relatePart`. Part names
+   * are unique (a duplicate throws).
+   */
+  addBinaryPart(part: { name: string; contentType: string; data: Uint8Array }): void;
+
+  /**
+   * Relationship from an additional part `source` (added before or after this call) to
+   * `target`, both part names; returns the `r:id` within `source`'s relationships
+   * (`rId1`, `rId2`, … in call order). The `.rels` part of `source` is written with the
+   * package (decisions.md I130).
+   */
+  relatePart(source: string, type: string, target: string): string;
+
+  /**
+   * Next number of an additional part of kind `kind` in the whole package: 1, 2, … in deck
+   * order (slides in order, elements in order), e.g. `ppt/charts/chart<N>.xml`
+   * (06-export.md, "Каркас пакета"). Call it once per part.
+   */
+  nextPartNumber(kind: string): number;
 
   /**
    * Placeholder for a role (06-export.md, "Плейсхолдеры"). `title` is always

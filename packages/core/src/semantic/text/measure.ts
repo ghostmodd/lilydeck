@@ -1,4 +1,6 @@
-import { ARIAL_UNITS_PER_EM, ARIAL_WIDTHS, type WidthRanges } from "./arial_widths.ts";
+import { FALLBACK_EM, arialWidth } from "../../internal/text/width.ts";
+
+export { FALLBACK_EM };
 
 /** Style of a string to measure: what the width of one line depends on. */
 export interface MeasureStyle {
@@ -53,27 +55,8 @@ export function checkedMeasurer(measurer: TextMeasurer): TextMeasurer {
   };
 }
 
-/** Width of a character outside the table, in em: ideographs and the rest. */
-export const FALLBACK_EM = { wide: 1, other: 0.6 } as const;
-
 /** Fonts the Arial table describes exactly: Arial and its metric clones. */
 const ARIAL_COMPATIBLE = new Set(["arial", "liberation sans", "arimo"]);
-
-const WIDE =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFF60\uFFE0-\uFFE6]/u;
-
-function toLookup(ranges: WidthRanges): Map<number, number> {
-  const lookup = new Map<number, number>();
-  for (const [first, widths] of ranges) {
-    widths.forEach((w, i) => {
-      if (w > 0) lookup.set(first + i, w / ARIAL_UNITS_PER_EM);
-    });
-  }
-  return lookup;
-}
-
-const REGULAR = toLookup(ARIAL_WIDTHS.regular);
-const BOLD = toLookup(ARIAL_WIDTHS.bold);
 
 /**
  * Default estimator: the built-in Arial table (Liberation Sans metrics) for every font,
@@ -82,13 +65,7 @@ const BOLD = toLookup(ARIAL_WIDTHS.bold);
  */
 export const defaultMeasurer: TextMeasurer = {
   width(text, style) {
-    const table = style.bold ? BOLD : REGULAR;
-    let em = 0;
-    for (const char of text) {
-      const codePoint = char.codePointAt(0) as number;
-      em += table.get(codePoint) ?? (WIDE.test(char) ? FALLBACK_EM.wide : FALLBACK_EM.other);
-    }
-    return em * style.size;
+    return arialWidth(text, style.size, style.bold);
   },
   knows(font) {
     return ARIAL_COMPATIBLE.has(font.toLowerCase());

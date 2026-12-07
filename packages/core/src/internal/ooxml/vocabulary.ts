@@ -8,7 +8,11 @@
 export const NS = {
   p: "http://schemas.openxmlformats.org/presentationml/2006/main",
   a: "http://schemas.openxmlformats.org/drawingml/2006/main",
+  /** DrawingML charts: the chart part and the `c:chart` reference of a graphic frame. */
+  c: "http://schemas.openxmlformats.org/drawingml/2006/chart",
   r: "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+  /** SpreadsheetML: the workbook embedded in a chart (decisions.md I130). */
+  spreadsheet: "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
   mc: "http://schemas.openxmlformats.org/markup-compatibility/2006",
   p14: "http://schemas.microsoft.com/office/powerpoint/2010/main",
   /** `a:hlinkClick/a:extLst/a:ext/ahyp:hlinkClr` (features/shape.md, "Текст"; decisions.md V3). */
@@ -58,6 +62,7 @@ export const RELATIONSHIP_TYPE = {
   hyperlink: `${REL}hyperlink`,
   oleObject: `${REL}oleObject`,
   package: `${REL}package`,
+  worksheet: `${REL}worksheet`,
   control: `${REL}control`,
   font: `${REL}font`,
   video: `${REL}video`,
@@ -84,6 +89,12 @@ export const CONTENT_TYPE = {
   notesMaster: `${OFFICE}.presentationml.notesMaster+xml`,
   notesSlide: `${OFFICE}.presentationml.notesSlide+xml`,
   theme: `${OFFICE}.theme+xml`,
+  chart: `${OFFICE}.drawingml.chart+xml`,
+  /** An `.xlsx` package, embedded in a chart. */
+  spreadsheet: `${OFFICE}.spreadsheetml.sheet`,
+  workbook: `${OFFICE}.spreadsheetml.sheet.main+xml`,
+  worksheet: `${OFFICE}.spreadsheetml.worksheet+xml`,
+  tableStyles: `${OFFICE}.presentationml.tableStyles+xml`,
 } as const;
 
 /** `a:hlinkClick/@action` of a jump to another slide. */

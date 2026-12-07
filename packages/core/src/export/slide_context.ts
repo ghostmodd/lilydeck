@@ -14,6 +14,10 @@ export interface SlidePackage {
   readonly slideNumbers: ReadonlyMap<string, number>;
   /** Media part name by asset id; one part per manifest asset. */
   readonly mediaParts: ReadonlyMap<string, string>;
+  /** Relationships of additional parts by source part name (`ExportContext.relatePart`). */
+  readonly partRelationships: Map<string, Relationships>;
+  /** Last number issued per additional part kind (`ExportContext.nextPartNumber`). */
+  readonly partNumbers: Map<string, number>;
   readonly diagnostics: DiagnosticSink;
 }
 
@@ -82,6 +86,25 @@ export class SlideContext implements ExportContext {
   }): string {
     this.#package.parts.addXml(part.name, xmlDocument(part.content), part.contentType);
     return this.relate(part.relationshipType, part.name);
+  }
+
+  addBinaryPart(part: { name: string; contentType: string; data: Uint8Array }): void {
+    this.#package.parts.addBinary(part.name, part.data, part.contentType);
+  }
+
+  relatePart(source: string, type: string, target: string): string {
+    let relationships = this.#package.partRelationships.get(source);
+    if (relationships === undefined) {
+      relationships = new Relationships();
+      this.#package.partRelationships.set(source, relationships);
+    }
+    return relationships.add(type, relativeTarget(source, target));
+  }
+
+  nextPartNumber(kind: string): number {
+    const next = (this.#package.partNumbers.get(kind) ?? 0) + 1;
+    this.#package.partNumbers.set(kind, next);
+    return next;
   }
 
   placeholder(role: "title" | "body"): PlaceholderRef {

@@ -3,11 +3,17 @@
  * the gate (one asset per media part), hyperlinks, colors and fonts of the current slide.
  */
 import type { AssetRef, AssetStore } from "../assets/types.ts";
-import { createSink, type DiagnosticSink } from "../diagnostics/result.ts";
+import { createSink, diagnostic, type DiagnosticSink } from "../diagnostics/result.ts";
 import type { DiagnosticCode } from "../diagnostics/codes.ts";
 import type { Diagnostic } from "../diagnostics/types.ts";
-import { NS, RELATIONSHIP_TYPE, SLIDE_JUMP_ACTION } from "../internal/ooxml/vocabulary.ts";
-import { attr, type XmlNode } from "../internal/xml/index.ts";
+import { yieldToMacrotask } from "../internal/macrotask.ts";
+import {
+  CONTENT_TYPE,
+  NS,
+  RELATIONSHIP_TYPE,
+  SLIDE_JUMP_ACTION,
+} from "../internal/ooxml/vocabulary.ts";
+import { attr, children, is, type XmlNode } from "../internal/xml/index.ts";
 import { partKey } from "../internal/zip/index.ts";
 import type { AssetMeta } from "../schema/asset.ts";
 import type { Link } from "../schema/common.ts";
@@ -18,9 +24,15 @@ import { placeInGroup, roundBox, type GroupFrame } from "./group.ts";
 import type { Inheritance } from "./inheritance.ts";
 import type { ImportLimits } from "./limits.ts";
 import { cleanFontName } from "./ooxml.ts";
-import type { PackageReader, Relationship } from "./package.ts";
+import { ImportFailure, type PackageReader, type Relationship } from "./package.ts";
 import { themeStyle, themeTypeface, type Theme } from "./theme.ts";
 import { readXfrm, xfrmOf } from "./xfrm.ts";
+
+/**
+ * Units of work inside elements between two yields to the event loop (`ImportSession.pace`):
+ * paragraphs and runs of text, table cells, chart points (05-import.md, "Конвейер").
+ */
+export const WORK_UNITS_PER_YIELD = 512;
 
 /** Outcome of one media part through the gate, cached per part. */
 type ImageOutcome = { ref: AssetRef } | { reason: string };
@@ -38,8 +50,13 @@ export class ImportSession {
   readonly slideParts = new Set<string>();
   /** Parsed themes by part key. */
   readonly themes = new Map<string, Theme>();
+  /** The presentation part and its relationships; set by `importPptx` once it has read them. */
+  presentation: PartScope | undefined;
   private readonly images = new Map<string, Promise<ImageOutcome>>();
   private readonly seen = new Set<string>();
+  private tableStyles: Promise<ReadonlyMap<string, XmlNode>> | undefined;
+  private work = 0;
+  private gridCells = 0;
 
   constructor(
     readonly pkg: PackageReader,
@@ -92,6 +109,77 @@ export class ImportSession {
     return result;
   }
 
+  /**
+   * Counts `units` of work inside an element; every `WORK_UNITS_PER_YIELD` units yields to
+   * a macrotask and checks the abort signal (`import/aborted`). One counter per import.
+   */
+  async pace(units = 1): Promise<void> {
+    this.work += units;
+    if (this.work < WORK_UNITS_PER_YIELD) return;
+    this.work = 0;
+    await yieldToMacrotask();
+    this.pkg.checkAborted();
+  }
+
+  /**
+   * Charges `count` table cells or chart points to `maxGridCells` before they are built;
+   * past the limit the import fails with `limit/grid-cells` (08-security.md, "Лимиты").
+   */
+  chargeGridCells(count: number): void {
+    this.gridCells += Math.max(count, 0);
+    if (this.gridCells <= this.limits.maxGridCells) return;
+    throw new ImportFailure([
+      diagnostic("limit/grid-cells", "Too many table cells and chart points.", {
+        data: { limit: this.limits.maxGridCells },
+      }),
+    ]);
+  }
+
+  /**
+   * `a:tblStyle` by style id from the table styles part of the presentation (05-import.md,
+   * "Пакет"); the part is read on the first call and kept for the import.
+   */
+  async tableStyle(styleId: string): Promise<XmlNode | undefined> {
+    this.tableStyles ??= this.readTableStyles();
+    return (await this.tableStyles).get(styleId);
+  }
+
+  private async readTableStyles(): Promise<ReadonlyMap<string, XmlNode>> {
+    const styles = new Map<string, XmlNode>();
+    const source = this.presentation;
+    const rel =
+      source === undefined
+        ? undefined
+        : [...source.rels.values()].find((r) => r.type === RELATIONSHIP_TYPE.tableStyles);
+    if (source === undefined || rel === undefined) return styles;
+    const typed =
+      !rel.broken &&
+      !rel.external &&
+      (await this.pkg.contentType(rel.target)) === CONTENT_TYPE.tableStyles;
+    const root = typed ? await this.pkg.xml(rel.target) : undefined;
+    if (root === undefined || !is(root, NS.a, "tblStyleLst")) {
+      // 05-import.md, "Недействительные связи": the styles count as absent.
+      this.diagnostics.add(
+        "import/broken-relationship",
+        "Table styles relationship is invalid; built-in defaults are used instead.",
+        {
+          data: {
+            part: source.part,
+            relationshipType: rel.type,
+            relationship: rel.id,
+            target: rel.target,
+          },
+        },
+      );
+      return styles;
+    }
+    for (const style of children(root, NS.a, "tblStyle")) {
+      const id = attr(style, "styleId");
+      if (id !== undefined && !styles.has(id)) styles.set(id, style);
+    }
+    return styles;
+  }
+
   private async gate(part: string, sink: DiagnosticSink): Promise<ImageOutcome> {
     const bytes = await this.pkg.bytes(part);
     if (bytes === undefined) {
@@ -121,6 +209,8 @@ function withData(d: Diagnostic, data: Record<string, unknown>): Diagnostic {
 /** What a context needs to know about the slide being imported. */
 export interface SlideScope {
   readonly session: ImportSession;
+  /** The slide part; charts are followed only from it (05-import.md, "Пакет"). */
+  readonly part: string;
   readonly theme: Theme;
   readonly colors: ColorEnvironment;
   readonly inheritance: Inheritance;
@@ -202,6 +292,45 @@ export function createContext(
       }
       return undefined;
     },
+    async chartPart(id) {
+      const rel = scope.rels.get(id);
+      if (scope.part !== slide.part) {
+        report("import/chart-dropped", "Chart outside the slide dropped.", {
+          reason: "not-on-slide",
+        });
+        return undefined;
+      }
+      if (rel?.external === true) {
+        report("import/external-link-dropped", "Chart linked from outside the file dropped.", {
+          relationship: id,
+        });
+        return undefined;
+      }
+      // The chart part's own relationships (workbooks) are never read (08-security.md).
+      // The content type is checked first: another part (an OLE binary) is not parsed.
+      const root =
+        rel === undefined ||
+        rel.broken ||
+        rel.type !== RELATIONSHIP_TYPE.chart ||
+        (await session.pkg.contentType(rel.target)) !== CONTENT_TYPE.chart
+          ? undefined
+          : await session.pkg.xml(rel.target);
+      if (root === undefined || !is(root, NS.c, "chartSpace")) {
+        report("import/broken-relationship", `Chart relationship ${id} is invalid.`, {
+          relationship: id,
+          ...(rel === undefined ? {} : { target: rel.target }),
+        });
+        return undefined;
+      }
+      return root;
+    },
+    themeAccent(index) {
+      const entry = theme.scheme.get(`accent${(((index % 6) + 6) % 6) + 1}`);
+      const color = entry === undefined ? undefined : context.resolveColor(entry);
+      if (color !== undefined) return color.color;
+      report("import/color-fallback", "Theme accent color is missing.", { reason: "accent" });
+      return "#000000";
+    },
     place,
     box(node) {
       for (const source of slide.inheritance.chain(node)) {
@@ -215,6 +344,9 @@ export function createContext(
       return readLink(hyperlink, scope, session, report);
     },
     themeStyle: (kind, index) => themeStyle(theme, kind, index),
+    tableStyle: (styleId) => session.tableStyle(styleId),
+    pace: (units) => session.pace(units),
+    chargeGridCells: (count) => session.chargeGridCells(count),
     claim(key) {
       if (slide.claims.has(key)) return false;
       slide.claims.add(key);

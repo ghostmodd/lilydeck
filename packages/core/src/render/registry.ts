@@ -1,6 +1,8 @@
 import type { ElementOfType, ElementType } from "../features/index.ts";
+import { chartRenderer } from "../features/chart/render.ts";
 import { imageRenderer } from "../features/image/render.ts";
 import { shapeRenderer } from "../features/shape/render.ts";
+import { tableRenderer } from "../features/table/render.ts";
 import type { FeatureRenderer } from "./contract.ts";
 
 export type RendererRegistry = {
@@ -18,4 +20,6 @@ export type RendererRegistry = {
 export const RENDERERS: RendererRegistry = {
   shape: shapeRenderer,
   image: imageRenderer,
+  table: tableRenderer,
+  chart: chartRenderer,
 };

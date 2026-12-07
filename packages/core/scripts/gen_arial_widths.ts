@@ -1,5 +1,5 @@
 /**
- * One-off generator of `src/semantic/text/arial_widths.ts` (04-semantic.md, "Подгонка
+ * One-off generator of `src/internal/text/arial_widths.ts` (04-semantic.md, "Подгонка
  * текста"): advance widths of Liberation Sans, which is metrically compatible with Arial.
  * The font files are not part of the repository; take them from the visual Docker image:
  *
@@ -98,7 +98,7 @@ function table(font: Font): string {
   return parts.join("\n");
 }
 
-const [regularPath, boldPath, outPath = "src/semantic/text/arial_widths.ts"] =
+const [regularPath, boldPath, outPath = "src/internal/text/arial_widths.ts"] =
   process.argv.slice(2);
 if (regularPath === undefined || boldPath === undefined) {
   console.error("usage: node scripts/gen_arial_widths.ts <Regular.ttf> <Bold.ttf> [out.ts]");

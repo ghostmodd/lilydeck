@@ -71,6 +71,8 @@ const SKELETON = [
   /^ppt\/slideLayouts\/(_rels\/)?slideLayout1\.xml(\.rels)?$/,
   /^ppt\/slides\/(_rels\/)?slide[1-9]\d*\.xml(\.rels)?$/,
   /^ppt\/media\/[0-9a-f]{32}\.(png|jpeg|gif)$/,
+  /^ppt\/charts\/(_rels\/)?chart[1-9]\d*\.xml(\.rels)?$/,
+  /^ppt\/embeddings\/Microsoft_Excel_Worksheet[1-9]\d*\.xlsx$/,
   /^ppt\/notesMasters\/(_rels\/)?notesMaster1\.xml(\.rels)?$/,
   /^ppt\/notesSlides\/(_rels\/)?notesSlide[1-9]\d*\.xml(\.rels)?$/,
 ];

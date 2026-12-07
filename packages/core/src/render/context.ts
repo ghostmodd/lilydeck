@@ -1,5 +1,6 @@
 // `RenderContext` implementation: sanitizing value readers, links, element boxes and the
 // text block shared by every feature that holds a `TextBody` (07-render.md, features/*.md).
+import { arialWidth } from "../internal/text/width.ts";
 import type { AssetMeta } from "../schema/asset.ts";
 import type { Deck, Slide } from "../schema/deck.ts";
 import { listLevel, listNumbers } from "../schema/numbering.ts";
@@ -256,6 +257,10 @@ export function createRenderContext(
     number,
     color,
     fontFamily,
+    textWidth: (value, size) =>
+      typeof value === "string" && typeof size === "number" && Number.isFinite(size) && size > 0
+        ? arialWidth(value, size)
+        : 0,
     element,
     link,
     box,

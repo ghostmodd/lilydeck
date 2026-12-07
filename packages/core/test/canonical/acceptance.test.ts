@@ -75,10 +75,10 @@ describe("01: unknown fields", () => {
     ]);
   });
 
-  it("01: geometries other than rect and element types table and chart are rejected in 0.1", () => {
+  it("01: geometries other than rect and unregistered element types are rejected", () => {
     const deck = canonicalExampleDeck();
     Object.assign(deck.slides[0]!.elements[0]!, { geometry: "ellipse" });
-    Object.assign(deck.slides[0]!.elements[1]!, { type: "table" });
+    Object.assign(deck.slides[0]!.elements[1]!, { type: "video" });
     expect(validate(deck).diagnostics).toEqual([
       expect.objectContaining({
         code: "schema/invalid-value",

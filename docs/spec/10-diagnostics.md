@@ -91,6 +91,7 @@ type Result<T> =
 | `limit/xml-namespaces` | error | объявлений пространств имён в XML-части больше лимита |
 | `limit/slides` | error | слайдов больше лимита |
 | `limit/elements` | error | элементов на слайде больше лимита |
+| `limit/grid-cells` | error | ячеек таблиц и точек диаграмм в импорте больше лимита |
 | `limit/json-size` | error | `deck.json` в контейнере больше лимита |
 | `limit/json-depth` | error | вложенность `deck.json` в контейнере больше лимита |
 

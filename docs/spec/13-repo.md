@@ -75,7 +75,7 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 
 | Модуль | Может импортировать |
 |---|---|
-| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `internal/ooxml/`, `internal/crc32.ts`, `internal/macrotask.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts`, `create_deck.ts` | только модули корня |
+| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `internal/ooxml/`, `internal/text/`, `internal/crc32.ts`, `internal/macrotask.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts`, `create_deck.ts` | только модули корня |
 | `import/` | корень, `internal/zip`, `internal/xml`, `features/*/import.ts` |
 | `export/` | корень, `internal/zip`, `internal/xml`, `features/*/export.ts` |
 | `render/` | корень, `features/*/render.ts` |

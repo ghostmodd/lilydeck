@@ -53,6 +53,7 @@
 | файл больше `maxFileBytes` | `limit/file-size` |
 | слайдов больше `maxSlides` | `limit/slides` |
 | элементов на слайде больше `maxElementsPerSlide` | `limit/elements` |
+| маленькая XML-таблица 50 × 200 без ячеек, повторённая на слайде, или такая же диаграмма: ячеек и точек больше `maxGridCells` | `limit/grid-cells` |
 | контейнер `.lilideck`, где `deck.json` вложен глубже лимита | `limit/json-depth` |
 | значения вне ограничений схемы: размер шрифта 0, непрозрачность 0, обрезка 0,6 + 0,6, текст длиннее лимита | импорт успешен, `import/value-clamped` или `import/element-dropped` |
 | картинка по внешней ссылке | `import/external-link-dropped` |

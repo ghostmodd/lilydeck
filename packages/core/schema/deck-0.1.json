@@ -638,6 +638,820 @@
                     "asset"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "table"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^e[1-9][0-9]{0,14}$"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": -100000,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -100000,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "w": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "h": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "slot": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "maximum": 100000,
+                        "description": "Multiple of 0.01."
+                      },
+                      "minItems": 1,
+                      "maxItems": 50
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "height": {
+                            "type": "number",
+                            "maximum": 100000,
+                            "description": "Multiple of 0.01."
+                          },
+                          "cells": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "object",
+                                      "properties": {
+                                        "paragraphs": {
+                                          "minItems": 1,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "runs": {
+                                                "minItems": 1,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "text": {
+                                                      "type": "string",
+                                                      "maxLength": 100000,
+                                                      "pattern": "^[\\t\\n\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$"
+                                                    },
+                                                    "font": {
+                                                      "type": "string",
+                                                      "pattern": "^[\\p{L}\\p{N} ._-]{1,64}$"
+                                                    },
+                                                    "size": {
+                                                      "type": "number",
+                                                      "minimum": 1,
+                                                      "maximum": 400,
+                                                      "description": "Multiple of 0.01."
+                                                    },
+                                                    "color": {
+                                                      "type": "string",
+                                                      "pattern": "^#[0-9A-F]{6}$"
+                                                    },
+                                                    "bold": {
+                                                      "type": "boolean",
+                                                      "default": false
+                                                    },
+                                                    "italic": {
+                                                      "type": "boolean",
+                                                      "default": false
+                                                    },
+                                                    "underline": {
+                                                      "type": "boolean",
+                                                      "default": false
+                                                    },
+                                                    "strike": {
+                                                      "type": "boolean",
+                                                      "default": false
+                                                    },
+                                                    "link": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "url": {
+                                                              "type": "string",
+                                                              "maxLength": 2048,
+                                                              "allOf": [
+                                                                {
+                                                                  "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$"
+                                                                },
+                                                                {
+                                                                  "pattern": "^(?:https?|mailto):"
+                                                                }
+                                                              ]
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "url"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "slide": {
+                                                              "type": "string",
+                                                              "pattern": "^s[1-9][0-9]{0,14}$"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "slide"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "text",
+                                                    "font",
+                                                    "size",
+                                                    "color"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "align": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "left",
+                                                  "center",
+                                                  "right",
+                                                  "justify"
+                                                ],
+                                                "default": "left"
+                                              },
+                                              "list": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "bullet",
+                                                  "number"
+                                                ]
+                                              },
+                                              "level": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 8,
+                                                "default": 0
+                                              },
+                                              "lineSpacing": {
+                                                "type": "number",
+                                                "minimum": 0.5,
+                                                "maximum": 3,
+                                                "description": "Multiple of 0.01.",
+                                                "default": 1
+                                              },
+                                              "spaceBefore": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1584,
+                                                "description": "Multiple of 0.01.",
+                                                "default": 0
+                                              },
+                                              "spaceAfter": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1584,
+                                                "description": "Multiple of 0.01.",
+                                                "default": 0
+                                              }
+                                            },
+                                            "required": [
+                                              "runs"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "valign": {
+                                          "type": "string",
+                                          "enum": [
+                                            "top",
+                                            "middle",
+                                            "bottom"
+                                          ],
+                                          "default": "top"
+                                        },
+                                        "inset": {
+                                          "type": "object",
+                                          "properties": {
+                                            "l": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 100000,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "t": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 100000,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "r": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 100000,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "b": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 100000,
+                                              "description": "Multiple of 0.01."
+                                            }
+                                          },
+                                          "required": [
+                                            "l",
+                                            "t",
+                                            "r",
+                                            "b"
+                                          ],
+                                          "additionalProperties": false,
+                                          "default": {
+                                            "l": 7.2,
+                                            "t": 3.6,
+                                            "r": 7.2,
+                                            "b": 3.6
+                                          }
+                                        },
+                                        "wrap": {
+                                          "type": "boolean",
+                                          "default": true
+                                        }
+                                      },
+                                      "required": [
+                                        "paragraphs"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "fill": {
+                                      "type": "object",
+                                      "properties": {
+                                        "color": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9A-F]{6}$"
+                                        },
+                                        "opacity": {
+                                          "type": "number",
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 1,
+                                          "description": "Multiple of 0.01.",
+                                          "default": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "color"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "border": {
+                                      "type": "object",
+                                      "properties": {
+                                        "l": {
+                                          "type": "object",
+                                          "properties": {
+                                            "color": {
+                                              "type": "string",
+                                              "pattern": "^#[0-9A-F]{6}$"
+                                            },
+                                            "width": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 100,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "opacity": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 1,
+                                              "description": "Multiple of 0.01.",
+                                              "default": 1
+                                            }
+                                          },
+                                          "required": [
+                                            "color",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "t": {
+                                          "type": "object",
+                                          "properties": {
+                                            "color": {
+                                              "type": "string",
+                                              "pattern": "^#[0-9A-F]{6}$"
+                                            },
+                                            "width": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 100,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "opacity": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 1,
+                                              "description": "Multiple of 0.01.",
+                                              "default": 1
+                                            }
+                                          },
+                                          "required": [
+                                            "color",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "r": {
+                                          "type": "object",
+                                          "properties": {
+                                            "color": {
+                                              "type": "string",
+                                              "pattern": "^#[0-9A-F]{6}$"
+                                            },
+                                            "width": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 100,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "opacity": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 1,
+                                              "description": "Multiple of 0.01.",
+                                              "default": 1
+                                            }
+                                          },
+                                          "required": [
+                                            "color",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "b": {
+                                          "type": "object",
+                                          "properties": {
+                                            "color": {
+                                              "type": "string",
+                                              "pattern": "^#[0-9A-F]{6}$"
+                                            },
+                                            "width": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 100,
+                                              "description": "Multiple of 0.01."
+                                            },
+                                            "opacity": {
+                                              "type": "number",
+                                              "exclusiveMinimum": 0,
+                                              "maximum": 1,
+                                              "description": "Multiple of 0.01.",
+                                              "default": 1
+                                            }
+                                          },
+                                          "required": [
+                                            "color",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    },
+                                    "colSpan": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "default": 1
+                                    },
+                                    "rowSpan": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "default": 1
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "maxItems": 50
+                          }
+                        },
+                        "required": [
+                          "height",
+                          "cells"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 200
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "x",
+                    "y",
+                    "w",
+                    "h",
+                    "columns",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "chart"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^e[1-9][0-9]{0,14}$"
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": -100000,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -100000,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "w": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "h": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000,
+                      "description": "Multiple of 0.01."
+                    },
+                    "slot": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "chart": {
+                      "type": "string",
+                      "enum": [
+                        "bar",
+                        "line",
+                        "pie"
+                      ]
+                    },
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                        "maxLength": 500
+                      },
+                      "minItems": 1,
+                      "maxItems": 200
+                    },
+                    "series": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                            "maxLength": 500
+                          },
+                          "values": {
+                            "type": "array",
+                            "items": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "maxItems": 200
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "bar",
+                              "line"
+                            ],
+                            "default": "bar"
+                          },
+                          "axis": {
+                            "type": "string",
+                            "enum": [
+                              "secondary"
+                            ]
+                          },
+                          "showLine": {
+                            "type": "boolean",
+                            "default": true
+                          },
+                          "dataLabels": {
+                            "type": "boolean"
+                          },
+                          "labelPosition": {
+                            "type": "string",
+                            "enum": [
+                              "outEnd",
+                              "inEnd",
+                              "ctr",
+                              "inBase",
+                              "t",
+                              "b",
+                              "l",
+                              "r",
+                              "bestFit"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "values"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 50
+                    },
+                    "title": {
+                      "type": "string",
+                      "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                      "maxLength": 500
+                    },
+                    "legend": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "dataLabels": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "valueFormat": {
+                      "type": "string",
+                      "enum": [
+                        "0",
+                        "0.0",
+                        "0.00",
+                        "#,##0",
+                        "#,##0.0",
+                        "#,##0.00",
+                        "0%",
+                        "0.0%",
+                        "0.00%"
+                      ]
+                    },
+                    "textStyle": {
+                      "type": "object",
+                      "properties": {
+                        "font": {
+                          "type": "string",
+                          "pattern": "^[\\p{L}\\p{N} ._-]{1,64}$"
+                        },
+                        "size": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 400,
+                          "description": "Multiple of 0.01."
+                        },
+                        "color": {
+                          "type": "string",
+                          "pattern": "^#[0-9A-F]{6}$"
+                        }
+                      },
+                      "required": [
+                        "font",
+                        "size",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "colors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^#[0-9A-F]{6}$"
+                      }
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "vertical",
+                        "horizontal"
+                      ],
+                      "default": "vertical"
+                    },
+                    "grouping": {
+                      "type": "string",
+                      "enum": [
+                        "clustered",
+                        "stacked",
+                        "percentStacked"
+                      ],
+                      "default": "clustered"
+                    },
+                    "gapWidth": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 500,
+                      "default": 150
+                    },
+                    "overlap": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "default": 0
+                    },
+                    "categoryAxisTitle": {
+                      "type": "string",
+                      "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                      "maxLength": 500
+                    },
+                    "valueAxisTitle": {
+                      "type": "string",
+                      "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                      "maxLength": 500
+                    },
+                    "categoryAxis": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "valueAxis": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "valueScale": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "number"
+                        },
+                        "max": {
+                          "type": "number"
+                        },
+                        "majorUnit": {
+                          "type": "number"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "gridlines": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "secondaryAxisTitle": {
+                      "type": "string",
+                      "pattern": "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]*$",
+                      "maxLength": 500
+                    },
+                    "secondaryValueFormat": {
+                      "type": "string",
+                      "enum": [
+                        "0",
+                        "0.0",
+                        "0.00",
+                        "#,##0",
+                        "#,##0.0",
+                        "#,##0.00",
+                        "0%",
+                        "0.0%",
+                        "0.00%"
+                      ]
+                    },
+                    "secondaryValueAxis": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "secondaryScale": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "number"
+                        },
+                        "max": {
+                          "type": "number"
+                        },
+                        "majorUnit": {
+                          "type": "number"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "x",
+                    "y",
+                    "w",
+                    "h",
+                    "chart",
+                    "categories",
+                    "series",
+                    "textStyle",
+                    "colors"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "chart": {
+                            "const": "line"
+                          }
+                        },
+                        "required": [
+                          "chart"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "direction": false,
+                          "grouping": false,
+                          "gapWidth": false,
+                          "overlap": false
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "chart": {
+                            "const": "pie"
+                          }
+                        },
+                        "required": [
+                          "chart"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "direction": false,
+                          "grouping": false,
+                          "gapWidth": false,
+                          "overlap": false,
+                          "categoryAxisTitle": false,
+                          "valueAxisTitle": false,
+                          "valueAxis": false,
+                          "gridlines": false,
+                          "secondaryAxisTitle": false,
+                          "secondaryValueFormat": false,
+                          "secondaryValueAxis": false,
+                          "categoryAxis": false,
+                          "valueScale": false,
+                          "secondaryScale": false,
+                          "series": {
+                            "maxItems": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
                 }
               ]
             }

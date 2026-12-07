@@ -8,6 +8,7 @@ import { exportPptx } from "../../src/export/index.ts";
 import imageReference from "../../src/features/image/fixtures/image.deck.json" with { type: "json" };
 import withAssets from "../../src/features/image/fixtures/with_assets.deck.json" with { type: "json" };
 import shapeReference from "../../src/features/shape/fixtures/shape.deck.json" with { type: "json" };
+import tableReference from "../../src/features/table/fixtures/table.deck.json" with { type: "json" };
 import { importPptx } from "../../src/import/index.ts";
 import { normalize } from "../../src/normalize.ts";
 import type { Deck } from "../../src/schema/deck.ts";
@@ -37,6 +38,11 @@ async function roundTrip(deck: Deck, store: AssetStore): Promise<Deck> {
 }
 
 describe("import: round-trip (G2)", () => {
+  it("05 G2: table reference deck (merges by rows and columns, fills, borders, alignment)", async () => {
+    const deck = tableReference as Deck;
+    expect(await roundTrip(deck, await fixtureStore())).toEqual(withoutProvenance(deck));
+  });
+
   it("05 G2: shape reference deck", async () => {
     const deck = shapeReference as Deck;
     expect(await roundTrip(deck, await fixtureStore())).toEqual(withoutProvenance(deck));

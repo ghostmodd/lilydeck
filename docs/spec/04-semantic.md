@@ -110,13 +110,23 @@ interface TableValue {
 
 /** Данные диаграммы без геометрии, цветов и стиля текста. */
 type ChartValue =
-  | { chart: "bar"; categories: string[]; series: ChartSeries[]; title?: string; legend?: Legend;
-      dataLabels?: boolean; direction?: "vertical" | "horizontal"; grouping?: "clustered" | "stacked";
-      categoryAxisTitle?: string; valueAxisTitle?: string }
-  | { chart: "line"; categories: string[]; series: ChartSeries[]; title?: string; legend?: Legend;
-      dataLabels?: boolean; categoryAxisTitle?: string; valueAxisTitle?: string }
-  | { chart: "pie"; categories: string[]; series: ChartSeries[]; title?: string; legend?: Legend;
-      dataLabels?: boolean };
+  | { chart: "bar"; categories: string[]; series: ChartValueSeries[]; title?: string; legend?: Legend;
+      dataLabels?: boolean; valueFormat?: NumberFormat; direction?: "vertical" | "horizontal";
+      grouping?: "clustered" | "stacked" | "percentStacked"; categoryAxisTitle?: string;
+      valueAxisTitle?: string; secondaryAxisTitle?: string; secondaryValueFormat?: NumberFormat }
+  | { chart: "line"; categories: string[]; series: ChartValueSeries[]; title?: string; legend?: Legend;
+      dataLabels?: boolean; valueFormat?: NumberFormat; categoryAxisTitle?: string;
+      valueAxisTitle?: string; secondaryAxisTitle?: string; secondaryValueFormat?: NumberFormat }
+  | { chart: "pie"; categories: string[]; series: ChartValueSeries[]; title?: string; legend?: Legend;
+      dataLabels?: boolean; valueFormat?: NumberFormat };
+
+/** Ряд без оформления: `kind` и `axis` — как у ChartSeries в features/chart.md. */
+interface ChartValueSeries {
+  name: string;
+  values: (number | null)[];
+  kind?: "bar" | "line";
+  axis?: "secondary";
+}
 
 type Legend = "none" | "top" | "bottom" | "left" | "right";
 ```
@@ -176,7 +186,7 @@ interface TextMeasurer {
 }
 ```
 
-Оценщик по умолчанию не читает файлы шрифтов. Он использует встроенную таблицу ширин символов Arial для латиницы и кириллицы, обычного и жирного начертания. Таблица строится из метрик Liberation Sans: он метрически совместим с Arial и распространяется под свободной лицензией. Символы вне таблицы считаются шириной 1 em для иероглифов и 0,6 em для остальных. Для неизвестного шрифта применяется таблица Arial и выдаётся предупреждение `text/unknown-font-metrics`, один раз на шрифт в пакете.
+Оценщик по умолчанию не читает файлы шрифтов. Он использует встроенную таблицу ширин символов Arial для латиницы и кириллицы, обычного и жирного начертания. Таблица строится из метрик Liberation Sans: он метрически совместим с Arial и распространяется под свободной лицензией. Символы вне таблицы считаются шириной 1 em для иероглифов и 0,6 em для остальных. Для неизвестного шрифта применяется таблица Arial и выдаётся предупреждение `text/unknown-font-metrics`, один раз на шрифт в пакете. Таблица и правило ширины символа общие с рендером: ими измеряются подписи легенды диаграммы.
 
 Хост МОЖЕТ передать точный измеритель через `context.measurer`: на canvas в браузере или по файлам шрифтов в Node.
 
@@ -267,7 +277,7 @@ Outline — проекция только для чтения. Она детер
 - Декор шаблона попадает в `elements`: у него нет метки `slot`.
 - Фигура без текста и линия попадают в `elements` без поля `text`.
 - Фон выдаётся всегда: картинка-фон видна агенту только через него.
-- У диаграммы выдаётся и легенда, подставленная по умолчанию при создании.
+- У диаграммы выдаётся и легенда, подставленная по умолчанию при создании. Оформление рядов и осей (`showLine`, `dataLabels` и `labelPosition` ряда, `categoryAxis`, `valueAxis`, `gridlines`, `secondaryValueAxis`, `valueScale`, `secondaryScale`, `gapWidth`, `overlap`) в проекцию не входит; вид ряда, ось и форматы чисел — входят, потому что без них значения читаются неверно.
 
 Outline короче canonical в несколько раз. Полный canonical одного слайда хост отдаёт агенту по запросу, выбрав слайд из колоды.
 

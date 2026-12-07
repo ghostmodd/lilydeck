@@ -1,6 +1,8 @@
 import type { ElementOfType, ElementType } from "../features/index.ts";
+import { chartExporter } from "../features/chart/export.ts";
 import { imageExporter } from "../features/image/export.ts";
 import { shapeExporter } from "../features/shape/export.ts";
+import { tableExporter } from "../features/table/export.ts";
 import type { FeatureExporter } from "./contract.ts";
 
 export type ExporterRegistry = {
@@ -18,4 +20,6 @@ export type ExporterRegistry = {
 export const EXPORTERS: ExporterRegistry = {
   shape: shapeExporter,
   image: imageExporter,
+  table: tableExporter,
+  chart: chartExporter,
 };

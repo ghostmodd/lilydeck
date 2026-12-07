@@ -132,6 +132,7 @@ async function run(
 
   // Presentation: size, slide order, default text style, dropped content.
   const presentationRels = await pkg.rels(main.target);
+  session.presentation = { part: main.target, rels: presentationRels };
   scanDropped(session, main.target, presentationRels);
   if (child(presentation, NS.p, "embeddedFontLst") !== undefined) {
     if (!sink.diagnostics.some((d) => d.code === "import/font-embedded-dropped")) {

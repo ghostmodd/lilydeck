@@ -53,6 +53,7 @@ export const DIAGNOSTIC_CODES = {
   "limit/xml-namespaces": { severity: "error" },
   "limit/slides": { severity: "error" },
   "limit/elements": { severity: "error" },
+  "limit/grid-cells": { severity: "error" },
   "limit/json-size": { severity: "error" },
   "limit/json-depth": { severity: "error" },
 

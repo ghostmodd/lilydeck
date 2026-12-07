@@ -7,7 +7,7 @@ import { apply, type ApplyContext } from "../apply.ts";
 import type { Op } from "../ops/schema.ts";
 import type { TextSlot } from "../slots/text.ts";
 import { defaultTemplate } from "../template/default_template.ts";
-import { ARIAL_UNITS_PER_EM } from "./arial_widths.ts";
+import { ARIAL_UNITS_PER_EM } from "../../internal/text/arial_widths.ts";
 import { estimateTextHeight } from "./estimate.ts";
 import { defaultMeasurer, type TextMeasurer } from "./measure.ts";
 

@@ -124,3 +124,39 @@ describe("N3: abort inside one text body and during the assembly", () => {
     expect(result.diagnostics.map((d) => d.code)).toEqual(["import/aborted"]);
   });
 });
+
+describe("N3: abort inside large tables (decisions.md I120)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("N3: an abort lands while padded 50 × 200 tables are built", async () => {
+    // Each frame is a few kilobytes of XML that becomes 10 000 styled cells.
+    const rows = '<a:tr h="12700"/>'.repeat(200);
+    const grid = '<a:gridCol w="127000"/>'.repeat(50);
+    const table = (id: number) =>
+      `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="T"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr>` +
+      '<p:xfrm><a:off x="0" y="0"/><a:ext cx="12700" cy="12700"/></p:xfrm>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">' +
+      `<a:tbl><a:tblPr><a:tableStyleId>{00000000-0000-0000-0000-000000000000}</a:tableStyleId></a:tblPr><a:tblGrid>${grid}</a:tblGrid>${rows}</a:tbl>` +
+      "</a:graphicData></a:graphic></p:graphicFrame>";
+    let tree = pic({ id: 2, embed: "rIdP" });
+    for (let i = 0; i < 9; i++) tree += table(10 + i);
+    const bytes = buildPptx({
+      slides: [{ tree, rels: [{ id: "rIdP", type: "image", target: "../media/image1.png" }] }],
+      parts: [{ name: "ppt/media/image1.png", data: makePng(4, 4, () => [0, 0, 0]) }],
+    });
+    const controller = new AbortController();
+    const at: { time?: number } = {};
+    vi.stubGlobal("MessageChannel", undefined);
+    const result = await importPptx(bytes, {
+      signal: controller.signal,
+      store: abortingStore(controller, at),
+    });
+    const latency = performance.now() - (at.time ?? Number.NaN);
+    expect(result.diagnostics.filter((d) => d.severity === "error").map((d) => d.code)).toEqual([
+      "import/aborted",
+    ]);
+    expect(latency).toBeLessThan(100);
+  });
+});

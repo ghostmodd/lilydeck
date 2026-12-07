@@ -108,6 +108,7 @@ export async function importSlide(
   };
   const scope: SlideScope = {
     session,
+    part,
     theme,
     colors,
     inheritance: new Inheritance({ layout: layout.root, master: master.root, defaultTextStyle }),

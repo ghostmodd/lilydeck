@@ -100,12 +100,17 @@ function writePackage(
     parts,
     slideNumbers: new Map(deck.slides.map((slide, i) => [slide.id, i + 1])),
     mediaParts,
+    partNumbers: new Map<string, number>(),
+    partRelationships: new Map<string, Relationships>(),
     diagnostics: sink,
   };
   let bodies = 1;
   deck.slides.forEach((slide, i) => {
     bodies = Math.max(bodies, writeSlide(slide, i + 1, target));
   });
+  for (const [source, relationships] of target.partRelationships) {
+    parts.addXml(relsPartName(source), relationships.part());
+  }
   const hasNotes = deck.slides.some((slide) => slide.notes !== undefined);
 
   const root = new Relationships();

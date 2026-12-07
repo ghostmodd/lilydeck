@@ -1,3 +1,5 @@
+import type { ChartValue } from "./features/chart/outline.ts";
+import type { TableValue } from "./features/table/outline.ts";
 import { outlineElement, type OutlineElement } from "./features/index.ts";
 import { parseInlineMarkdown } from "./internal/inline_markdown/parse.ts";
 import { spansToMarkdown } from "./internal/inline_markdown/serialize.ts";
@@ -7,8 +9,8 @@ import type { ImageValue, TextItem, TextValue } from "./schema/values.ts";
 import { FORMAT_VERSION } from "./schema/version.ts";
 import { isRecord } from "./schema/walk.ts";
 
-/** Value of a filled slot, in the form `setSlot` takes it. Table and chart values come with their features. */
-export type OutlineSlotValue = TextValue | ImageValue;
+/** Value of a filled slot, in the form `setSlot` takes it (04-semantic.md, `SlotValue`). */
+export type OutlineSlotValue = TextValue | ImageValue | TableValue | ChartValue;
 
 export interface OutlineSlide {
   id: string;

@@ -8,15 +8,21 @@
  */
 import { z } from "zod";
 import type { Diagnostic } from "../diagnostics/types.ts";
+import { chartOutliner } from "./chart/outline.ts";
+import { chartFeature } from "./chart/schema.ts";
 import type { CheckContext, FeatureOutliner, OutlineElementBase } from "./contract.ts";
 import { imageOutliner } from "./image/outline.ts";
 import { imageFeature } from "./image/schema.ts";
 import { shapeOutliner } from "./shape/outline.ts";
 import { shapeFeature } from "./shape/schema.ts";
+import { tableOutliner } from "./table/outline.ts";
+import { tableFeature } from "./table/schema.ts";
 
 export const FEATURES = {
   shape: { schema: shapeFeature, outline: shapeOutliner },
   image: { schema: imageFeature, outline: imageOutliner },
+  table: { schema: tableFeature, outline: tableOutliner },
+  chart: { schema: chartFeature, outline: chartOutliner },
 } as const;
 
 type Features = typeof FEATURES;

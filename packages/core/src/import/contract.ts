@@ -38,7 +38,14 @@ export {
 } from "./ooxml.ts";
 export type { ColorValue, FillChoice, ShapeGeometry, StringRule } from "./ooxml.ts";
 /** DrawingML readers (fill, line, effects, text), the mirror of `export/drawingml.ts`. */
-export { readShapeFill, readStroke, readTextBody, reportEffects } from "./drawingml.ts";
+export {
+  readCellText,
+  readLine,
+  readShapeFill,
+  readStroke,
+  readTextBody,
+  reportEffects,
+} from "./drawingml.ts";
 import type { ColorValue } from "./ooxml.ts";
 
 /** Rectangle and transform in slide coordinates, points and degrees. */
@@ -120,6 +127,23 @@ export interface ImportContext {
   acceptImage(id: string): Promise<AssetRef | undefined>;
 
   /**
+   * Parsed chart part (`c:chartSpace`) behind relationship `id` of the current slide
+   * (05-import.md, "Пакет"; 08-security.md): only a chart relationship of the slide part
+   * itself, read under the part name rules and XML limits. The chart part's own
+   * relationships (embedded or external workbook) are never opened. Undefined when the
+   * chart cannot be read; the reason is already reported (`import/broken-relationship`,
+   * `import/external-link-dropped`, `import/chart-dropped` for a chart outside the slide).
+   */
+  chartPart(id: string): Promise<XmlNode | undefined>;
+
+  /**
+   * Theme accent color `accent<(index mod 6) + 1>` as `#RRGGBB`, for default series colors
+   * (features/chart.md, "Импорт"). A theme without that accent gives `#000000` with
+   * `import/color-fallback`.
+   */
+  themeAccent(index: number): string;
+
+  /**
    * Maps a box from the coordinate space of the enclosing groups to slide coordinates
    * (flip, then rotation, as in pptx). Identity outside groups.
    */
@@ -146,6 +170,32 @@ export interface ImportContext {
    * index 0 or a missing entry.
    */
   themeStyle(kind: "fill" | "line" | "effect", index: number): XmlNode | undefined;
+
+  /**
+   * Definition `a:tblStyle` of the table style `styleId` from the table styles part of the
+   * presentation (05-import.md, "Пакет"). The part is read once per import, on the first
+   * call, under the part name rules and XML limits. Undefined when the presentation has no
+   * such part, the style is not defined in it, or the relationship is broken (reported once
+   * per import as `import/broken-relationship`; the caller uses built-in defaults).
+   */
+  tableStyle(styleId: string): Promise<XmlNode | undefined>;
+
+  /**
+   * Counts `units` (default 1) of work inside the element being read: paragraphs and runs
+   * of text, table cells, chart points. Every few hundred units of the whole import it
+   * yields to a macrotask and checks the abort signal, so an abort lands within a bounded
+   * time however large one element is (05-import.md, "Конвейер"). Call it in every loop
+   * whose length comes from the file.
+   */
+  pace(units?: number): Promise<void>;
+
+  /**
+   * Charges `count` table cells (rows × columns) or chart points (series × categories) to
+   * the import limit `maxGridCells` before they are built; past the limit the import fails
+   * with `limit/grid-cells` (08-security.md, "Лимиты"). Throws an internal failure that the
+   * entry point turns into the result: never catch it.
+   */
+  chargeGridCells(count: number): void;
 
   /**
    * True the first time `key` is claimed on the current slide, false afterwards. For

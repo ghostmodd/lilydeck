@@ -11,7 +11,6 @@ import {
   TEXT_ANCHOR,
   reverseTable,
 } from "../internal/ooxml/text.ts";
-import { yieldToMacrotask } from "../internal/macrotask.ts";
 import { emuToPt } from "../internal/units.ts";
 import {
   attr,
@@ -33,7 +32,6 @@ import {
   type TextBody,
 } from "../schema/text.ts";
 import type { ImportContext } from "./contract.ts";
-import { checkAborted } from "./package.ts";
 import {
   NS,
   STRING_RULES,
@@ -138,6 +136,23 @@ export function readStroke(
   const ref = style === undefined ? undefined : child(style, NS.a, "lnRef");
   const themed =
     ref === undefined ? undefined : context.themeStyle("line", intAttr(ref, "idx") ?? 0);
+  return strokeOf(explicit, themed, ref, context);
+}
+
+/**
+ * A line element of another name with the content of `a:ln` (`a:lnL`, `a:lnR`, `a:lnT`,
+ * `a:lnB` of a table cell), by the rules of `readStroke`; `a:noFill` gives undefined.
+ */
+export function readLine(line: XmlNode, context: ImportContext): Stroke | undefined {
+  return strokeOf(line, undefined, undefined, context);
+}
+
+function strokeOf(
+  explicit: XmlNode | undefined,
+  themed: XmlNode | undefined,
+  ref: XmlNode | undefined,
+  context: ImportContext,
+): Stroke | undefined {
   if (explicit === undefined && themed === undefined) return undefined;
   const lines = [explicit, themed].filter((l): l is XmlNode => l !== undefined);
 
@@ -208,18 +223,11 @@ export function reportEffects(
   }
 }
 
-/**
- * Paragraphs and runs read between yields to the event loop: one text body can fill a
- * whole part, so the abort is also observed inside it (05-import.md, "Конвейер").
- */
-const TEXT_ITEMS_PER_YIELD = 512;
-
 /** Run properties resolved from the sources, before the built-in values. */
 interface TextScope {
   readonly context: ImportContext;
-  /** Paragraphs and runs read so far; see `TEXT_ITEMS_PER_YIELD`. */
-  items: number;
-  readonly node: XmlNode;
+  /** Paragraph-level property sources for a list level, nearest first. */
+  readonly levelSources: (level: number) => readonly XmlNode[];
   readonly fontScale: number;
   readonly lineReduction: number;
   readonly styleColor: XmlNode | undefined;
@@ -287,8 +295,7 @@ export async function readTextBody(
   const normal = autofit !== undefined && is(autofit, NS.a, "normAutofit");
   const scope: TextScope = {
     context,
-    items: 0,
-    node,
+    levelSources: (level) => context.textLevelSources(node, level),
     fontScale: normal ? (intAttr(autofit, "fontScale") ?? 100_000) / 100_000 : 1,
     lineReduction: normal ? (intAttr(autofit, "lnSpcReduction") ?? 0) / 100_000 : 0,
     styleColor: style === undefined ? undefined : child(style, NS.a, "fontRef"),
@@ -300,18 +307,94 @@ export async function readTextBody(
   return text.paragraphs.length === 0 ? undefined : text;
 }
 
-/** Yields and checks the abort every `TEXT_ITEMS_PER_YIELD` items. */
+/**
+ * Text of a table cell `a:tc` (features/table.md, "Импорт"): paragraphs of its `a:txBody`
+ * by the rules of `readTextBody`; vertical alignment and inset from `a:tcPr/@anchor` and
+ * `@marL`, `@marT`, `@marR`, `@marB`; never `wrap`. Paragraph-level sources are the
+ * cell's own `a:lstStyle`, then `styleSources` (the table style), then those of the
+ * graphic frame `frame` through `ImportContext.textLevelSources`. Undefined when the cell
+ * has no paragraph, or only one bare `a:p` (how export writes a cell without text).
+ */
+export async function readCellText(
+  tc: XmlNode,
+  frame: XmlNode,
+  styleSources: readonly XmlNode[],
+  context: ImportContext,
+): Promise<TextBody | undefined> {
+  const body = child(tc, NS.a, "txBody");
+  const items = body === undefined ? [] : elements(body).filter((c) => is(c, NS.a, "p"));
+  const first = items[0];
+  if (first === undefined || (items.length === 1 && elements(first).length === 0)) {
+    return undefined;
+  }
+  const tcPr = child(tc, NS.a, "tcPr");
+  const text: TextBody = { paragraphs: [] };
+  const anchor = tcPr === undefined ? undefined : attr(tcPr, "anchor");
+  const valign = anchor === undefined ? undefined : ANCHOR_VALUES.get(anchor);
+  if (valign !== undefined && valign !== "top") text.valign = valign;
+  if (anchor === "just" || anchor === "dist") {
+    context.diagnostics.add("import/text-degraded", "Vertical justification dropped.");
+  }
+  if ((tcPr === undefined ? "horz" : (attr(tcPr, "vert") ?? "horz")) !== "horz") {
+    context.diagnostics.add("import/text-degraded", "Vertical text dropped.");
+  }
+  const inset: { l: number; t: number; r: number; b: number } = { ...DEFAULT_INSET };
+  for (const [side, local] of [
+    ["l", "marL"],
+    ["t", "marT"],
+    ["r", "marR"],
+    ["b", "marB"],
+  ] as const) {
+    const emu = intAttr(tcPr, local);
+    if (emu === undefined) continue;
+    const value = clamp(emuToPt(emu), LIMITS.spacing.min, LIMITS.spacing.max);
+    if (value.clamped) {
+      context.diagnostics.add("import/value-clamped", "Cell inset clamped.", {
+        data: { field: `text.inset.${side}`, value: emuToPt(emu) },
+      });
+    }
+    inset[side] = value.value;
+  }
+  if (
+    Object.entries(inset).some(([k, v]) => DEFAULT_INSET[k as keyof typeof DEFAULT_INSET] !== v)
+  ) {
+    text.inset = inset;
+  }
+  const lstStyle = body === undefined ? undefined : child(body, NS.a, "lstStyle");
+  const scope: TextScope = {
+    context,
+    levelSources: (level) => {
+      const own = lstStyle === undefined ? undefined : child(lstStyle, NS.a, `lvl${level + 1}pPr`);
+      return [
+        ...(own === undefined ? [] : [own]),
+        ...styleSources,
+        ...context.textLevelSources(frame, level),
+      ];
+    },
+    fontScale: 1,
+    lineReduction: 0,
+    styleColor: undefined,
+  };
+  for (const p of items) {
+    await pace(scope);
+    text.paragraphs.push(await readParagraph(p, scope));
+  }
+  return text;
+}
+
+/**
+ * One paragraph or run read: one text body can fill a whole part, so the abort is also
+ * observed inside it, through the import-wide work counter (05-import.md, "Конвейер").
+ */
 async function pace(scope: TextScope): Promise<void> {
-  if (++scope.items % TEXT_ITEMS_PER_YIELD !== 0) return;
-  await yieldToMacrotask();
-  checkAborted(scope.context.signal);
+  await scope.context.pace();
 }
 
 async function readParagraph(p: XmlNode, scope: TextScope): Promise<Paragraph> {
   const { context } = scope;
   const pPr = child(p, NS.a, "pPr");
   const lvl = clamp(intAttr(pPr, "lvl") ?? 0, LIMITS.listLevel.min, LIMITS.listLevel.max).value;
-  const levelSources = context.textLevelSources(scope.node, lvl);
+  const levelSources = scope.levelSources(lvl);
   const sources = pPr === undefined ? levelSources : [pPr, ...levelSources];
   const fromSources = (local: string) =>
     sources.map((s) => attr(s, local)).find((v) => v !== undefined);

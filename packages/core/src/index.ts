@@ -19,6 +19,38 @@ export { ImageElementSchema } from "./features/image/schema.ts";
 export type { ImageElement } from "./features/image/schema.ts";
 export type { ShapeOutline } from "./features/shape/outline.ts";
 export type { ImageOutline } from "./features/image/outline.ts";
+export {
+  TABLE_LIMITS,
+  TableBorderSchema,
+  TableCellSchema,
+  TableElementSchema,
+  TableRowSchema,
+} from "./features/table/schema.ts";
+export type { TableBorder, TableCell, TableElement, TableRow } from "./features/table/schema.ts";
+export type { TableOutline, TableValue } from "./features/table/outline.ts";
+export {
+  ChartElementSchema,
+  ChartSeriesSchema,
+  ChartTextStyleSchema,
+  ValueScaleSchema,
+  CHART_KINDS,
+} from "./features/chart/schema.ts";
+export type {
+  ChartElement,
+  ChartKind,
+  ChartSeries,
+  ChartTextStyle,
+  LegendPosition,
+  LabelPosition,
+  NumberFormat,
+  ValueScale,
+} from "./features/chart/schema.ts";
+export type {
+  ChartLegend,
+  ChartOutline,
+  ChartValue,
+  ChartValueSeries,
+} from "./features/chart/outline.ts";
 
 export { DIAGNOSTIC_CODES } from "./diagnostics/codes.ts";
 export type { DiagnosticCode } from "./diagnostics/codes.ts";

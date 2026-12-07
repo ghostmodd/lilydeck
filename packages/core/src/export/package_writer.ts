@@ -39,6 +39,11 @@ export class PackageWriter {
     this.#add({ name, data: bytes, compress: false, contentType: undefined });
   }
 
+  /** Adds an already compressed binary part (an embedded package) with an override content type. */
+  addBinary(name: string, bytes: Uint8Array, contentType: string): void {
+    this.#add({ name, data: bytes, compress: false, contentType });
+  }
+
   /** The archive bytes. Deterministic for equal parts. */
   toZip(): Uint8Array {
     const parts = orderEntries([...this.#parts.values()]);

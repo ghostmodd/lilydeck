@@ -10,7 +10,7 @@ import { roundToStep } from "./primitives.ts";
  * on computed values that have not passed `validate` yet.
  *
  * Supported schema kinds are those the canonical model uses: object, array, record,
- * union (plain and discriminated), optional and leaves.
+ * union (plain and discriminated), optional, nullable and leaves.
  */
 
 type Schema = z.core.$ZodType;
@@ -32,7 +32,8 @@ const defOf = (schema: Schema): Def => schema._zod.def as unknown as Def;
 function chain(schema: Schema): Schema[] {
   const result = [schema];
   let current = schema;
-  while (defOf(current).type === "optional") {
+  // `nullable` (table positions) unwraps like `optional`: a `null` value is a leaf below.
+  while (defOf(current).type === "optional" || defOf(current).type === "nullable") {
     const inner = defOf(current).innerType;
     if (inner === undefined) break;
     current = inner;

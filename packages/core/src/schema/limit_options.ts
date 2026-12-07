@@ -51,6 +51,11 @@ export interface ImportLimits extends ZipLimits, XmlLimits, JsonLimits {
   maxSlides: number;
   /** Elements produced for one slide, decor included. Exceeded: `limit/elements`. */
   maxElementsPerSlide: number;
+  /**
+   * Table cells (rows × columns) and chart points (series × categories) of the whole
+   * import, charged before they are built. Exceeded: `limit/grid-cells`.
+   */
+  maxGridCells: number;
 }
 
 export const DEFAULT_ZIP_LIMITS: Readonly<ZipLimits> = Object.freeze({
@@ -79,6 +84,7 @@ export const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits> = Object.freeze({
   // The canonical model's own maxima (01-canonical.md): one source for both numbers.
   maxSlides: LIMITS.slides,
   maxElementsPerSlide: LIMITS.elementsPerSlide,
+  maxGridCells: 100_000,
   ...DEFAULT_JSON_LIMITS,
 });
 

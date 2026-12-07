@@ -17,8 +17,10 @@ import { commands, page, server } from "vitest/browser";
 import { afterEach, describe, expect, it } from "vitest";
 import { renderSlide } from "../../src/render/index.ts";
 import type { Deck } from "../../src/schema/deck.ts";
+import chartDeck from "../../src/features/chart/fixtures/chart.deck.json" with { type: "json" };
 import imageDeck from "../../src/features/image/fixtures/image.deck.json" with { type: "json" };
 import shapeDeck from "../../src/features/shape/fixtures/shape.deck.json" with { type: "json" };
+import tableDeck from "../../src/features/table/fixtures/table.deck.json" with { type: "json" };
 import showcaseDeck from "../../src/semantic/fixtures/showcase.deck.json" with { type: "json" };
 
 /** Set by vitest.config.ts from the `CI` environment variable. */
@@ -79,6 +81,8 @@ async function show(deck: Deck, slideId: string, assetUrl?: (id: string) => stri
 const cases: { name: string; deck: () => Deck; images: boolean }[] = [
   { name: "shape", deck: () => structuredClone(shapeDeck) as Deck, images: false },
   { name: "image", deck: () => structuredClone(imageDeck) as Deck, images: true },
+  { name: "table", deck: () => structuredClone(tableDeck) as Deck, images: false },
+  { name: "chart", deck: () => structuredClone(chartDeck) as Deck, images: false },
   { name: "showcase", deck: () => structuredClone(showcaseDeck) as Deck, images: true },
   { name: "image-placeholders", deck: () => structuredClone(imageDeck) as Deck, images: false },
 ];

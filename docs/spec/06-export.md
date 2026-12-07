@@ -53,7 +53,8 @@ interface ExportOptions {
 | `ppt/slideLayouts/slideLayout1.xml` и связи | всегда | единственный макет `lilideck` |
 | `ppt/slides/slide<N>.xml` и связи | по одной на слайд | `N` — номер слайда по порядку с 1 |
 | `ppt/media/<AssetId>.<ext>` | по одной на ассет | байты из хранилища без изменений |
-| `ppt/charts/chart<N>.xml` | по одной на диаграмму | см. [features/chart.md](features/chart.md) |
+| `ppt/charts/chart<N>.xml` и её связи | по одной на диаграмму | см. [features/chart.md](features/chart.md) |
+| `ppt/embeddings/Microsoft_Excel_Worksheet<N>.xlsx` | по одной на диаграмму, `N` — номер диаграммы | минимальная книга с данными диаграммы, тип содержимого `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` (decisions.md I130) |
 | `ppt/notesMasters/notesMaster1.xml`, его связи и `ppt/theme/theme2.xml` | если хотя бы у одного слайда есть заметки | статический мастер заметок и его тема |
 | `ppt/notesSlides/notesSlide<N>.xml` и связи | по одной на слайд с заметками | текст заметок |
 

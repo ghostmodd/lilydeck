@@ -26,19 +26,24 @@ const MEDIA: ReadonlySet<string> = new Set([
   RELATIONSHIP_TYPE.audio,
   RELATIONSHIP_TYPE.media,
 ]);
+/** External targets reported with the element that uses them, or kept (hyperlinks). */
+const WITH_ELEMENT: ReadonlySet<string> = new Set([
+  RELATIONSHIP_TYPE.hyperlink,
+  RELATIONSHIP_TYPE.image,
+  RELATIONSHIP_TYPE.chart,
+]);
 
 /**
  * Diagnostic for a relationship the importer does not follow, or undefined when it is
  * followed or silently ignored (comments, tags, custom XML, thumbnails, printer
  * settings). External targets other than hyperlinks and pictures are
- * `import/external-link-dropped`. Pictures and media are reported by the image importer
- * with the element (image.md, "Импорт"), so they are not reported here.
+ * `import/external-link-dropped`. Pictures, media and charts are reported by their
+ * importers with the element (image.md, chart.md, "Импорт"), so they are not reported here.
  */
 export function droppedRelationship(type: string, external: boolean): DiagnosticCode | undefined {
   const dropped = DROPPED.get(type);
   if (dropped !== undefined) return dropped;
   if (MEDIA.has(type)) return undefined;
-  if (external && type !== RELATIONSHIP_TYPE.hyperlink && type !== RELATIONSHIP_TYPE.image)
-    return "import/external-link-dropped";
+  if (external && !WITH_ELEMENT.has(type)) return "import/external-link-dropped";
   return undefined;
 }

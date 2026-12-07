@@ -1,0 +1,708 @@
+{
+  "version": "0.1",
+  "size": {
+    "w": 960,
+    "h": 540
+  },
+  "assets": {},
+  "slides": [
+    {
+      "id": "s1",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e1",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 460,
+          "chart": "bar",
+          "categories": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "series": [
+            {
+              "name": "2025",
+              "values": [
+                12.5,
+                18,
+                null,
+                21.75
+              ]
+            },
+            {
+              "name": "2026",
+              "values": [
+                -3.25,
+                22,
+                30,
+                0.1
+              ]
+            }
+          ],
+          "title": "Revenue & costs <by quarter>",
+          "legend": "bottom",
+          "dataLabels": true,
+          "textStyle": {
+            "font": "Arial",
+            "size": 12,
+            "color": "#595959"
+          },
+          "colors": [
+            "#2563EB",
+            "#F59E0B"
+          ],
+          "categoryAxisTitle": "Quarter",
+          "valueAxisTitle": "Million \"USD\""
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e2",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 420,
+          "h": 460,
+          "chart": "bar",
+          "categories": [
+            "North",
+            "South",
+            "East"
+          ],
+          "series": [
+            {
+              "name": "Online",
+              "values": [
+                5,
+                7,
+                1000000
+              ]
+            },
+            {
+              "name": "Retail",
+              "values": [
+                3,
+                null,
+                2
+              ]
+            },
+            {
+              "name": "Partners",
+              "values": [
+                1.5,
+                2.5,
+                0
+              ]
+            }
+          ],
+          "legend": "right",
+          "textStyle": {
+            "font": "Georgia",
+            "size": 10.5,
+            "color": "#1F2933"
+          },
+          "colors": [
+            "#10B981",
+            "#EF4444",
+            "#8B5CF6"
+          ],
+          "direction": "horizontal",
+          "grouping": "stacked"
+        },
+        {
+          "id": "e3",
+          "type": "chart",
+          "x": 492,
+          "y": 40,
+          "w": 420,
+          "h": 220,
+          "chart": "bar",
+          "categories": [
+            "A",
+            "B"
+          ],
+          "series": [
+            {
+              "name": "Only",
+              "values": [
+                1,
+                2
+              ]
+            }
+          ],
+          "textStyle": {
+            "font": "Arial",
+            "size": 12,
+            "color": "#595959"
+          },
+          "colors": [
+            "#14B8A6"
+          ],
+          "direction": "horizontal",
+          "valueAxisTitle": "Count"
+        },
+        {
+          "id": "e4",
+          "type": "chart",
+          "x": 492,
+          "y": 280,
+          "w": 420,
+          "h": 220,
+          "chart": "bar",
+          "categories": [
+            "2024",
+            "2025",
+            "2026"
+          ],
+          "series": [
+            {
+              "name": "Plan",
+              "values": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "name": "Extra",
+              "values": [
+                -1,
+                2,
+                null
+              ]
+            }
+          ],
+          "title": "Stacked columns",
+          "legend": "left",
+          "dataLabels": true,
+          "textStyle": {
+            "font": "Arial",
+            "size": 9,
+            "color": "#000000"
+          },
+          "colors": [
+            "#2563EB",
+            "#F59E0B"
+          ],
+          "grouping": "stacked"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "background": {
+        "color": "#F5F7FA"
+      },
+      "elements": [
+        {
+          "id": "e5",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 864,
+          "h": 460,
+          "chart": "line",
+          "categories": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun"
+          ],
+          "series": [
+            {
+              "name": "Visitors",
+              "values": [
+                120,
+                135,
+                null,
+                160,
+                158,
+                171
+              ]
+            },
+            {
+              "name": "Signups",
+              "values": [
+                12,
+                15,
+                14,
+                null,
+                null,
+                22
+              ]
+            }
+          ],
+          "title": "Traffic",
+          "legend": "top",
+          "dataLabels": true,
+          "textStyle": {
+            "font": "Verdana",
+            "size": 14,
+            "color": "#52606D"
+          },
+          "colors": [
+            "#1D4ED8",
+            "#6D28D9"
+          ],
+          "categoryAxisTitle": "Month",
+          "valueAxisTitle": "People"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e6",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 420,
+          "h": 460,
+          "chart": "pie",
+          "categories": [
+            "Direct",
+            "Search",
+            "Social",
+            "Referral"
+          ],
+          "series": [
+            {
+              "name": "Share",
+              "values": [
+                40,
+                30.5,
+                0,
+                29.5
+              ]
+            }
+          ],
+          "title": "Sources",
+          "legend": "left",
+          "dataLabels": true,
+          "textStyle": {
+            "font": "Arial",
+            "size": 12,
+            "color": "#595959"
+          },
+          "colors": [
+            "#2563EB",
+            "#F59E0B",
+            "#10B981",
+            "#EF4444"
+          ]
+        },
+        {
+          "id": "e7",
+          "type": "chart",
+          "x": 492,
+          "y": 40,
+          "w": 420,
+          "h": 460,
+          "chart": "pie",
+          "categories": [
+            "All"
+          ],
+          "series": [
+            {
+              "name": "Whole",
+              "values": [
+                1
+              ]
+            }
+          ],
+          "textStyle": {
+            "font": "Arial",
+            "size": 12,
+            "color": "#595959"
+          },
+          "colors": [
+            "#8B5CF6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e8",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 560,
+          "h": 460,
+          "chart": "bar",
+          "categories": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "series": [
+            {
+              "name": "План",
+              "values": [
+                120,
+                135,
+                150
+              ]
+            },
+            {
+              "name": "Факт",
+              "values": [
+                110,
+                140,
+                null
+              ]
+            },
+            {
+              "name": "Delta",
+              "values": [
+                -0.0833,
+                0.037,
+                0.0667
+              ],
+              "kind": "line",
+              "axis": "secondary",
+              "showLine": false,
+              "dataLabels": true
+            },
+            {
+              "name": "Affinity",
+              "values": [
+                0.95,
+                1.17,
+                1.05
+              ],
+              "kind": "line",
+              "axis": "secondary",
+              "showLine": false,
+              "dataLabels": true
+            }
+          ],
+          "title": "План и факт",
+          "legend": "bottom",
+          "textStyle": {
+            "font": "Arial",
+            "size": 10,
+            "color": "#595959"
+          },
+          "colors": [
+            "#2563EB",
+            "#F59E0B",
+            "#10B981",
+            "#EF4444"
+          ],
+          "gapWidth": 80,
+          "overlap": -20,
+          "gridlines": false,
+          "secondaryAxisTitle": "Доля",
+          "secondaryValueFormat": "0%"
+        },
+        {
+          "id": "e9",
+          "type": "chart",
+          "x": 632,
+          "y": 40,
+          "w": 280,
+          "h": 220,
+          "chart": "bar",
+          "categories": [
+            "SOV",
+            "SOS"
+          ],
+          "series": [
+            {
+              "name": "Сбер (18*)",
+              "values": [
+                0.58,
+                0.37
+              ]
+            },
+            {
+              "name": "СовкомБанк (20)",
+              "values": [
+                0.42,
+                0.63
+              ]
+            }
+          ],
+          "legend": "right",
+          "dataLabels": true,
+          "valueFormat": "0%",
+          "textStyle": {
+            "font": "Arial",
+            "size": 9,
+            "color": "#404040"
+          },
+          "colors": [
+            "#21A038",
+            "#1F4E9C"
+          ],
+          "grouping": "percentStacked",
+          "gapWidth": 50,
+          "valueAxis": false,
+          "gridlines": false
+        },
+        {
+          "id": "e10",
+          "type": "chart",
+          "x": 632,
+          "y": 280,
+          "w": 280,
+          "h": 220,
+          "chart": "line",
+          "categories": [
+            "Jan",
+            "Feb",
+            "Mar"
+          ],
+          "series": [
+            {
+              "name": "Rate",
+              "values": [
+                0.012,
+                0.034,
+                0.051
+              ]
+            },
+            {
+              "name": "Volume",
+              "values": [
+                1200,
+                1500,
+                900
+              ],
+              "axis": "secondary",
+              "dataLabels": true
+            }
+          ],
+          "legend": "top",
+          "valueFormat": "0.0%",
+          "textStyle": {
+            "font": "Arial",
+            "size": 9,
+            "color": "#595959"
+          },
+          "colors": [
+            "#8B5CF6",
+            "#14B8A6"
+          ],
+          "secondaryValueAxis": false,
+          "valueAxisTitle": "Rate"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "background": {
+        "color": "#FFFFFF"
+      },
+      "elements": [
+        {
+          "id": "e11",
+          "type": "chart",
+          "x": 48,
+          "y": 40,
+          "w": 560,
+          "h": 460,
+          "chart": "bar",
+          "categories": [
+            "Первый",
+            "Россия 1",
+            "НТВ",
+            "СТС"
+          ],
+          "series": [
+            {
+              "name": "План",
+              "values": [
+                100,
+                95,
+                80,
+                60
+              ],
+              "labelPosition": "inEnd"
+            },
+            {
+              "name": "Факт",
+              "values": [
+                108.08,
+                119.4,
+                77.2,
+                64.9
+              ],
+              "labelPosition": "inEnd"
+            },
+            {
+              "name": "Delta",
+              "values": [
+                0.0808,
+                0.2568,
+                -0.035,
+                0.0817
+              ],
+              "kind": "line",
+              "axis": "secondary",
+              "showLine": false,
+              "labelPosition": "t"
+            },
+            {
+              "name": "Affinity",
+              "values": [
+                1.05,
+                1.17,
+                0.98,
+                1.1
+              ],
+              "kind": "line",
+              "axis": "secondary",
+              "showLine": false,
+              "labelPosition": "b"
+            }
+          ],
+          "legend": "top",
+          "dataLabels": true,
+          "valueFormat": "0",
+          "textStyle": {
+            "font": "Arial",
+            "size": 10,
+            "color": "#404040"
+          },
+          "colors": [
+            "#BFBFBF",
+            "#2563EB",
+            "#10B981",
+            "#EF4444"
+          ],
+          "gapWidth": 60,
+          "categoryAxis": false,
+          "gridlines": false,
+          "valueScale": {
+            "max": 220,
+            "majorUnit": 55
+          },
+          "secondaryValueFormat": "0%",
+          "secondaryValueAxis": false,
+          "secondaryScale": {
+            "min": -0.5,
+            "max": 1.5
+          }
+        },
+        {
+          "id": "e12",
+          "type": "chart",
+          "x": 632,
+          "y": 40,
+          "w": 280,
+          "h": 220,
+          "chart": "pie",
+          "categories": [
+            "A",
+            "B",
+            "C"
+          ],
+          "series": [
+            {
+              "name": "Sales",
+              "values": [
+                1234.5,
+                2345.25,
+                500
+              ],
+              "labelPosition": "outEnd"
+            }
+          ],
+          "legend": "bottom",
+          "dataLabels": true,
+          "valueFormat": "#,##0.0",
+          "textStyle": {
+            "font": "Arial",
+            "size": 9,
+            "color": "#595959"
+          },
+          "colors": [
+            "#2563EB",
+            "#F59E0B",
+            "#10B981"
+          ]
+        },
+        {
+          "id": "e13",
+          "type": "chart",
+          "x": 632,
+          "y": 280,
+          "w": 280,
+          "h": 220,
+          "chart": "line",
+          "categories": [
+            "Jan",
+            "Feb",
+            "Mar"
+          ],
+          "series": [
+            {
+              "name": "Units",
+              "values": [
+                12000,
+                15500,
+                9000
+              ],
+              "labelPosition": "l"
+            },
+            {
+              "name": "Rate",
+              "values": [
+                0.25,
+                0.5,
+                0.75
+              ],
+              "axis": "secondary"
+            }
+          ],
+          "dataLabels": true,
+          "valueFormat": "#,##0",
+          "secondaryValueFormat": "0.00",
+          "textStyle": {
+            "font": "Arial",
+            "size": 9,
+            "color": "#595959"
+          },
+          "colors": [
+            "#8B5CF6",
+            "#14B8A6"
+          ],
+          "valueScale": {
+            "min": 5000,
+            "max": 20000,
+            "majorUnit": 2500
+          },
+          "secondaryScale": {
+            "majorUnit": 0.25
+          }
+        }
+      ]
+    }
+  ]
+}
