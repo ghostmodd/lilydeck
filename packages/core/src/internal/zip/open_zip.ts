@@ -173,12 +173,18 @@ function readCentralDirectory(
         { entry: i },
       );
     }
-    const problem = partNameProblem(name);
+    // A directory entry (I106) is skipped when it is empty and its name without the slash is safe.
+    const isDirectory = name.endsWith("/") && declaredSize === 0;
+    const problem = partNameProblem(isDirectory ? name.slice(0, -1) : name);
     if (problem !== undefined) {
       return failure("import/unsafe-part-name", `Unsafe entry name: ${problem}.`, {
         name,
         reason: problem,
       });
+    }
+    if (isDirectory) {
+      pos = next;
+      continue;
     }
     const key = partKey(name);
     if (keys.has(key)) {

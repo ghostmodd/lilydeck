@@ -58,6 +58,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Core tests, then the MCP server tests (packages/mcp, 14-mcp.md).
       - run: pnpm test
       - name: Fuzzing, short budget
         run: pnpm test:fuzz
@@ -91,6 +92,13 @@ jobs:
         working-directory: packages/core
         run: |
           for entry in lilideck lilideck/import lilideck/export lilideck/render lilideck/semantic lilideck/bundle; do
+            node --input-type=module -e "await import('$entry')"
+          done
+      # 14-mcp.md, "Сборка": the server package imports through each entry point (self-reference).
+      - name: Every MCP server entry point imports in Node
+        working-directory: packages/mcp
+        run: |
+          for entry in lilideck-mcp lilideck-mcp/http lilideck-mcp/node; do
             node --input-type=module -e "await import('$entry')"
           done
       # D6: builds the package, follows the chunk imports of dist/index.js (no fflate or sax code)

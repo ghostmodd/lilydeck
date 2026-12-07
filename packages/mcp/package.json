@@ -1,0 +1,49 @@
+{
+  "name": "lilideck-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server over lilideck: decks, operations, outline, pptx import and export for AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "lilideck-mcp": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "default": "./dist/http.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "pnpm --filter lilideck run build && tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test": "pnpm --filter lilideck run build && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "lilideck": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^22.20.7",
+    "tsdown": "^0.23.8",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

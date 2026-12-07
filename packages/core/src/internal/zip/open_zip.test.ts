@@ -131,6 +131,28 @@ describe("openZip: unsafe names (import/unsafe-part-name)", () => {
     },
   );
 
+  it("skips empty directory entries and keeps the files", () => {
+    const opened = openZip(
+      craftZip([
+        { name: "ppt/" },
+        { name: "ppt/media/", method: 8 },
+        { name: "ppt/presentation.xml", content: small },
+      ]),
+    );
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+    expect(opened.value.entries.map((entry) => entry.name)).toEqual(["ppt/presentation.xml"]);
+    expect(opened.value.get("ppt/")).toBeUndefined();
+  });
+
+  it.each(["/", "a//", "../", "/abs/", "a/../"])("rejects the directory entry %j", (name) => {
+    expect(openCode(craftZip([{ name }]))).toBe("import/unsafe-part-name");
+  });
+
+  it("rejects a name ending with a slash that has content", () => {
+    expect(openCode(craftZip([{ name: "ppt/", content: small }]))).toBe("import/unsafe-part-name");
+  });
+
   it("rejects non-ASCII bytes without the UTF-8 flag", () => {
     expect(
       openCode(craftZip([{ name: "x", rawName: new Uint8Array([0x61, 0xe9]), content: small }])),

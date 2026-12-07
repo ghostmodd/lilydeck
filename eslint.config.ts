@@ -453,6 +453,174 @@ const appBlocks = [
   },
 ];
 
+/**
+ * packages/mcp (13-repo.md, "Правила пакета packages/mcp"): the core only through the public
+ * entry points of `lilideck`; the SDK only through the root of `@modelcontextprotocol/server`
+ * (`/stdio` in src/node/); the client SDK is a test dependency; Node modules and the
+ * globals `Buffer` and `process` only in src/node/; src/http/ and src/node/ are reached only
+ * from where the table allows.
+ */
+const MCP = "packages/mcp/src";
+
+const MCP_NODE_MESSAGE =
+  "lilideck-mcp is isomorphic outside src/node/: Node modules are forbidden (13-repo.md).";
+
+const mcpNodeBuiltins: PathRule[] = nodeBuiltins.map(({ name }) => ({
+  name,
+  message: MCP_NODE_MESSAGE,
+}));
+
+const mcpCore: Pattern[] = [
+  {
+    regex: "^lilideck/(?!(import|export|render|semantic|bundle|schema/[^/]+\\.json)$)",
+    message: "The server uses only the public entry points of lilideck (13-repo.md).",
+  },
+  {
+    regex: "(^|/)packages/core(/|$)|^(\\.\\./)+core(/|$)",
+    message: "The core is imported by package name only, never by a relative path (13-repo.md).",
+  },
+  {
+    regex: "^@modelcontextprotocol/client($|/)",
+    message:
+      "@modelcontextprotocol/client is a test dependency; src/ must not import it (13-repo.md).",
+  },
+];
+
+const mcpServerRootOnly: Pattern = {
+  regex: "^@modelcontextprotocol/server/",
+  message:
+    "Only the root of @modelcontextprotocol/server outside src/node/; /stdio is for src/node/ (13-repo.md).",
+};
+
+const mcpServerStdioOnly: Pattern = {
+  regex: "^@modelcontextprotocol/server/(?!stdio$)",
+  message:
+    "src/node/ may use only the root and /stdio of @modelcontextprotocol/server (13-repo.md).",
+};
+
+const mcpDir = (name: "http" | "node"): Pattern => ({
+  regex: `^(\\.{1,2}/)+(.*/)?${name}(/|$)`,
+  message: `src/${name}/ is not reachable from this module (13-repo.md, packages/mcp rules).`,
+});
+
+/** The package's own name: src/ reaches its modules by relative path, never through it. */
+const mcpSelf: Pattern = {
+  regex: "^lilideck-mcp($|/)",
+  message:
+    "src/ imports its own modules by relative path; lilideck-mcp/* would bypass the rules below (13-repo.md).",
+};
+
+/**
+ * Specifiers that name a module outside the rules above: an absolute path, a URL of any
+ * scheme but `node:` (`file:`, `data:`, a drive letter), or a percent-encoded name that the
+ * directory patterns would not recognise.
+ */
+const mcpOpaque: Pattern[] = [
+  {
+    regex: "^([/\\\\]|(?!node:)[A-Za-z][A-Za-z0-9+.-]*:)",
+    message:
+      "src/ imports by package name or relative path only: no absolute paths or URLs (13-repo.md).",
+  },
+  {
+    regex: "%",
+    message: "Percent-encoded import specifiers bypass the import rules (13-repo.md).",
+  },
+];
+
+/** Dynamic `import()` is not checked by `no-restricted-imports`: there is none in src/. */
+const MCP_DYNAMIC_IMPORT = {
+  selector: "ImportExpression",
+  message: "Dynamic import() bypasses the import rules; use a static import (13-repo.md).",
+};
+
+const MCP_NODE_GLOBALS = [
+  "Buffer",
+  "process",
+  "global",
+  "require",
+  "module",
+  "__dirname",
+  "__filename",
+];
+/**
+ * The global object under any name: through it every Node global is one alias, destructuring
+ * or `Reflect.get` away, so isomorphic code uses bare globals (`crypto`, `atob`) only.
+ */
+const MCP_GLOBAL_OBJECT_NAMES = ["globalThis", "self", "window", "global"];
+const MCP_GLOBAL_OBJECTS = `/^(${MCP_GLOBAL_OBJECT_NAMES.join("|")})$/`;
+const MCP_NODE_GLOBAL_NAMES = `/^(${MCP_NODE_GLOBALS.join("|")})$/`;
+
+/** `globalThis.process`, `self["Buffer"]`, `(globalThis as any).process` and the like. */
+const MCP_GLOBAL_ALIASES = ["object.name", "object.expression.name"].flatMap((object) =>
+  ["property.name", "property.value"].map((property) => ({
+    selector: `MemberExpression[${object}=${MCP_GLOBAL_OBJECTS}][${property}=${MCP_NODE_GLOBAL_NAMES}]`,
+    message: "Node globals are allowed only in src/node/, also through globalThis (13-repo.md).",
+  })),
+);
+
+const mcpIsomorphicRules = (patterns: Pattern[]) => ({
+  "no-restricted-imports": [
+    "error",
+    {
+      paths: mcpNodeBuiltins,
+      patterns: [{ ...nodePrefix, message: MCP_NODE_MESSAGE }, mcpSelf, ...mcpOpaque, ...patterns],
+    },
+  ],
+  "no-restricted-globals": [
+    "error",
+    ...MCP_NODE_GLOBALS.map((name) => ({
+      name,
+      message: "Node globals are allowed only in src/node/ (13-repo.md).",
+    })),
+    ...MCP_GLOBAL_OBJECT_NAMES.filter((name) => !MCP_NODE_GLOBALS.includes(name)).map((name) => ({
+      name,
+      message:
+        "The global object is not used outside src/node/: it reaches Node globals (13-repo.md).",
+    })),
+  ],
+  "no-restricted-syntax": ["error", MCP_DYNAMIC_IMPORT, ...MCP_GLOBAL_ALIASES],
+  // Code from strings reaches every global without naming it.
+  "no-eval": "error",
+  "no-implied-eval": "error",
+  "no-new-func": "error",
+});
+
+/**
+ * Sources in any module flavour. Only TypeScript belongs in src/ (a test checks it); the
+ * JavaScript extensions are here so that a stray file is still held to the rules.
+ */
+const mcpFiles = (glob: string): string[] =>
+  ["ts", "mts", "cts", "js", "mjs", "cjs"].map((ext) => `${glob}.${ext}`);
+
+/** As in the core: no-implied-eval resolves `setTimeout("code")` through declared globals. */
+const MCP_TIMER_GLOBALS = {
+  globals: { setTimeout: "readonly", setInterval: "readonly" },
+} as const;
+
+const mcpBlocks = [
+  {
+    files: mcpFiles(`${MCP}/**/*`),
+    ignores: [`${MCP}/http/**`, `${MCP}/node/**`],
+    languageOptions: MCP_TIMER_GLOBALS,
+    rules: mcpIsomorphicRules([...mcpCore, mcpServerRootOnly, mcpDir("http"), mcpDir("node")]),
+  },
+  {
+    files: mcpFiles(`${MCP}/http/**/*`),
+    languageOptions: MCP_TIMER_GLOBALS,
+    rules: mcpIsomorphicRules([...mcpCore, mcpServerRootOnly, mcpDir("node")]),
+  },
+  {
+    files: mcpFiles(`${MCP}/node/**/*`),
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [...mcpCore, mcpServerStdioOnly, mcpSelf, ...mcpOpaque] },
+      ],
+      "no-restricted-syntax": ["error", MCP_DYNAMIC_IMPORT],
+    },
+  },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -461,6 +629,7 @@ export default tseslint.config(
       "**/coverage/**",
       "**/.svelte-kit/**",
       "packages/core/.vitest/**",
+      "**/.vitest/**",
       ".omc/**",
       ".claude/**",
       ".agents/**",
@@ -481,4 +650,5 @@ export default tseslint.config(
   },
   ...coreBlocks,
   ...appBlocks,
+  ...mcpBlocks,
 );

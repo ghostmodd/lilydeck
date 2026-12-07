@@ -29,6 +29,7 @@
 | [11-testing.md](11-testing.md) | виды тестов, обвязка LibreOffice, ручной чек-лист PowerPoint |
 | [12-preview-app.md](12-preview-app.md) | приложение `apps/preview` |
 | [13-repo.md](13-repo.md) | монорепо, точки входа, зависимости, инструменты |
+| [14-mcp.md](14-mcp.md) | MCP-сервер `lilideck-mcp`: инструменты, авторизация, хуки, хранилища, транспорты |
 | [features/shape.md](features/shape.md) | фигура с текстом |
 | [features/image.md](features/image.md) | изображение |
 | [features/table.md](features/table.md) | таблица |

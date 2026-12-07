@@ -8,7 +8,9 @@ import { importPptx } from "../../src/import/index.ts";
 import { validate } from "../../src/validate.ts";
 import { normalize } from "../../src/normalize.ts";
 import { FORMAT_VERSION } from "../../src/schema/version.ts";
+import { craftZip } from "../support/malicious/zip.ts";
 import { makePng } from "../support/png.ts";
+import { readPackage } from "../support/pptx.ts";
 import {
   MAIN_TYPES,
   buildPptx,
@@ -90,7 +92,26 @@ describe("05 pipeline and package", () => {
     });
     expect((await importOk(bytes)).deck.slides).toHaveLength(1);
   });
+
+  it("08 part names: a pptx repacked with directory entries imports like the original (I106)", async () => {
+    const original = buildPptx({ slides: [{ tree: text("Hello") }] });
+    const parts = await readPackage(original);
+    const directories = new Set([...parts.keys()].flatMap(parentDirectories));
+    const repacked = craftZip([
+      ...[...directories].sort().map((name) => ({ name })),
+      ...[...parts].map(([name, content]) => ({ name, content, method: 8 })),
+    ]);
+    const imported = await importOk(repacked);
+    expect(imported.deck).toEqual((await importOk(original)).deck);
+    expect(imported.codes).toEqual([]);
+  });
 });
+
+/** `ppt/slides/slide1.xml` → `["ppt/", "ppt/slides/"]`. */
+function parentDirectories(name: string): string[] {
+  const segments = name.split("/").slice(0, -1);
+  return segments.map((_, i) => `${segments.slice(0, i + 1).join("/")}/`);
+}
 
 describe("05 importer defects", () => {
   it("05 pipeline 7: an exception inside the importer becomes import/internal-error, never a throw", async () => {

@@ -4,6 +4,7 @@ import { normalize, validate, type AssetStore, type Deck, type Diagnostic } from
 import { unpackBundle } from "lilideck/bundle";
 import { importPptx } from "lilideck/import";
 import { detectFileKind } from "../file_kind.ts";
+import { PREVIEW_LIMITS } from "./limits.ts";
 import {
   isWorkerRequest,
   type AssetBytes,
@@ -31,7 +32,9 @@ self.addEventListener("message", (event: MessageEvent<unknown>) => {
 async function open(id: number, bytes: Uint8Array): Promise<WorkerResponse> {
   const kind = detectFileKind(bytes);
   if (kind === "json") return openJson(id, bytes);
-  const result = kind === "pptx" ? await importPptx(bytes) : await unpackBundle(bytes);
+  const options = { limits: PREVIEW_LIMITS };
+  const result =
+    kind === "pptx" ? await importPptx(bytes, options) : await unpackBundle(bytes, options);
   if (!result.ok) return failure(id, kind, result.diagnostics);
   const { deck, store } = result.value;
   return success(id, kind, deck, await collectAssets(deck, store), result.diagnostics);
