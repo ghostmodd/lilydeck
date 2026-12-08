@@ -12,7 +12,6 @@ export default defineConfig({
     export: "src/export/index.ts",
     render: "src/render/index.ts",
     semantic: "src/semantic/index.ts",
-    bundle: "src/bundle/index.ts",
   },
   format: "esm",
   platform: "neutral",

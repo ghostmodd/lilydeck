@@ -232,7 +232,6 @@ export interface DeckChangeEvent {
 export interface ExportEvent {
   deckId: DeckId;
   revision: number;
-  format: "pptx" | "lilideck";
   name: string;
   bytes: number;
   delivery: "workspace" | "inline";

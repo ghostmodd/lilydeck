@@ -29,7 +29,6 @@ packages/
       export/                 — точка входа `lilideck/export`
       render/                 — точка входа `lilideck/render`
       semantic/               — точка входа `lilideck/semantic`
-      bundle/                 — точка входа `lilideck/bundle`
     schema/                   — сгенерированные JSON Schema
   mcp/                        — пакет npm `lilideck-mcp`, см. [14-mcp.md](14-mcp.md)
     src/
@@ -62,7 +61,6 @@ docs/
 | `lilideck/export` | `exportPptx` | `zod`, `fflate` |
 | `lilideck/render` | `renderSlide` | `zod` |
 | `lilideck/semantic` | `apply`, `validateTemplate`, `defaultTemplate`, типы операций и шаблона, `TextMeasurer` | `zod` |
-| `lilideck/bundle` | `packBundle`, `unpackBundle` | `zod`, `fflate` |
 | `lilideck/schema/*.json` | JSON Schema: `deck-1.0.json`, `ops-1.0.json`, `template-1.0.json` | нет |
 
 Каждая точка входа экспортирует и типы своих параметров и результатов: `ImportOptions`, `ImportLimits`, `ExportOptions`, `RenderOptions`, `AssetGateOptions` и так далее.
@@ -80,9 +78,8 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 | `export/` | корень, `internal/zip`, `internal/xml`, `features/*/export.ts` |
 | `render/` | корень, `features/*/render.ts` |
 | `semantic/` | корень |
-| `bundle/` | корень, `internal/zip` |
 
-- `import/`, `export/`, `render/`, `semantic/` и `bundle/` не импортируют друг друга.
+- `import/`, `export/`, `render/` и `semantic/` не импортируют друг друга.
 - Части одной фичи не импортируют друг друга, кроме `schema.ts`.
 - Части фич берут общий код своей точки входа только через её `contract.ts`: `features/*/export.ts` — из `export/` только `contract.ts` (он реэкспортирует писатель DrawingML), `features/*/render.ts` — из `render/` только `contract.ts` и `read.ts`.
 - `apps/*` импортируют только публичные точки входа пакета `lilideck`; правило проверяется и в `.ts`, и в `.svelte` (парсер `svelte-eslint-parser`).

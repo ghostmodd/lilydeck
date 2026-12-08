@@ -10,8 +10,8 @@ where each rule lives in code. Implementation decisions: `docs/spec/decisions.md
   (`src/diagnostics/types.ts`). A thrown exception means a caller bug, a host bug (a
   callback breaking its contract) or a library defect (10-diagnostics, "Правила").
 - **One convention for options** (`schema/options.ts`; B1, B2). Applies to `importPptx`,
-  `unpackBundle`, `packBundle`, `exportPptx`, `admitAsset`, `createMemoryAssetStore`,
-  `apply` (`context`) and `renderSlide`:
+  `exportPptx`, `admitAsset`, `createMemoryAssetStore`, `apply` (`context`) and
+  `renderSlide`:
   - the options argument is `undefined` (all defaults) or a non-array object. `null`, an
     array or a primitive is a wrong argument type: `TypeError` (synchronous functions
     throw, async ones reject; 10 "Правила");
@@ -30,15 +30,15 @@ where each rule lives in code. Implementation decisions: `docs/spec/decisions.md
   draws the placeholder; `ImageProcessor.convert` returns PNG/JPEG/GIF bytes or
   `undefined`, the result passes the gate again; `AssetStore` methods follow
   `assets/types.ts`. An exception thrown by a callback propagates (I82) — except where
-  the function reads untrusted data and already reports host failures: `importPptx`,
-  `unpackBundle` (`import/internal-error`, I81) and the gate (a throwing processor is a
+  the function reads untrusted data and already reports host failures: `importPptx`
+  (`import/internal-error`, I81) and the gate (a throwing processor is a
   failed conversion).
 - **Preconditions without `Result`** (B4, I101, I105): `outline` and `normalize` expect a
   deck that passed `validate`; a value that is not a deck at all throws `TypeError`, other
   invalid input gives an unspecified result.
 - **Positional arguments are checked first** (I105): bytes that are not a `Uint8Array`
-  (`importPptx`, `unpackBundle`, `admitAsset`) and a store that is not an `AssetStore`
-  (`exportPptx`, `packBundle`, via `requireStore` in `schema/options.ts`) throw
+  (`importPptx`, `admitAsset`) and a store that is not an `AssetStore`
+  (`exportPptx`, via `requireStore` in `schema/options.ts`) throw
   `TypeError` before any work.
 - **`ok` iff no error.** `ok: false` exactly when a diagnostic has severity `error`.
   Build results with `createSink().result(value)` or `toResult(value, diagnostics)`;
@@ -89,7 +89,6 @@ Enforced by `eslint.config.ts`, proven by `test/node/lint_rules.test.ts`
 | `export/`                                                                                                                                                                                                                                                                                                                              | root, `internal/zip`, `internal/xml`, `features/*/export.ts`                                                                             |
 | `render/`                                                                                                                                                                                                                                                                                                                              | root, `features/*/render.ts`                                                                                                             |
 | `semantic/`                                                                                                                                                                                                                                                                                                                            | root                                                                                                                                     |
-| `bundle/`                                                                                                                                                                                                                                                                                                                              | root, `internal/zip`                                                                                                                     |
 | `features/*/import.ts`                                                                                                                                                                                                                                                                                                                 | root, own `schema.ts`, `internal/xml`, `import/contract.ts`                                                                              |
 | `features/*/export.ts`                                                                                                                                                                                                                                                                                                                 | root, own `schema.ts`, `internal/xml`, `export/contract.ts` (types and the DrawingML writers it re-exports; nothing else from `export/`) |
 | `features/*/render.ts`                                                                                                                                                                                                                                                                                                                 | root, own `schema.ts`, `render/contract.ts`                                                                                              |
@@ -109,7 +108,6 @@ Imports inside `src/` are relative with an explicit `.ts` extension. `*.test.ts`
 | `lilideck/export`        | `src/export/index.ts`   | Runtime: `exportPptx`. Types: `ExportOptions`, contract types                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `lilideck/render`        | `src/render/index.ts`   | Runtime: `renderSlide`. Types: `RenderOptions`, contract types                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `lilideck/semantic`      | `src/semantic/index.ts` | Functions: `apply`, `validateTemplate`, `defaultTemplate`, `defaultMeasurer`. Constants: `MAX_OPS`, `TEMPLATE_LIMITS`. Schemas: `OpSchema`, `OpBatchSchema`, one `*OpSchema` per operation (`AddSlide`, `RemoveSlide`, `MoveSlide`, `ReplaceSlide`, `UpdateSlide`, `AddElement`, `UpdateElement`, `RemoveElement`, `SetSlot`), `NewElementSchema`, `ElementPatchSchema`, `SlotSchema`, `SlotValueSchema`, `TextSlotSchema`, `ImageSlotSchema`, `TextStyleSchema`, `TemplateSchema`, `LayoutSchema`, `ThemeSchema`, `DecorElementSchema`, `ColorRefSchema`, `FontRefSchema`. Types: `ApplyContext`, `ApplyValue`, `TextMeasurer`, `MeasureStyle`, `Created`, operation and template types                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `lilideck/bundle`        | `src/bundle/index.ts`   | Runtime: `packBundle`, `unpackBundle`. Types: `PackBundleOptions`, `UnpackBundleOptions`, `BundleLimits`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `lilideck/schema/*.json` | `schema/`               | `deck-0.1.json`, `ops-0.1.json`, `template-0.1.json`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `lilideck/package.json`  | `package.json`          | the package manifest (tooling reads the version and `exports`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -195,7 +193,7 @@ change in common code, change the contract in 09 first.
 
 ## internal/zip
 
-Generic zip reader and deterministic writer. No knowledge of pptx or `.lilideck`. Entry: `internal/zip/index.ts`. The only module that imports `fflate`, and only `Inflate` and `deflateSync` (raw DEFLATE).
+Generic zip reader and deterministic writer. No knowledge of pptx. Entry: `internal/zip/index.ts`. The only module that imports `fflate`, and only `Inflate` and `deflateSync` (raw DEFLATE).
 
 ### API
 
@@ -279,7 +277,7 @@ function relsPartName(source: string): string; // "dir/a.xml" -> "dir/_rels/a.xm
 ### Writer invariants
 
 - Deterministic: same entries in the same order give the same bytes in Node and the browser.
-- Entries are written in the given order; `orderEntries(entries, leading)` gives the spec order: `leading` names first in their order, the rest ascending by UTF-16 code units (not `localeCompare`). pptx: `["[Content_Types].xml", "_rels/.rels"]`; bundle: `["deck.json"]`.
+- Entries are written in the given order; `orderEntries(entries, leading)` gives the spec order: `leading` names first in their order, the rest ascending by UTF-16 code units (not `localeCompare`). pptx: `["[Content_Types].xml", "_rels/.rels"]`.
 - `compress: true` is raw DEFLATE level 6, `false` is stored. DOS time 1980-01-01 00:00, version 2.0, no extra fields, no comments, no data descriptors, no ZIP64. UTF-8 flag only for non-ASCII names.
 - Throws (caller bugs): a name failing `partNameProblem`, two names with equal `partKey`, 65535 or more entries, an archive over 4 GiB.
 
@@ -403,7 +401,7 @@ function escapeLinkUrl(url: string): string;
 
 ## assets
 
-Asset layer of 02-assets. Part of the root; `import/`, `export/` and `bundle/` use it
+Asset layer of 02-assets. Part of the root; `import/` and `export/` use it
 through `assets/index.ts` (internal barrel). Public from `lilideck`:
 `createMemoryAssetStore`, the gate `admitAsset` and `compareAssetRef` (host stores must
 call the same gate, 02 "Хранилище"; decision F2), and the types `AssetStore`, `AssetRef`,
@@ -430,7 +428,6 @@ function createMemoryAssetStore(options?: AssetGateOptions): AssetStore;
 // assets/formats.ts
 const IMAGE_FORMATS: readonly ImageFormat[]; // PNG, JPEG, GIF
 function detectFormat(bytes: Uint8Array): ImageFormat | undefined;
-function assetExtension(type: AssetMeta["type"]): "png" | "jpg" | "gif";
 // assets/limits.ts
 const DEFAULT_ASSET_LIMITS: Readonly<AssetLimits>; // 20 MiB, 50 000 000 px, 30 000 px
 ```
@@ -464,7 +461,7 @@ const DEFAULT_ASSET_LIMITS: Readonly<AssetLimits>; // 20 MiB, 50 000 000 px, 30 
 ### Walkers (`assets/png/`, `assets/jpeg/`, `assets/gif/`)
 
 One module per format implementing `ImageFormat` (`assets/format.ts`): `type`,
-`extension`, `matches(bytes)`, `walk(bytes) → { ok: true, image } | { ok: false, problem }`;
+`matches(bytes)`, `walk(bytes) → { ok: true, image } | { ok: false, problem }`;
 `image.clean()` gives the cleaned bytes, the removed items and the orientation. A new
 format is one module and one line in `IMAGE_FORMATS`. Walkers never throw on any input.
 
@@ -504,7 +501,7 @@ count). Over budget, `cleanExif` returns `undefined` and the block is removed wh
 ### Verification (`verifyAssetBytes`)
 
 The bytes pass the gate with `options.limits` (default limits unless given). `exportPptx`
-and `packBundle` pass their `assetLimits` option here (F5/CR1/D2): a store created with
+passes its `assetLimits` option here (CR1/D2): a store created with
 other limits is verified with the same limits. Gate errors come back with path
 `/assets/<id>`. Otherwise the result is one `asset/mismatch` (path `/assets/<id>`,
 `data: { field, expected, actual }`, missing values as `null`) for the first difference
@@ -536,16 +533,12 @@ interface ImportOptions {
   limits?: Partial<ImportLimits>;
   signal?: AbortSignal; // -> import/aborted
 }
-interface ImportLimits extends ZipLimits, XmlLimits, JsonLimits {
+interface ImportLimits extends ZipLimits, XmlLimits {
   maxSlides: number; // LIMITS.slides (2000) -> limit/slides
   maxElementsPerSlide: number; // LIMITS.elementsPerSlide (5000) -> limit/elements (decor and flattened groups count)
   maxGridCells: number; // 100 000 table cells and chart points per import -> limit/grid-cells (I120)
 }
-interface JsonLimits {
-  maxJsonBytes: number; // 50 MiB, .lilideck only
-  maxJsonDepth: number; // 64, .lilideck only
-}
-const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits>; // zip + xml + the above + DEFAULT_JSON_LIMITS
+const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits>; // zip + xml + the above
 ```
 
 - Options (`ImportOptionsSchema`, strict; `store` and `signal` checked by shape; `limits`
@@ -566,8 +559,7 @@ const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits>; // zip + xml + the above + 
 ### Limit options (`schema/limit_options.ts`, root)
 
 The one home of every protective-layer default (`DEFAULT_ZIP_LIMITS`, `DEFAULT_XML_LIMITS`,
-`DEFAULT_JSON_LIMITS`, `DEFAULT_IMPORT_LIMITS`; `internal/*`, `import/limits.ts` and
-`bundle/limits.ts` re-export or compose them).
+`DEFAULT_IMPORT_LIMITS`; `internal/*` and `import/limits.ts` re-export or compose them).
 
 ```ts
 function parseLimits<T>(defaults: Readonly<T>, value: unknown, at?: string[]): Result<T>;
@@ -578,7 +570,7 @@ function pickLimits<T>(defaults: Readonly<T>, limits: Readonly<T>): T; // subset
   finite number; NaN, infinities, strings, zero, negatives are `schema/invalid-type` /
   `schema/invalid-value`, an unknown name `schema/unknown-field`, a non-object
   `schema/invalid-type` at `/limits`. Paths point into the options object (`/limits/<name>`),
-  `data.source = "options"` (decisions I28). Used by `importPptx`, `unpackBundle`,
+  `data.source = "options"` (decisions I28). Used by `importPptx`,
   `admitAsset` (so every store built on the gate), `openZip`, `parseXml`.
 
 ### Pipeline (`import_pptx.ts`)
@@ -1031,80 +1023,3 @@ ordinary key (S-M3).
   the batch and verify the picture.
 - `test/fixtures/spec/04-semantic.example*.json`: the 04 examples as written.
 - `schema/ops-<version>.json`, `schema/template-<version>.json` from `pnpm gen:schema`.
-
-## bundle
-
-Entry `lilideck/bundle` (02 "Контейнер .lilideck"). Imports root and `internal/zip`.
-
-```ts
-function packBundle(
-  deck: Deck,
-  store: AssetStore,
-  options?: PackBundleOptions,
-): Promise<Result<Uint8Array>>;
-interface PackBundleOptions {
-  assetLimits?: Partial<AssetLimits>; // the store's gate limits; default DEFAULT_ASSET_LIMITS
-}
-function unpackBundle(
-  bytes: Uint8Array,
-  options?: UnpackBundleOptions,
-): Promise<Result<{ deck: Deck; store: AssetStore }>>;
-interface UnpackBundleOptions {
-  store?: AssetStore; // default: createMemoryAssetStore()
-  limits?: Partial<BundleLimits>;
-  signal?: AbortSignal; // -> import/aborted
-}
-type BundleLimits = ZipLimits & JsonLimits; // maxJsonBytes 50 MiB -> limit/json-size, maxJsonDepth 64 -> limit/json-depth
-```
-
-Options of both functions follow the global convention (`parseOptions`, strict, `store`
-and `signal` checked by shape; not an object: `TypeError`). `limits` is parsed with
-`parseLimits(DEFAULT_IMPORT_LIMITS, …)` from the root: any name of
-`ImportLimits` is accepted (02-assets), validated, and the ones that do not apply to a
-container are ignored; an invalid value or unknown name is a `schema/*` error with
-`data.source = "options"`.
-
-### packBundle
-
-- `assetLimits` through `parseLimits(DEFAULT_ASSET_LIMITS, …, ["assetLimits"])`: invalid is
-  `schema/*` with `data.source = "options"`, nothing else is done.
-- `validate` first; errors: no archive, the validate diagnostics are returned. Warnings
-  are carried into the result.
-- `deck.json` is `JSON.stringify(normalize(deck))`, UTF-8 without BOM, deflate level 6.
-  Assets of the normalized manifest only (orphans are not written), stored, named
-  `assets/<id>.<ext>`, ordered by `orderEntries(entries, ["deck.json"])`. Byte-reproducible.
-- Every asset: missing in the store → `asset/missing` (path `/assets/<id>`); otherwise
-  `verifyAssetBytes` with `assetLimits` (02: "везде, где байты доступны"). Any error: no
-  archive.
-
-### unpackBundle
-
-Order; every step stops on error and there is no partial result:
-
-1. `openZip` with the zip limits: `limit/*` and `import/*` codes of the shared zip layer
-   unchanged (`../x` is `import/unsafe-part-name`).
-2. Entry names, exact and case-sensitive: `deck.json` and
-   `assets/<32 lower-case hex>.<png|jpg|gif>`, each id once. Anything else, and a missing
-   `deck.json`: `bundle/invalid-structure` with `data.entry` (all such entries reported).
-3. `deck.json` is read with `cap: maxJsonBytes → limit/json-size`; then a linear byte scan
-   counts `[`/`{` outside strings: over `maxJsonDepth` is `limit/json-depth` before
-   `JSON.parse`. Invalid UTF-8, a BOM or invalid JSON: `bundle/invalid-structure`
-   (`data.entry: "deck.json"`). Then `validate`.
-4. Manifest against entries: a manifest id without an entry (path `/assets/<id>`) and an
-   asset entry not in the manifest: `bundle/invalid-structure`.
-5. Each asset: zip read errors stop at once; extension ≠ signature (or no signature):
-   `bundle/invalid-structure` (path `/assets/<id>`); `store.put` (the store's gate; gate
-   diagnostics get path `/assets/<id>`); `compareAssetRef` against the manifest key, which
-   equals the entry name → `asset/mismatch`.
-6. Result: `normalize(deck)` and the store.
-
-- Rejects with `TypeError` only if `bytes` is not a `Uint8Array` or `options` is not an
-  object (caller bugs). Like `importPptx`, an
-  exception from a defect or a throwing host store is `import/internal-error`
-  (`data.error`), and `signal` is checked before the archive is opened, during the read of
-  `deck.json` (passed to the zip reader), after a macrotask yield before `JSON.parse`,
-  before `validate`, after `readDeck`, before each asset and before `normalize`: aborted is
-  `import/aborted` (CR14, N3).
-- Store side effects: assets are put one by one after steps 1–4; on a later failure or
-  abort the assets already put stay in a host `store` (no rollback). The default store is
-  simply not returned.

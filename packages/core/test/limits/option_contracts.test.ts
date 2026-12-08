@@ -2,7 +2,6 @@
 // 10-diagnostics.md "Правила"). B3: host callbacks. B4: outline precondition.
 import { describe, expect, it } from "vitest";
 import { admitAsset, createMemoryAssetStore } from "../../src/assets/index.ts";
-import { packBundle, unpackBundle } from "../../src/bundle/index.ts";
 import { createDeck } from "../../src/create_deck.ts";
 import type { Diagnostic, Result } from "../../src/diagnostics/index.ts";
 import { exportPptx } from "../../src/export/index.ts";
@@ -58,29 +57,6 @@ describe("B1/B2: options of the Result functions", () => {
     await expect(importPptx(bytes, bad(null))).rejects.toThrow(TypeError);
     await expect(importPptx(bytes, bad(5))).rejects.toThrow(/options must be an object/);
     expect((await importPptx(bytes, bad({ store: undefined, signal: undefined }))).ok).toBe(true);
-  });
-
-  it("B1: unpackBundle: unknown key, wrong type; B2: null rejects with TypeError", async () => {
-    const packed = await packBundle(createDeck(), createMemoryAssetStore());
-    if (!packed.ok) throw new Error("pack failed");
-    expect(summary(await unpackBundle(packed.value, bad({ assetLimits: {} })))).toEqual([
-      ["schema/unknown-field", "/assetLimits", "options"],
-    ]);
-    expect(summary(await unpackBundle(packed.value, bad({ signal: {} })))).toEqual([
-      ["schema/invalid-type", "/signal", "options"],
-    ]);
-    await expect(unpackBundle(packed.value, bad(null))).rejects.toThrow(TypeError);
-  });
-
-  it("B1: packBundle: unknown key, wrong type; B2: null rejects with TypeError", async () => {
-    const store = createMemoryAssetStore();
-    expect(summary(await packBundle(createDeck(), store, bad({ limits: {} })))).toEqual([
-      ["schema/unknown-field", "/limits", "options"],
-    ]);
-    expect(summary(await packBundle(createDeck(), store, bad({ assetLimits: 5 })))).toEqual([
-      ["schema/invalid-type", "/assetLimits", "options"],
-    ]);
-    await expect(packBundle(createDeck(), store, bad(null))).rejects.toThrow(TypeError);
   });
 
   it("B1: exportPptx: unknown key, wrong type; B2: null and non-objects reject with TypeError", async () => {
@@ -227,10 +203,9 @@ describe("B4: outline requires a valid deck", () => {
 });
 
 describe("I105: positional arguments are checked before any work", () => {
-  it("I105: exportPptx and packBundle with a store that is not an AssetStore reject with TypeError, even for an empty deck", async () => {
+  it("I105: exportPptx with a store that is not an AssetStore rejects with TypeError, even for an empty deck", async () => {
     for (const store of [null, {}, { get: () => undefined }]) {
       await expect(exportPptx(createDeck(), store as never)).rejects.toThrow(TypeError);
-      await expect(packBundle(createDeck(), store as never)).rejects.toThrow(TypeError);
     }
   });
 

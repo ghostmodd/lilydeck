@@ -77,11 +77,6 @@ const rejected: [string, string, string][] = [
     'import { IMPORTERS } from "../import/registry.ts";\nexport const x = IMPORTERS;\n',
   ],
   [
-    "bundle importing export",
-    "packages/core/src/bundle/x.ts",
-    'import type { ExportContext } from "../export/contract.ts";\nexport type X = ExportContext;\n',
-  ],
-  [
     "root module importing an entry point",
     "packages/core/src/validate.ts",
     'import { RENDERERS } from "./render/registry.ts";\nexport const x = RENDERERS;\n',
@@ -108,7 +103,7 @@ const rejected: [string, string, string][] = [
   ],
   [
     "fflate outside internal/zip",
-    "packages/core/src/bundle/x.ts",
+    "packages/core/src/export/x.ts",
     'import { Inflate } from "fflate";\nexport const x = Inflate;\n',
   ],
   [
@@ -218,7 +213,7 @@ const rejected: [string, string, string][] = [
   ],
   [
     "N4: dynamic import of a package",
-    "packages/core/src/bundle/x.ts",
+    "packages/core/src/export/x.ts",
     'export const x = await import("fflate");\n',
   ],
   [

@@ -48,7 +48,6 @@ interface Chunk {
 
 export const PNG_FORMAT: ImageFormat = {
   type: "image/png",
-  extension: "png",
   matches: (bytes) => hasPrefix(bytes, SIGNATURE),
   walk: walkPng,
 };

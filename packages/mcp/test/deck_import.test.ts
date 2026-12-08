@@ -1,11 +1,10 @@
 /**
- * 14-mcp.md, `deck_import` and its criteria: `.lilideck` and pptx files from `deck_export`
- * import back, the core's limits (`limit/*`, `importLimits`) and the host's `assetGate`
+ * 14-mcp.md, `deck_import` and its criteria: pptx files from `deck_export` import back,
+ * the core's limits (`limit/*`, `importLimits`) and the host's `assetGate`
  * act at import, an aborted import is `mcp/cancelled`, `import/internal-error` never
  * reaches the agent, a failed import creates no deck, and `onDeckChange` reports `created`.
  */
 import type { Diagnostic } from "lilideck";
-import { defaultTemplate } from "lilideck/semantic";
 import type * as CoreImport from "lilideck/import";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
@@ -71,8 +70,8 @@ async function source(pictures: Uint8Array[] = [geotaggedJpeg()]) {
     const added = expectOk(await s.call("asset_add", { deckId, base64: toBase64(picture) }));
     await applyStored(store, deckId, [pictureSlide(added.asset.id)]);
   }
-  const exported = async (format: "pptx" | "lilideck") => {
-    const outcome = await s.call("deck_export", { deckId, format });
+  const exported = async () => {
+    const outcome = await s.call("deck_export", { deckId });
     expectOk(outcome);
     const block = outcome.result.content[1];
     if (block?.type !== "resource" || !("blob" in block.resource)) return expect.fail("no blob");
@@ -82,24 +81,19 @@ async function source(pictures: Uint8Array[] = [geotaggedJpeg()]) {
 }
 
 describe("deck_import", () => {
-  it("a .lilideck from deck_export imports into a deck equal to the original, assets included", async () => {
+  it("a pptx from deck_export imports with its assets and reports created", async () => {
     const { store: from, deckId, exported } = await source();
     const store = createMemoryDeckStore();
     const events: DeckChangeEvent[] = [];
     const s = await open({ store, hooks: { onDeckChange: (e) => void events.push(e) } });
     const value = expectOk(
-      await s.call("deck_import", {
-        base64: await exported("lilideck"),
-        format: "lilideck",
-        title: "Copy",
-      }),
+      await s.call("deck_import", { base64: await exported(), title: "Copy" }),
     );
     expect(value).toMatchObject({ revision: 1, slideCount: 3, template: "default" });
-    const original = (await from.get(deckId, context))!;
     const copy = (await store.get(value.deckId, context))!;
-    expect(copy.deck).toEqual(original.deck);
     expect(copy.meta).toMatchObject({ title: "Copy", owner: "anonymous" });
-    expect(copy.meta.template).toBe("default");
+    // A pptx carries no template name: the summary falls back to the server default.
+    expect(copy.meta.template).toBeUndefined();
 
     const refs = await store.listAssets(value.deckId, context);
     expect(refs).toEqual(await from.listAssets(deckId, context));
@@ -124,7 +118,7 @@ describe("deck_import", () => {
     const { store: from, deckId, exported } = await source();
     const store = createMemoryDeckStore();
     const s = await open({ store });
-    const value = expectOk(await s.call("deck_import", { base64: await exported("pptx") }));
+    const value = expectOk(await s.call("deck_import", { base64: await exported() }));
     expect(value.diagnosticCounts).toEqual({});
     expect(value.diagnostics).toEqual([]);
     const copy = (await store.get(value.deckId, context))!;
@@ -135,71 +129,15 @@ describe("deck_import", () => {
     expect(Object.keys(copy.deck.assets)).toHaveLength(1);
   });
 
-  it("records deck.template in meta.template: deck_list shows the template deck_outline reports", async () => {
-    // A template the importing server does not use by default, so that the summary cannot
-    // get the right name from the server default by luck. Only the container carries
-    // deck.template: a pptx has no provenance labels.
-    const brand = { ...structuredClone(defaultTemplate), name: "brand" };
-    const origin = await open({ templates: [brand] });
-    const created = expectOk(
-      await origin.call("deck_create", { title: "Brand", ops: semanticExampleOps() }),
-    );
-    expect(created.template).toBe("brand");
-    const exported = await origin.call("deck_export", {
-      deckId: created.deckId,
-      format: "lilideck",
-    });
-    expectOk(exported);
-    const block = exported.result.content[1];
-    if (block?.type !== "resource" || !("blob" in block.resource)) return expect.fail("no blob");
-
-    const store = createMemoryDeckStore();
-    const s = await open({ store, templates: [defaultTemplate, brand] });
-    const value = expectOk(
-      await s.call("deck_import", { base64: block.resource.blob, format: "lilideck" }),
-    );
-    expect(value.template).toBe("brand");
-    expect((await store.head(value.deckId, context))?.meta.template).toBe("brand");
-
-    const { decks } = expectOk(await s.call("deck_list", { limit: 50 }));
-    const listed = decks.find((d: { deckId: string }) => d.deckId === value.deckId);
-    const outlined = expectOk(await s.call("deck_outline", { deckId: value.deckId }));
-    expect(listed.template).toBe("brand");
-    expect(listed.template).toBe(outlined.template);
-  });
-
-  it("the format defaults to the extension of file", async () => {
-    const { exported } = await source();
-    const bundle = Buffer.from(await exported("lilideck"), "base64");
-    const workspace = createMemoryWorkspace({
-      "deck.LILIDECK": bundle,
-      "deck.bin": bundle,
-      "deck.pptx": Buffer.from(await exported("pptx"), "base64"),
-    });
-    const s = await open({ workspace });
-    expectOk(await s.call("deck_import", { file: "deck.LILIDECK" }));
-    expectOk(await s.call("deck_import", { file: "deck.pptx" }));
-    expectOk(await s.call("deck_import", { file: "deck.bin", format: "lilideck" }));
-    // Read as pptx, a container is not a presentation.
-    expectError(await s.call("deck_import", { file: "deck.bin" }), "mcp/operation-failed");
-  });
-
   it("a zip bomb is mcp/operation-failed with a core limit/* code, and no deck is created", async () => {
     const store = createMemoryDeckStore();
     const events: DeckChangeEvent[] = [];
     const s = await open({ store, hooks: { onDeckChange: (e) => void events.push(e) } });
-    for (const [format, entry] of [
-      ["pptx", "_rels/.rels"],
-      ["lilideck", "deck.json"],
-    ]) {
-      const error = expectError(
-        await s.call("deck_import", { base64: toBase64(zipBomb(entry)), format }),
-        "mcp/operation-failed",
-      );
-      expect(error.diagnostics?.map((d) => d.code)).toContainEqual(
-        expect.stringMatching(/^limit\//),
-      );
-    }
+    const error = expectError(
+      await s.call("deck_import", { base64: toBase64(zipBomb("_rels/.rels")) }),
+      "mcp/operation-failed",
+    );
+    expect(error.diagnostics?.map((d) => d.code)).toContainEqual(expect.stringMatching(/^limit\//));
     const garbage = toBase64(new TextEncoder().encode("not a zip"));
     expectError(await s.call("deck_import", { base64: garbage }), "mcp/operation-failed");
     expect((await store.list({ limit: 10 }, context)).decks).toEqual([]);
@@ -210,17 +148,11 @@ describe("deck_import", () => {
     const { exported } = await source();
     const store = createMemoryDeckStore();
     const s = await open({ store, importLimits: { maxSlides: 2 } });
-    for (const format of ["pptx", "lilideck"] as const) {
-      const base64 = await exported(format);
-      const outcome = await s.call("deck_import", { base64, format });
-      if (format === "pptx") {
-        const error = expectError(outcome, "mcp/operation-failed");
-        expect(error.diagnostics?.map((d) => d.code)).toContain("limit/slides");
-      } else {
-        // A container has no slide limit (02-assets.md): the name is checked and ignored.
-        expectOk(outcome);
-      }
-    }
+    const error = expectError(
+      await s.call("deck_import", { base64: await exported() }),
+      "mcp/operation-failed",
+    );
+    expect(error.diagnostics?.map((d) => d.code)).toContain("limit/slides");
   });
 
   it("assetGate acts at import: a picture above the host's limit becomes a placeholder", async () => {
@@ -231,7 +163,7 @@ describe("deck_import", () => {
       assetGate: { limits: { maxDimension: 8 } },
       limits: { maxDiagnostics: 1 },
     });
-    const value = expectOk(await s.call("deck_import", { base64: await exported("pptx") }));
+    const value = expectOk(await s.call("deck_import", { base64: await exported() }));
     expect(value.diagnosticCounts["import/image-placeholder"]).toBe(2);
     const total = Object.values(value.diagnosticCounts as Record<string, number>).reduce(
       (sum, n) => sum + n,
@@ -250,7 +182,7 @@ describe("deck_import", () => {
     const { exported } = await source();
     const controller = new AbortController();
     const workspace = createMemoryWorkspace(
-      { "deck.pptx": Buffer.from(await exported("pptx"), "base64") },
+      { "deck.pptx": Buffer.from(await exported(), "base64") },
       async (_ref, call) => {
         controller.abort();
         await eventually(() => call.signal.aborted);
@@ -304,8 +236,8 @@ describe("deck_import", () => {
   it("accepts base64 of exactly the default maxInlineBytes (8 MiB): the check is linear", async () => {
     const s = await open();
     const payload = new Uint8Array(8 * 1024 * 1024);
-    // Not a container: the bytes pass the base64 step and the core refuses them.
-    const outcome = await s.call("deck_import", { base64: toBase64(payload), format: "lilideck" });
+    // Not a presentation: the bytes pass the base64 step and the core refuses them.
+    const outcome = await s.call("deck_import", { base64: toBase64(payload) });
     expectError(outcome, "mcp/operation-failed");
   });
 

@@ -40,7 +40,6 @@ export const DIAGNOSTIC_CODES = {
   "asset/mismatch": { severity: "error" },
   "asset/converted": { severity: "info" },
   "asset/metadata-removed": { severity: "info" },
-  "bundle/invalid-structure": { severity: "error" },
 
   // limit — protective layer limits
   "limit/file-size": { severity: "error" },
@@ -54,8 +53,6 @@ export const DIAGNOSTIC_CODES = {
   "limit/slides": { severity: "error" },
   "limit/elements": { severity: "error" },
   "limit/grid-cells": { severity: "error" },
-  "limit/json-size": { severity: "error" },
-  "limit/json-depth": { severity: "error" },
 
   // import — errors
   "import/not-zip": { severity: "error" },

@@ -1,11 +1,10 @@
 /** File types the open dialog offers; the kind is still detected by content. */
-export const DECK_FILE_ACCEPT = ".pptx,.ppsx,.pptm,.lilideck,.json";
+export const DECK_FILE_ACCEPT = ".pptx,.ppsx,.pptm,.json";
 
 export const IMAGE_FILE_ACCEPT = "image/png,image/jpeg,image/gif,.png,.jpg,.jpeg,.gif";
 
 export const MIME = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  bundle: "application/octet-stream",
   json: "application/json",
 } as const;
 

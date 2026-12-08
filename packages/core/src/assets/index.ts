@@ -1,5 +1,5 @@
 // Asset layer (02-assets.md): gate, cleaning walkers, byte verification, in-memory store.
-// Internal barrel for the import, export and bundle modules; the public part is
+// Internal barrel for the import and export modules; the public part is
 // re-exported from `src/index.ts`.
 export type {
   AssetGateOptions,
@@ -13,5 +13,5 @@ export { admitAsset } from "./gate.ts";
 export type { AdmittedAsset } from "./gate.ts";
 export { compareAssetRef, verifyAssetBytes } from "./verify.ts";
 export { createMemoryAssetStore } from "./memory_store.ts";
-export { assetExtension, detectFormat, IMAGE_FORMATS } from "./formats.ts";
+export { detectFormat, IMAGE_FORMATS } from "./formats.ts";
 export type { ImageFormat, RemovedMetadata } from "./format.ts";

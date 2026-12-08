@@ -45,13 +45,11 @@ test.describe("CR4: a deck from the worker is adopted only with matching asset b
     expect(codes(restored.diagnostics)).toEqual(["asset/mismatch"]);
   });
 
-  test("a manifest asset without bytes rejects a pptx or a bundle, not a deck JSON", async () => {
+  test("a manifest asset without bytes rejects a pptx, not a deck JSON", async () => {
     const { deck } = await handMade();
-    for (const kind of ["pptx", "bundle"] as const) {
-      const restored = await restoreAssets(kind, deck.assets, []);
-      expect(restored.ok).toBe(false);
-      expect(codes(restored.diagnostics)).toEqual(["asset/missing"]);
-    }
+    const restored = await restoreAssets("pptx", deck.assets, []);
+    expect(restored.ok).toBe(false);
+    expect(codes(restored.diagnostics)).toEqual(["asset/missing"]);
     expect((await restoreAssets("json", deck.assets, [])).ok).toBe(true);
   });
 

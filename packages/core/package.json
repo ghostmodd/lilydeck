@@ -33,10 +33,6 @@
       "types": "./dist/semantic.d.ts",
       "default": "./dist/semantic.js"
     },
-    "./bundle": {
-      "types": "./dist/bundle.d.ts",
-      "default": "./dist/bundle.js"
-    },
     "./schema/*.json": "./schema/*.json",
     "./package.json": "./package.json"
   },

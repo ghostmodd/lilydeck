@@ -12,7 +12,6 @@ import {
   type Diagnostic,
   type Result,
 } from "lilideck";
-import { packBundle } from "lilideck/bundle";
 import { exportPptx } from "lilideck/export";
 import { renderSlide } from "lilideck/render";
 import { apply, defaultTemplate, type Op } from "lilideck/semantic";
@@ -238,12 +237,6 @@ export class WorkspaceController {
   async downloadPptx(): Promise<void> {
     await this.#download("Export pptx", `${this.fileName}.pptx`, MIME.pptx, () =>
       exportPptx(this.deck, this.#store, { title: this.fileName }),
-    );
-  }
-
-  async downloadBundle(): Promise<void> {
-    await this.#download("Save .lilideck", `${this.fileName}.lilideck`, MIME.bundle, () =>
-      packBundle(this.deck, this.#store),
     );
   }
 

@@ -103,7 +103,7 @@ export const AbortSignalSchema: z.ZodType<AbortSignal> = z.custom<AbortSignal>(
 export const AssetStoreSchema = hostObject<AssetStore>("an AssetStore", ["put", "get", "has"]);
 
 /**
- * Store passed as a positional argument (the pptx writer, the bundle packer): it is the caller's
+ * Store passed as a positional argument (the pptx writer): it is the caller's
  * own object, so a wrong one is a caller bug (10-diagnostics.md, "Правила") and throws
  * `TypeError` before any work, whatever the deck holds.
  */

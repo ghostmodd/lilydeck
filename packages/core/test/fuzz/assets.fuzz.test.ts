@@ -1,12 +1,8 @@
-// 08 criterion: fuzzing the gate and the container on randomly corrupted reference files
+// 08 criterion: fuzzing the gate on randomly corrupted reference files
 // gives neither exceptions nor hangs within the budget (FUZZ_SECONDS).
 import fc from "fast-check";
 import { expect, it } from "vitest";
 import { admitAsset } from "../../src/assets/gate.ts";
-import { createMemoryAssetStore } from "../../src/assets/memory_store.ts";
-import { packBundle, unpackBundle } from "../../src/bundle/index.ts";
-import type { Deck } from "../../src/schema/deck.ts";
-import { FORMAT_VERSION } from "../../src/schema/version.ts";
 import { referenceGif, referenceJpeg, referencePng } from "../support/images.ts";
 import { FUZZ_MS, budget } from "./budget.ts";
 
@@ -48,30 +44,6 @@ it(
           const again = await admitAsset(result.value.bytes);
           expect(again.ok && again.value.bytes).toEqual(result.value.bytes);
         }
-      }),
-      budget,
-    );
-  },
-  timeout,
-);
-
-it(
-  "02/08: unpackBundle never throws on corrupted containers",
-  async () => {
-    const store = createMemoryAssetStore();
-    const put = await store.put(referenceJpeg());
-    if (!put.ok) throw new Error("rejected");
-    const deck = {
-      version: FORMAT_VERSION,
-      size: { w: 960, h: 540 },
-      assets: { [put.value.id]: put.value.meta },
-      slides: [{ id: "s1", background: { image: put.value.id }, elements: [] }],
-    } as unknown as Deck;
-    const packed = await packBundle(deck, store);
-    if (!packed.ok) throw new Error("not packed");
-    await fc.assert(
-      fc.asyncProperty(corrupt(packed.value), async (bytes) => {
-        resultInvariant(await unpackBundle(bytes));
       }),
       budget,
     );

@@ -1,7 +1,7 @@
 /**
  * Limits of the protective layer (08-security.md, "Лимиты") and strict parsing of limit
- * options. The only home of these defaults: `internal/zip`, `internal/xml`, `import/`
- * and `bundle/` re-export or pick their subsets from here.
+ * options. The only home of these defaults: `internal/zip`, `internal/xml` and `import/`
+ * re-export or pick their subsets from here.
  */
 import { z } from "zod";
 import { fail, ok } from "../diagnostics/result.ts";
@@ -37,16 +37,8 @@ export interface XmlLimits {
   maxXmlNamespaceDeclarations: number;
 }
 
-/** Limits of `deck.json` in the `.lilideck` container. */
-export interface JsonLimits {
-  /** Uncompressed size of `deck.json`. Exceeded: `limit/json-size`. */
-  maxJsonBytes: number;
-  /** Bracket nesting of `deck.json`, counted before parsing. Exceeded: `limit/json-depth`. */
-  maxJsonDepth: number;
-}
-
-/** All limits of the protective layer; `importPptx` and `unpackBundle` accept any subset. */
-export interface ImportLimits extends ZipLimits, XmlLimits, JsonLimits {
+/** All limits of the protective layer; `importPptx` accepts any subset. */
+export interface ImportLimits extends ZipLimits, XmlLimits {
   /** Slides listed by the presentation. Exceeded: `limit/slides`. */
   maxSlides: number;
   /** Elements produced for one slide, decor included. Exceeded: `limit/elements`. */
@@ -73,11 +65,6 @@ export const DEFAULT_XML_LIMITS: Readonly<XmlLimits> = Object.freeze({
   maxXmlNamespaceDeclarations: 20_000,
 });
 
-export const DEFAULT_JSON_LIMITS: Readonly<JsonLimits> = Object.freeze({
-  maxJsonBytes: 50 * MIB,
-  maxJsonDepth: 64,
-});
-
 export const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits> = Object.freeze({
   ...DEFAULT_ZIP_LIMITS,
   ...DEFAULT_XML_LIMITS,
@@ -85,7 +72,6 @@ export const DEFAULT_IMPORT_LIMITS: Readonly<ImportLimits> = Object.freeze({
   maxSlides: LIMITS.slides,
   maxElementsPerSlide: LIMITS.elementsPerSlide,
   maxGridCells: 100_000,
-  ...DEFAULT_JSON_LIMITS,
 });
 
 type LimitSet<T> = { [K in keyof T]: number };

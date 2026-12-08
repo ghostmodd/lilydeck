@@ -83,7 +83,7 @@ test("12 acceptance, F13: no CSP violation on every reference deck and on every 
   await page.locator('input[type="file"][accept^="image/"]').setInputFiles(picture());
   await expect(page.getByRole("region", { name: "Images" }).locator("img")).toHaveCount(1);
   await page.getByRole("tab", { name: "Deck (outline)" }).click();
-  for (const name of ["pptx", ".lilideck", "deck.json"]) {
+  for (const name of ["pptx", "deck.json"]) {
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name, exact: true }).click();
     await download;

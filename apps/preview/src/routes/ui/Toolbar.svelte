@@ -22,7 +22,6 @@
   </div>
   <div class="group">
     <Button label="pptx" icon="IconDownload" onclick={() => workspace.downloadPptx()} />
-    <Button label=".lilideck" icon="IconDownload" onclick={() => workspace.downloadBundle()} />
     <Button label="deck.json" icon="IconDownload" onclick={() => workspace.downloadJson()} />
   </div>
 </header>

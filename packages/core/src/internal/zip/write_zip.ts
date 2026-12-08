@@ -104,7 +104,7 @@ export function writeZip(entries: readonly ZipWriteEntry[]): Uint8Array {
 /**
  * Deterministic entry order: names from `leading` first, in that order (absent ones skipped),
  * then all other entries ascending by UTF-16 code units (locale-independent).
- * pptx passes `["[Content_Types].xml", "_rels/.rels"]`, the bundle passes `["deck.json"]`.
+ * pptx passes `["[Content_Types].xml", "_rels/.rels"]`.
  */
 export function orderEntries<T extends { readonly name: string }>(
   entries: readonly T[],

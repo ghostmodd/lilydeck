@@ -7,8 +7,6 @@ import type { AssetMeta } from "../schema/asset.ts";
  */
 export interface ImageFormat {
   readonly type: AssetMeta["type"];
-  /** File extension used in `.lilideck` and pptx part names. */
-  readonly extension: "png" | "jpg" | "gif";
   /** Step 2: true if the file starts with the format signature. */
   matches(bytes: Uint8Array): boolean;
   /** Step 3: walks the blocks up to the end-of-image marker. Pixels are not decoded. */

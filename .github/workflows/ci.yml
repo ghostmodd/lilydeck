@@ -91,7 +91,7 @@ jobs:
       - name: Every entry point imports in Node
         working-directory: packages/core
         run: |
-          for entry in lilideck lilideck/import lilideck/export lilideck/render lilideck/semantic lilideck/bundle; do
+          for entry in lilideck lilideck/import lilideck/export lilideck/render lilideck/semantic; do
             node --input-type=module -e "await import('$entry')"
           done
       # 14-mcp.md, "Сборка": the server package imports through each entry point (self-reference).

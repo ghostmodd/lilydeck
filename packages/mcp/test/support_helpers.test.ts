@@ -125,10 +125,9 @@ describe("decodeBase64", () => {
 
 describe("export names", () => {
   it("writes the extension once and checks the name", () => {
-    expect(exportFileName("Отчёт Q3", "pptx")).toBe("Отчёт Q3.pptx");
-    expect(exportFileName("report.PPTX", "pptx")).toBe("report.pptx");
-    expect(exportFileName("deck.lilideck", "lilideck")).toBe("deck.lilideck");
-    expect(exportFileName("deck.pptx", "lilideck")).toBe("deck.pptx.lilideck");
+    expect(exportFileName("Отчёт Q3")).toBe("Отчёт Q3.pptx");
+    expect(exportFileName("report.PPTX")).toBe("report.pptx");
+    expect(exportFileName("deck.zip")).toBe("deck.zip.pptx");
     for (const bad of [
       "a/b",
       "a\\b",
@@ -151,7 +150,7 @@ describe("export names", () => {
       "字".repeat(67),
       "𝐀".repeat(51),
     ]) {
-      expect(() => exportFileName(bad, "pptx"), bad).toThrow(
+      expect(() => exportFileName(bad), bad).toThrow(
         expect.objectContaining({
           code: "mcp/invalid-arguments",
           diagnostics: [
@@ -169,33 +168,31 @@ describe("export names", () => {
       "NULL.x",
       "x.NUL",
     ]) {
-      expect(exportFileName(good, "pptx"), good).toBe(`${good}.pptx`);
+      expect(exportFileName(good), good).toBe(`${good}.pptx`);
     }
   });
 
   it("cuts the default name to 100 code points and 200 UTF-8 bytes, never inside a code point", () => {
     const bytes = (text: string) => new TextEncoder().encode(text).length;
-    const cjk = defaultExportFileName("字".repeat(100), "d_1", "pptx");
+    const cjk = defaultExportFileName("字".repeat(100), "d_1");
     expect(cjk).toBe(`${"字".repeat(66)}.pptx`);
     expect(bytes(cjk.slice(0, -5))).toBeLessThanOrEqual(200);
-    expect(defaultExportFileName("𝐀".repeat(60), "d_1", "pptx")).toBe(`${"𝐀".repeat(50)}.pptx`);
-    expect(defaultExportFileName(`${"x".repeat(99)}字字`, "d_1", "pptx")).toBe(
-      `${"x".repeat(99)}字.pptx`,
-    );
+    expect(defaultExportFileName("𝐀".repeat(60), "d_1")).toBe(`${"𝐀".repeat(50)}.pptx`);
+    expect(defaultExportFileName(`${"x".repeat(99)}字字`, "d_1")).toBe(`${"x".repeat(99)}字.pptx`);
     for (const title of ["NUL.tar", "con", "LPT0. x", "aux .x", "COM²"]) {
-      expect(defaultExportFileName(title, "d_1", "pptx"), title).toBe("deck-d_1.pptx");
+      expect(defaultExportFileName(title, "d_1"), title).toBe("deck-d_1.pptx");
     }
-    expect(defaultExportFileName("COM¹ report", "d_1", "pptx")).toBe("COM¹ report.pptx");
+    expect(defaultExportFileName("COM¹ report", "d_1")).toBe("COM¹ report.pptx");
   });
 
   it("builds the default name from the title", () => {
-    expect(defaultExportFileName("Итоги квартала: 2026/Q3", "d_1", "pptx")).toBe(
+    expect(defaultExportFileName("Итоги квартала: 2026/Q3", "d_1")).toBe(
       "Итоги квартала- 2026-Q3.pptx",
     );
-    expect(defaultExportFileName("  .Plan.  ", "d_1", "pptx")).toBe("Plan.pptx");
-    expect(defaultExportFileName(undefined, "d_1", "lilideck")).toBe("deck-d_1.lilideck");
-    expect(defaultExportFileName("???", "d_1", "pptx")).toBe("deck-d_1.pptx");
-    expect(defaultExportFileName("x".repeat(150), "d_1", "pptx")).toBe(`${"x".repeat(100)}.pptx`);
+    expect(defaultExportFileName("  .Plan.  ", "d_1")).toBe("Plan.pptx");
+    expect(defaultExportFileName(undefined, "d_1")).toBe("deck-d_1.pptx");
+    expect(defaultExportFileName("???", "d_1")).toBe("deck-d_1.pptx");
+    expect(defaultExportFileName("x".repeat(150), "d_1")).toBe(`${"x".repeat(100)}.pptx`);
   });
 });
 

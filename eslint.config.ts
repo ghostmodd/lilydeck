@@ -177,7 +177,7 @@ const ZOD_RECORD_SYNTAX = [
   },
 ];
 
-const ENTRY_POINTS = ["import", "export", "render", "semantic", "bundle"] as const;
+const ENTRY_POINTS = ["import", "export", "render", "semantic"] as const;
 type EntryPoint = (typeof ENTRY_POINTS)[number];
 const otherEntries = (self?: EntryPoint): Pattern[] =>
   ENTRY_POINTS.filter((e) => e !== self).map(entry);
@@ -304,18 +304,6 @@ const coreBlocks = [
       sax,
     ]),
   },
-  {
-    files: [`${CORE}/bundle/**/*.ts`],
-    rules: restrict([
-      ...otherEntries("bundle"),
-      internal("xml"),
-      featurePart("import"),
-      featurePart("export"),
-      featurePart("render"),
-      fflate,
-      sax,
-    ]),
-  },
   // Feature import part: root, its own schema.ts, internal/xml and the import contract.
   {
     files: [`${CORE}/features/*/import.ts`],
@@ -425,7 +413,7 @@ const appImportRule = {
     {
       patterns: [
         {
-          regex: "^lilideck/(?!(import|export|render|semantic|bundle|schema/[^/]+\\.json)$)",
+          regex: "^lilideck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
           message: "Apps import only the public entry points of lilideck (12-preview-app.md).",
         },
         {
@@ -472,7 +460,7 @@ const mcpNodeBuiltins: PathRule[] = nodeBuiltins.map(({ name }) => ({
 
 const mcpCore: Pattern[] = [
   {
-    regex: "^lilideck/(?!(import|export|render|semantic|bundle|schema/[^/]+\\.json)$)",
+    regex: "^lilideck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
     message: "The server uses only the public entry points of lilideck (13-repo.md).",
   },
   {

@@ -1,20 +1,11 @@
 // CR2: limit options are validated strictly at every entry (08-security "Лимиты", decisions I28).
-// F4: one root home for the protective-layer defaults.
 import { describe, expect, it } from "vitest";
 import { admitAsset, createMemoryAssetStore } from "../../src/assets/index.ts";
-import { packBundle, unpackBundle } from "../../src/bundle/index.ts";
-import { DEFAULT_BUNDLE_LIMITS } from "../../src/bundle/limits.ts";
-import { createDeck } from "../../src/create_deck.ts";
 import type { Diagnostic, Result } from "../../src/diagnostics/index.ts";
 import { DEFAULT_IMPORT_LIMITS, importPptx } from "../../src/import/index.ts";
 import { parseXml } from "../../src/internal/xml/index.ts";
 import { openZip, writeZip } from "../../src/internal/zip/index.ts";
-import {
-  DEFAULT_JSON_LIMITS,
-  DEFAULT_ZIP_LIMITS,
-  parseLimits,
-  pickLimits,
-} from "../../src/schema/limit_options.ts";
+import { DEFAULT_ZIP_LIMITS, parseLimits, pickLimits } from "../../src/schema/limit_options.ts";
 import { buildPptx } from "../support/pptx_builder.ts";
 import { makePng } from "../support/png.ts";
 
@@ -91,20 +82,6 @@ describe("CR2: every entry rejects bad limit options", () => {
     ]);
   });
 
-  it("CR2: unpackBundle; it also accepts the import-only names of ImportLimits (02-assets)", async () => {
-    const store = createMemoryAssetStore();
-    const packed = await packBundle(createDeck(), store);
-    if (!packed.ok) throw new Error("pack failed");
-    const bad = { limits: { maxJsonDepth: "5" } } as unknown as Parameters<typeof unpackBundle>[1];
-    expect(summary(await unpackBundle(packed.value, bad))).toEqual([
-      option("schema/invalid-type", "/limits/maxJsonDepth"),
-    ]);
-    const importLimits = { limits: { maxSlides: 1, maxXmlDepth: 4 } } as Parameters<
-      typeof unpackBundle
-    >[1];
-    expect((await unpackBundle(packed.value, importLimits)).ok).toBe(true);
-  });
-
   it("CR2: admitAsset and the memory store", async () => {
     const png = makePng(2, 2, () => [1, 2, 3]);
     expect(summary(await admitAsset(png, { limits: { maxBytes: -1 } }))).toEqual([
@@ -126,12 +103,5 @@ describe("CR2: every entry rejects bad limit options", () => {
     expect(summary(parseXml(xml, { limits: { maxXmlDepth: Number.POSITIVE_INFINITY } }))).toEqual([
       option("schema/invalid-type", "/limits/maxXmlDepth"),
     ]);
-  });
-});
-
-describe("F4: one home for the protective-layer defaults", () => {
-  it("F4: import and bundle share the JSON limit defaults", () => {
-    expect(DEFAULT_IMPORT_LIMITS).toMatchObject(DEFAULT_JSON_LIMITS);
-    expect(DEFAULT_BUNDLE_LIMITS).toEqual({ ...DEFAULT_ZIP_LIMITS, ...DEFAULT_JSON_LIMITS });
   });
 });

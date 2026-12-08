@@ -166,12 +166,12 @@ describe("tools/list", () => {
       deckId,
       slideId: (await call("deck_outline", { deckId })).slides[0].id,
     });
-    const exported = await s.call("deck_export", { deckId, format: "lilideck" });
+    const exported = await s.call("deck_export", { deckId });
     expectOk(exported);
     results.deck_export = exported;
     const block = exported.result.content[1];
     const blob = block?.type === "resource" && "blob" in block.resource ? block.resource.blob : "";
-    await call("deck_import", { base64: blob, format: "lilideck" });
+    await call("deck_import", { base64: blob });
     await call("deck_delete", { deckId });
 
     const { tools } = await s.client.listTools();

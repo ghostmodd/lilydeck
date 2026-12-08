@@ -27,7 +27,6 @@ interface Block {
 
 export const GIF_FORMAT: ImageFormat = {
   type: "image/gif",
-  extension: "gif",
   matches: (bytes) => hasPrefix(bytes, GIF87A) || hasPrefix(bytes, GIF89A),
   walk: walkGif,
 };

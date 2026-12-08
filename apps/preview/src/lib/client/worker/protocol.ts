@@ -6,7 +6,7 @@ import { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type Severity }
  */
 
 /** What the bytes of an opened file turned out to be (12-preview-app.md, "Открыть файл"). */
-export type FileKind = "pptx" | "bundle" | "json";
+export type FileKind = "pptx" | "json";
 
 /**
  * The only request. Cancelling has no message: the page terminates the worker, which
@@ -47,7 +47,7 @@ export interface OpenFailure {
 
 export type WorkerResponse = OpenSuccess | OpenFailure;
 
-const KINDS: readonly FileKind[] = ["pptx", "bundle", "json"];
+const KINDS: readonly FileKind[] = ["pptx", "json"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

@@ -57,7 +57,7 @@ pnpm --filter lilideck typecheck
 pnpm test                             # или: pnpm --filter lilideck test
 ```
 
-Точки входа: `lilideck`, `lilideck/import`, `lilideck/export`, `lilideck/render`, `lilideck/semantic`, `lilideck/bundle`.
+Точки входа: `lilideck`, `lilideck/import`, `lilideck/export`, `lilideck/render`, `lilideck/semantic`.
 
 ### Тесты
 
@@ -140,6 +140,8 @@ claude mcp add lilideck -- node "$PWD/packages/mcp/dist/bin.js" --workspace ~/li
 ```
 
 После правок в ядре или сервере выполните `pnpm build` и перезапустите клиент.
+
+Перенос на другую машину, HTTP с ключами API за обратным прокси, служба systemd — в [docs/mcp-deploy.md](docs/mcp-deploy.md).
 
 ## apps/preview — приложение предпросмотра
 

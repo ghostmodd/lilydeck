@@ -47,7 +47,6 @@ function isStandalone(marker: number): boolean {
 
 export const JPEG_FORMAT: ImageFormat = {
   type: "image/jpeg",
-  extension: "jpg",
   matches: (bytes) => hasPrefix(bytes, SIGNATURE),
   walk: walkJpeg,
 };

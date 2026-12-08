@@ -1,4 +1,4 @@
-// Public contract of internal/zip. Generic zip reader/writer: no knowledge of pptx or bundles.
+// Public contract of internal/zip. Generic zip reader/writer: no knowledge of pptx.
 import type { DiagnosticCode, Result } from "../../diagnostics/index.ts";
 import type { ZipLimits } from "../../schema/limit_options.ts";
 

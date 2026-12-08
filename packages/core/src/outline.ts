@@ -84,8 +84,8 @@ function withoutUniformEmphasis(value: TextValue): TextValue {
  * slot values in the vocabulary of `setSlot`, other elements through their feature
  * outliners, no geometry and no styles. Pure and deterministic.
  *
- * Precondition: `deck` passed `validate` (as every deck from `importPptx`, `apply`,
- * `createDeck` and `unpackBundle` did). `outline` has no `Result` and does not validate;
+ * Precondition: `deck` passed `validate` (as every deck from `importPptx`, `apply`
+ * and `createDeck` did). `outline` has no `Result` and does not validate;
  * on an invalid deck the output is unspecified, and a value without `slides` and `assets`
  * throws `TypeError` (a caller bug, 10-diagnostics.md "Правила").
  */

@@ -1,5 +1,5 @@
 /**
- * `deck_import` (14-mcp.md): a new deck from a pptx file or a `.lilideck` container.
+ * `deck_import` (14-mcp.md): a new deck from a pptx file.
  * Import goes into a temporary in-memory asset store created with `assetGate`; the deck
  * and its assets reach the server store with one `create`, only after a successful
  * import. Errors are `mcp/operation-failed` (`support/core_result.ts`), `import/aborted`
@@ -10,7 +10,6 @@
  * "Хуки").
  */
 import { createMemoryAssetStore } from "lilideck";
-import { unpackBundle } from "lilideck/bundle";
 import { importPptx } from "lilideck/import";
 import { z } from "zod";
 import type { StoredAsset } from "../types.ts";
@@ -30,10 +29,6 @@ import { fitMutationResult } from "./support/truncate.ts";
 const Input = z
   .strictObject({
     ...byteSourceShape,
-    format: z
-      .enum(["pptx", "lilideck"])
-      .optional()
-      .describe("Default 'pptx', or 'lilideck' for a file reference ending in .lilideck."),
     title: TitleArg.optional(),
   })
   .superRefine(exactlyOneByteSource);
@@ -52,7 +47,7 @@ export const deckImport = defineTool({
   name: "deck_import",
   title: "Import a presentation",
   description: (settings) =>
-    "Creates a new deck from a .pptx file or a .lilideck container" +
+    "Creates a new deck from a .pptx file" +
     (settings.workspace === undefined
       ? " passed as base64 (the file content). File references are not available on this server. "
       : ": pass exactly one of file (a reference in the host's workspace) and base64 (the file " +
@@ -68,19 +63,12 @@ export const deckImport = defineTool({
   async handler(args, env) {
     const { settings, context } = env;
     const bytes = await readByteSource(args, env);
-    const format =
-      args.format ??
-      (args.file !== undefined && args.file.toLowerCase().endsWith(".lilideck")
-        ? "lilideck"
-        : "pptx");
     const temporary = createMemoryAssetStore(settings.assetGate);
-    const options = {
+    const imported = await importPptx(bytes, {
       store: temporary,
       signal: context.signal,
       ...(settings.importLimits === undefined ? {} : { limits: settings.importLimits }),
-    };
-    const imported =
-      format === "lilideck" ? await unpackBundle(bytes, options) : await importPptx(bytes, options);
+    });
     if (!imported.ok) {
       operationFailed(imported.diagnostics, "The file could not be imported; no deck was created.");
     }
@@ -95,7 +83,6 @@ export const deckImport = defineTool({
     const record = await env.store.create({
       deck,
       ...(args.title === undefined ? {} : { title: args.title }),
-      ...(deck.template === undefined ? {} : { template: deck.template }),
       owner: context.principal.id,
       assets,
     });

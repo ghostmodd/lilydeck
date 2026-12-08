@@ -6,22 +6,15 @@
  * space, `.`, `_`, `-`. It does not start with a dot and does not end with a dot or a
  * space. The part before the first dot, without trailing spaces, is not a Windows device
  * name (`CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9`, `LPT0`–`LPT9`, also with `¹ ² ³`) in
- * any case. The format extension at the end of a given name is dropped and written again
+ * any case. The `.pptx` extension at the end of a given name is dropped and written again
  * by the server.
  */
 import { ToolError } from "../../errors.ts";
 
-export type ExportFormat = "pptx" | "lilideck";
+export const EXPORT_EXTENSION = ".pptx";
 
-export const EXPORT_EXTENSIONS: Readonly<Record<ExportFormat, string>> = Object.freeze({
-  pptx: ".pptx",
-  lilideck: ".lilideck",
-});
-
-export const EXPORT_MIME_TYPES: Readonly<Record<ExportFormat, string>> = Object.freeze({
-  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  lilideck: "application/vnd.lilideck+zip",
-});
+export const EXPORT_MIME_TYPE =
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
 const MAX_NAME = 100;
 const MAX_NAME_BYTES = 200;
@@ -32,8 +25,7 @@ const DEVICE = /^(CON|PRN|AUX|NUL|COM[0-9\u00b9\u00b2\u00b3]|LPT[0-9\u00b9\u00b2
  * Longest `name` argument worth reading: a valid stem has at most 100 UTF-16 units (a
  * letter outside the BMP takes 4 bytes, so 200 bytes hold 50 of them), plus an extension.
  */
-export const MAX_NAME_ARGUMENT =
-  MAX_NAME + Math.max(...Object.values(EXPORT_EXTENSIONS).map((ext) => ext.length));
+export const MAX_NAME_ARGUMENT = MAX_NAME + EXPORT_EXTENSION.length;
 
 const encoder = new TextEncoder();
 const utf8Length = (text: string) => encoder.encode(text).length;
@@ -70,10 +62,11 @@ export function exportNameProblem(stem: string): { reason: string; message: stri
   return undefined;
 }
 
-/** The file name for a `name` argument: checked, with the format extension written once. */
-export function exportFileName(name: string, format: ExportFormat): string {
-  const extension = EXPORT_EXTENSIONS[format];
-  const stem = name.toLowerCase().endsWith(extension) ? name.slice(0, -extension.length) : name;
+/** The file name for a `name` argument: checked, with the `.pptx` extension written once. */
+export function exportFileName(name: string): string {
+  const stem = name.toLowerCase().endsWith(EXPORT_EXTENSION)
+    ? name.slice(0, -EXPORT_EXTENSION.length)
+    : name;
   const problem = exportNameProblem(stem);
   if (problem !== undefined) {
     throw new ToolError("mcp/invalid-arguments", `Invalid export name: ${problem.message}`, {
@@ -88,7 +81,7 @@ export function exportFileName(name: string, format: ExportFormat): string {
       ],
     });
   }
-  return stem + extension;
+  return stem + EXPORT_EXTENSION;
 }
 
 /** The longest prefix of `text` with at most 100 code points and 200 UTF-8 bytes. */
@@ -112,14 +105,10 @@ function cut(text: string): string {
  * UTF-8 bytes. Without a title, with no letter or digit left, or with a device name, it is
  * `deck-<deckId>`.
  */
-export function defaultExportFileName(
-  title: string | undefined,
-  deckId: string,
-  format: ExportFormat,
-): string {
+export function defaultExportFileName(title: string | undefined, deckId: string): string {
   const replaced = Array.from(title ?? "", (char) => (ALLOWED.test(char) ? char : "-")).join("");
   const trim = (value: string) => value.replace(/^[ .]+|[ .]+$/g, "");
   const stem = trim(cut(trim(replaced)));
   const usable = /[\p{L}\p{N}]/u.test(stem) && exportNameProblem(stem) === undefined;
-  return (usable ? stem : `deck-${deckId}`) + EXPORT_EXTENSIONS[format];
+  return (usable ? stem : `deck-${deckId}`) + EXPORT_EXTENSION;
 }

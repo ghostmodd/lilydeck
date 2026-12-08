@@ -58,8 +58,8 @@ Claude Code can add the same entry with
 | `deck_outline`      | Compact read of a deck, paged                                | yes       | -           |
 | `deck_apply`        | The only way to change a deck: an atomic batch of operations | no        | yes         |
 | `deck_delete`       | Delete a deck and its assets                                 | no        | yes         |
-| `deck_import`       | New deck from a `.pptx` or a `.lilideck` container           | no        | no          |
-| `deck_export`       | Deck to `.pptx` or `.lilideck`, into the workspace or inline | no        | yes         |
+| `deck_import`       | New deck from a `.pptx` file                                 | no        | no          |
+| `deck_export`       | Deck to `.pptx`, into the workspace or inline                | no        | yes         |
 | `slide_get`         | Full canonical JSON of one slide                             | yes       | -           |
 | `slide_render`      | HTML of one slide                                            | yes       | -           |
 | `asset_add`         | Put a picture into the deck's asset catalogue                | no        | no          |
@@ -82,8 +82,8 @@ case-insensitively with `CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9`, `LPT0`–`L
 so `NUL.x` and `COM¹` are `mcp/invalid-arguments`. The default name comes from the deck title, cut to
 100 characters and 200 bytes; a title that yields nothing usable or a device name gives `deck-<deckId>`.
 
-`deck_import` of a `.lilideck` container restores the deck exactly, including the template name; a
-pptx carries no template or slot labels, so the imported deck reports the server's default template.
+A pptx carries no template or slot labels, so the imported deck reports the server's default
+template.
 
 ## A typical session
 

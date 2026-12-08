@@ -53,7 +53,7 @@ describe.each(["legacy", "modern"] as const)("acceptance scenario, %s era", (era
 
     const exported = await s.call("deck_export", { deckId });
     const value = expectOk(exported);
-    expect(value).toMatchObject({ format: "pptx", delivery: "inline", revision: 2 });
+    expect(value).toMatchObject({ name: "Q3.pptx", delivery: "inline", revision: 2 });
     expect(loud(value.diagnostics)).toEqual([]);
 
     const block = exported.result.content[1];

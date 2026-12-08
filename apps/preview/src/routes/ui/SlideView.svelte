@@ -42,7 +42,7 @@
       {/snippet}
     </ScaledHtml>
   {:else}
-    <p class="empty">Drop a .pptx, .lilideck or deck JSON here, or start a new deck.</p>
+    <p class="empty">Drop a .pptx or deck JSON here, or start a new deck.</p>
   {/if}
 </div>
 

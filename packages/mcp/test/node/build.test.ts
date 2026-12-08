@@ -81,7 +81,7 @@ describe("built package", () => {
       const imports = [...externals(closure(entry))];
       expect(imports.filter((name) => name.startsWith("node:"))).toEqual([]);
       const allowed =
-        /^(lilideck(\/(import|export|render|semantic|bundle))?|zod|@modelcontextprotocol\/server)$/;
+        /^(lilideck(\/(import|export|render|semantic))?|zod|@modelcontextprotocol\/server)$/;
       expect(imports.filter((name) => !allowed.test(name))).toEqual([]);
     },
   );

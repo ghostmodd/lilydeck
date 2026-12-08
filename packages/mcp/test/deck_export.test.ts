@@ -67,7 +67,6 @@ describe("deck_export", () => {
     expect(value).toEqual({
       deckId,
       revision: 1,
-      format: "pptx",
       name: "Q3 results.pptx",
       bytes: bytes.length,
       mimeType: PPTX,
@@ -90,39 +89,34 @@ describe("deck_export", () => {
     const deckId = await exampleDeck(s, "Board");
     const added = expectOk(await s.call("asset_add", { deckId, base64: toBase64(makePng(4, 3)) }));
     await applyStored(store, deckId, [pictureSlide(added.asset.id)]);
-    for (const format of ["pptx", "lilideck"] as const) {
-      const outcome = await s.call("deck_export", { deckId, format });
-      const value = expectOk(outcome);
-      expect(outcome.result.content).toHaveLength(1);
-      expect(value).toMatchObject({
-        delivery: "workspace",
-        name: `Board.${format}`,
-        file: `Board.${format}`,
-        uri: `memory:///Board.${format}`,
-      });
-      expect(workspace.files.get(value.file)?.length).toBe(value.bytes);
-      expect(workspace.writes.at(-1)).toMatchObject({ deckId, overwrite: false });
+    const outcome = await s.call("deck_export", { deckId });
+    const value = expectOk(outcome);
+    expect(outcome.result.content).toHaveLength(1);
+    expect(value).toMatchObject({
+      delivery: "workspace",
+      name: "Board.pptx",
+      file: "Board.pptx",
+      uri: "memory:///Board.pptx",
+    });
+    expect(workspace.files.get(value.file)?.length).toBe(value.bytes);
+    expect(workspace.writes.at(-1)).toMatchObject({ deckId, overwrite: false });
 
-      const imported = expectOk(await s.call("deck_import", { file: value.file }));
-      const original = (await store.get(deckId, context))!.deck;
-      const copy = (await store.get(imported.deckId, context))!.deck;
-      if (format === "lilideck") expect(copy).toEqual(original);
-      else expect(withoutLabels(copy)).toEqual(withoutLabels(original));
-    }
+    const imported = expectOk(await s.call("deck_import", { file: value.file }));
+    const original = (await store.get(deckId, context))!.deck;
+    const copy = (await store.get(imported.deckId, context))!.deck;
+    expect(withoutLabels(copy)).toEqual(withoutLabels(original));
   });
 
   it("two exports of one revision give identical bytes", async () => {
     const s = await open();
     const deckId = await exampleDeck(s, "Same");
-    for (const format of ["pptx", "lilideck"]) {
-      const first = resourceOf(await s.call("deck_export", { deckId, format })).blob;
-      await new Promise((resolve) => setTimeout(resolve, 5));
-      const second = resourceOf(await s.call("deck_export", { deckId, format })).blob;
-      expect(second).toBe(first);
-    }
+    const first = resourceOf(await s.call("deck_export", { deckId })).blob;
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const second = resourceOf(await s.call("deck_export", { deckId })).blob;
+    expect(second).toBe(first);
   });
 
-  it("an asset admitted under raised assetGate.limits exports in both formats", async () => {
+  it("an asset admitted under raised assetGate.limits exports", async () => {
     const wide = makePng(30_001, 1);
     // The default limits refuse it: the export below passes only if the limits are threaded.
     const limits = { maxDimension: 40_000 };
@@ -145,10 +139,8 @@ describe("deck_export", () => {
     expect(unthreaded.ok).toBe(false);
     expect(unthreaded.diagnostics.map((d) => d.code)).toContain("asset/too-many-pixels");
 
-    for (const format of ["pptx", "lilideck"]) {
-      const value = expectOk(await s.call("deck_export", { deckId, format }));
-      expect(value.revision).toBe(2);
-    }
+    const value = expectOk(await s.call("deck_export", { deckId }));
+    expect(value.revision).toBe(2);
   });
 
   it("name rules: Cyrillic default, invalid names, the extension written once", async () => {
@@ -179,10 +171,8 @@ describe("deck_export", () => {
       expect(error.diagnostics?.[0]?.path, name).toBe("/name");
       expect(error.diagnostics?.[0]?.data?.reason, name).toEqual(expect.any(String));
     }
-    const longest = `${"x".repeat(100)}.lilideck`;
-    expect(
-      expectOk(await s.call("deck_export", { deckId, name: longest, format: "lilideck" })).name,
-    ).toBe(longest);
+    const longest = `${"x".repeat(100)}.pptx`;
+    expect(expectOk(await s.call("deck_export", { deckId, name: longest })).name).toBe(longest);
     const listed = await s.client.listTools();
     const schema = listed.tools.find((t) => t.name === "deck_export")?.inputSchema as unknown as {
       properties: { name: { maxLength: number } };
@@ -202,13 +192,11 @@ describe("deck_export", () => {
       name: "report.pptx",
       uri: `lilideck://exports/${deckId}/report.pptx`,
     });
-    const bundle = expectOk(
-      await s.call("deck_export", { deckId, name: "Отчёт.lilideck", format: "lilideck" }),
-    );
-    expect(bundle).toMatchObject({
-      name: "Отчёт.lilideck",
-      mimeType: "application/vnd.lilideck+zip",
-      uri: `lilideck://exports/${deckId}/${encodeURIComponent("Отчёт.lilideck")}`,
+    const cyrillic = expectOk(await s.call("deck_export", { deckId, name: "Отчёт.PPTX" }));
+    expect(cyrillic).toMatchObject({
+      name: "Отчёт.pptx",
+      mimeType: PPTX,
+      uri: `lilideck://exports/${deckId}/${encodeURIComponent("Отчёт.pptx")}`,
     });
 
     const untitled = await exampleDeck(s);
@@ -279,14 +267,13 @@ describe("deck_export", () => {
     const events: ExportEvent[] = [];
     const s = await open({ hooks: { onExport: (e) => void events.push(e) } });
     const deckId = await exampleDeck(s, "Events");
-    const inline = expectOk(await s.call("deck_export", { deckId, format: "lilideck" }));
+    const inline = expectOk(await s.call("deck_export", { deckId }));
     expect(events).toHaveLength(1);
     const { context: eventContext, ...fields } = events[0]!;
     expect(fields).toEqual({
       deckId,
       revision: 1,
-      format: "lilideck",
-      name: "Events.lilideck",
+      name: "Events.pptx",
       bytes: inline.bytes,
       delivery: "inline",
       uri: inline.uri,

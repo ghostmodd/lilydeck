@@ -427,7 +427,6 @@ describe("afterTool", () => {
       await env.exported({
         deckId: args.deckId as string,
         revision: 1,
-        format: "pptx",
         name: "a.pptx",
         bytes: 1,
         delivery: "inline",
@@ -877,7 +876,6 @@ describe("callbacks are methods of the host's objects", () => {
       await env.exported({
         deckId: args.deckId as string,
         revision: 1,
-        format: "pptx",
         name: "a.pptx",
         bytes: 1,
         delivery: "inline",
