@@ -11,10 +11,10 @@ import {
   type Deck,
   type Diagnostic,
   type Result,
-} from "lilideck";
-import { exportPptx } from "lilideck/export";
-import { renderSlide } from "lilideck/render";
-import { apply, defaultTemplate, type Op } from "lilideck/semantic";
+} from "lilydeck";
+import { exportPptx } from "lilydeck/export";
+import { renderSlide } from "lilydeck/render";
+import { apply, defaultTemplate, type Op } from "lilydeck/semantic";
 import { AssetUrls } from "#lib/client/asset_urls.ts";
 import { baseName, copyText, readFile, saveFile } from "#lib/client/files.ts";
 import { SlideRenders } from "#lib/client/slide_renders.ts";

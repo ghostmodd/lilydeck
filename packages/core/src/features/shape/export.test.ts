@@ -39,14 +39,14 @@ describe("shape: export (features/shape.md, Экспорт)", () => {
     expect(await shapeTree(structuredClone(reference) as Deck)).toBe(
       [
         "<p:sp>",
-        '<p:nvSpPr><p:cNvPr id="2" name="lilideck:e1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>',
+        '<p:nvSpPr><p:cNvPr id="2" name="lilydeck:e1"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>',
         '<p:spPr><a:xfrm><a:off x="609600" y="508000"/><a:ext cx="10972800" cy="812800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr>',
         '<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr><a:lstStyle/>',
         '<a:p><a:pPr marL="0" indent="0" algn="ctr"><a:lnSpc><a:spcPct val="100000"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef><a:spcAft><a:spcPts val="0"/></a:spcAft><a:buNone/></a:pPr>',
         '<a:r><a:rPr sz="3200" b="1" i="0" u="none" strike="noStrike"><a:solidFill><a:srgbClr val="1F2933"/></a:solidFill><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/></a:rPr><a:t>Shapes and text</a:t></a:r>',
         '<a:endParaRPr sz="3200" b="1" i="0" u="none" strike="noStrike"><a:solidFill><a:srgbClr val="1F2933"/></a:solidFill><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/></a:endParaRPr></a:p></p:txBody></p:sp>',
         "<p:sp>",
-        '<p:nvSpPr><p:cNvPr id="3" name="lilideck:e2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>',
+        '<p:nvSpPr><p:cNvPr id="3" name="lilydeck:e2"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>',
         '<p:spPr><a:xfrm><a:off x="609600" y="1574800"/><a:ext cx="5334000" cy="4673600"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="F5F7FA"><a:alpha val="50000"/></a:srgbClr></a:solidFill><a:ln w="19050"><a:solidFill><a:srgbClr val="9AA5B1"><a:alpha val="80000"/></a:srgbClr></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr>',
         '<p:txBody><a:bodyPr wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="b"><a:noAutofit/></a:bodyPr><a:lstStyle/>',
         '<a:p><a:pPr marL="304800" lvl="0" indent="-304800" algn="l"><a:lnSpc><a:spcPct val="100000"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef><a:spcAft><a:spcPts val="0"/></a:spcAft><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr>',
@@ -67,10 +67,10 @@ describe("shape: export (features/shape.md, Экспорт)", () => {
         '<a:r><a:rPr sz="1400" b="0" i="0" u="sng" strike="noStrike"><a:solidFill><a:srgbClr val="0B69A3"/></a:solidFill><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/><a:hlinkClick r:id="rId4" action="ppaction://hlinksldjump"><a:extLst><a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}"><ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/></a:ext></a:extLst></a:hlinkClick></a:rPr><a:t>a slide link</a:t></a:r>',
         '<a:endParaRPr sz="1400" b="0" i="0" u="sng" strike="noStrike"><a:solidFill><a:srgbClr val="0B69A3"/></a:solidFill><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/><a:hlinkClick r:id="rId4" action="ppaction://hlinksldjump"><a:extLst><a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}"><ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/></a:ext></a:extLst></a:hlinkClick></a:endParaRPr></a:p></p:txBody></p:sp>',
         "<p:sp>",
-        '<p:nvSpPr><p:cNvPr id="4" name="lilideck:e3"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
+        '<p:nvSpPr><p:cNvPr id="4" name="lilydeck:e3"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
         '<p:spPr><a:xfrm rot="1800000" flipH="1"><a:off x="6248400" y="1574800"/><a:ext cx="2540000" cy="1524000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="3E7CB1"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>',
         "<p:sp>",
-        '<p:nvSpPr><p:cNvPr id="5" name="lilideck:e4"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
+        '<p:nvSpPr><p:cNvPr id="5" name="lilydeck:e4"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
         '<p:spPr><a:xfrm rot="18930000" flipV="1"><a:off x="9042400" y="1574800"/><a:ext cx="2540000" cy="1524000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="50800"><a:solidFill><a:srgbClr val="1F2933"/></a:solidFill><a:prstDash val="solid"/></a:ln></p:spPr>',
         '<p:txBody><a:bodyPr wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/>',
         '<a:p><a:pPr marL="0" indent="0" algn="l"><a:lnSpc><a:spcPct val="100000"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef><a:spcAft><a:spcPts val="0"/></a:spcAft><a:buNone/></a:pPr>',
@@ -207,7 +207,7 @@ describe("shape: export (features/shape.md, Экспорт)", () => {
       oneShape({ text: { paragraphs: [{ runs: [{ ...RUN, text: "x" }] }] } }),
     );
     expect(xml).toContain(
-      '<p:nvSpPr><p:cNvPr id="2" name="lilideck:e1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
+      '<p:nvSpPr><p:cNvPr id="2" name="lilydeck:e1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>',
     );
   });
 });

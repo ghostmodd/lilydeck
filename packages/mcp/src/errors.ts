@@ -1,4 +1,4 @@
-import type { Diagnostic } from "lilideck";
+import type { Diagnostic } from "lilydeck";
 
 /**
  * The registry of server error codes (14-mcp.md, "Реестр кодов mcp/"). It mirrors the

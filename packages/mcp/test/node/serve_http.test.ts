@@ -11,7 +11,7 @@ import { connect, createServer as createNetServer } from "node:net";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { serveHttp } from "../../src/node/serve_http.ts";
 import type { ToolResultEvent } from "../../src/types.ts";
 import { eventually, expectOk, parseResult } from "../support/harness.ts";
@@ -63,7 +63,7 @@ const JSON_HEADERS = {
 
 describe("defaults", () => {
   it("listens on loopback and answers the default allowed hosts only", async () => {
-    served = await serveHttp(createLilideckMcp(), { port: 0, allowAnonymous: true });
+    served = await serveHttp(createLilydeckMcp(), { port: 0, allowAnonymous: true });
     const url = new URL(served.url);
     expect(url.hostname).toBe("127.0.0.1");
     expect(url.pathname).toBe("/mcp");
@@ -91,7 +91,7 @@ describe("defaults", () => {
   });
 
   it("another host without allowedHosts is a TypeError; with it the server starts", async () => {
-    const mcp = createLilideckMcp();
+    const mcp = createLilydeckMcp();
     await expect(
       serveHttp(mcp, { host: "0.0.0.0", port: 0, allowAnonymous: true }),
     ).rejects.toThrow(TypeError);
@@ -114,7 +114,7 @@ describe("defaults", () => {
 
 describe("sessions over sockets", () => {
   it.each(["legacy", "modern"] as const)("a real client session works (%s era)", async (era) => {
-    served = await serveHttp(createLilideckMcp(), { port: 0, allowAnonymous: true });
+    served = await serveHttp(createLilydeckMcp(), { port: 0, allowAnonymous: true });
     const client = new Client(
       { name: "socket-test", version: "1.0.0" },
       era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
@@ -135,7 +135,7 @@ describe("sessions over sockets", () => {
 
 describe("bodies over sockets", () => {
   it("a body over the limit is 413 and reaches a client that is still sending", async () => {
-    served = await serveHttp(createLilideckMcp(), {
+    served = await serveHttp(createLilydeckMcp(), {
       port: 0,
       allowAnonymous: true,
       maxRequestBytes: 100_000,
@@ -172,7 +172,7 @@ describe("bodies over sockets", () => {
     process.on("uncaughtException", record);
     process.on("unhandledRejection", record);
     try {
-      served = await serveHttp(createLilideckMcp(), {
+      served = await serveHttp(createLilydeckMcp(), {
         port: 0,
         allowAnonymous: true,
         maxRequestBytes: 100_000,
@@ -226,7 +226,7 @@ describe("methods the Fetch API cannot represent", () => {
   it("TRACE is 405 with Allow: POST, after the Host check", async () => {
     const method = "TRACE";
     const onError = vi.fn();
-    served = await serveHttp(createLilideckMcp({ hooks: { onError } }), {
+    served = await serveHttp(createLilydeckMcp({ hooks: { onError } }), {
       port: 0,
       allowAnonymous: true,
     });
@@ -246,7 +246,7 @@ describe("methods the Fetch API cannot represent", () => {
 describe("server events", () => {
   it("an error event of the listening server is reported, not thrown", async () => {
     const onError = vi.fn();
-    served = await serveHttp(createLilideckMcp({ hooks: { onError } }), {
+    served = await serveHttp(createLilydeckMcp({ hooks: { onError } }), {
       port: 0,
       allowAnonymous: true,
     });
@@ -261,7 +261,7 @@ describe("server events", () => {
 
 describe("close", () => {
   it("resolves and releases the port", async () => {
-    const server = await serveHttp(createLilideckMcp(), { port: 0, allowAnonymous: true });
+    const server = await serveHttp(createLilydeckMcp(), { port: 0, allowAnonymous: true });
     const port = Number(new URL(server.url).port);
     expect((await raw(server.url, { headers: JSON_HEADERS, body: LIST })).status).toBe(200);
     await server.close();
@@ -318,7 +318,7 @@ describe("client disconnect", () => {
       const events: ToolResultEvent[] = [];
       let entered!: () => void;
       const inHook = new Promise<void>((resolve) => (entered = resolve));
-      const mcp = createLilideckMcp({
+      const mcp = createLilydeckMcp({
         hooks: {
           async beforeTool(event) {
             entered();

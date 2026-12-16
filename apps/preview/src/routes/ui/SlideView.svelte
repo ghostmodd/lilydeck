@@ -14,8 +14,8 @@
   /** Links to slides are rendered as spans; following them is the host's job (07-render.md). */
   function followSlideLink(event: MouseEvent): void {
     if (!(event.target instanceof Element)) return;
-    const link = event.target.closest("[data-lilideck-link-slide]");
-    const slide = link?.getAttribute("data-lilideck-link-slide");
+    const link = event.target.closest("[data-lilydeck-link-slide]");
+    const slide = link?.getAttribute("data-lilydeck-link-slide");
     if (slide) workspace.selectSlide(slide);
   }
 </script>

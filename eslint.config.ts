@@ -406,19 +406,19 @@ const coreBlocks = [
   },
 ];
 
-/** apps/* use only the public entry points of the `lilideck` package. */
+/** apps/* use only the public entry points of the `lilydeck` package. */
 const appImportRule = {
   "no-restricted-imports": [
     "error",
     {
       patterns: [
         {
-          regex: "^lilideck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
-          message: "Apps import only the public entry points of lilideck (12-preview-app.md).",
+          regex: "^lilydeck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
+          message: "Apps import only the public entry points of lilydeck (12-preview-app.md).",
         },
         {
           regex: "packages/core",
-          message: "Apps import only the public entry points of lilideck (12-preview-app.md).",
+          message: "Apps import only the public entry points of lilydeck (12-preview-app.md).",
         },
       ],
     },
@@ -443,7 +443,7 @@ const appBlocks = [
 
 /**
  * packages/mcp (13-repo.md, "Правила пакета packages/mcp"): the core only through the public
- * entry points of `lilideck`; the SDK only through the root of `@modelcontextprotocol/server`
+ * entry points of `lilydeck`; the SDK only through the root of `@modelcontextprotocol/server`
  * (`/stdio` in src/node/); the client SDK is a test dependency; Node modules and the
  * globals `Buffer` and `process` only in src/node/; src/http/ and src/node/ are reached only
  * from where the table allows.
@@ -451,7 +451,7 @@ const appBlocks = [
 const MCP = "packages/mcp/src";
 
 const MCP_NODE_MESSAGE =
-  "lilideck-mcp is isomorphic outside src/node/: Node modules are forbidden (13-repo.md).";
+  "lilydeck-mcp is isomorphic outside src/node/: Node modules are forbidden (13-repo.md).";
 
 const mcpNodeBuiltins: PathRule[] = nodeBuiltins.map(({ name }) => ({
   name,
@@ -460,8 +460,8 @@ const mcpNodeBuiltins: PathRule[] = nodeBuiltins.map(({ name }) => ({
 
 const mcpCore: Pattern[] = [
   {
-    regex: "^lilideck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
-    message: "The server uses only the public entry points of lilideck (13-repo.md).",
+    regex: "^lilydeck/(?!(import|export|render|semantic|schema/[^/]+\\.json)$)",
+    message: "The server uses only the public entry points of lilydeck (13-repo.md).",
   },
   {
     regex: "(^|/)packages/core(/|$)|^(\\.\\./)+core(/|$)",
@@ -493,9 +493,9 @@ const mcpDir = (name: "http" | "node"): Pattern => ({
 
 /** The package's own name: src/ reaches its modules by relative path, never through it. */
 const mcpSelf: Pattern = {
-  regex: "^lilideck-mcp($|/)",
+  regex: "^lilydeck-mcp($|/)",
   message:
-    "src/ imports its own modules by relative path; lilideck-mcp/* would bypass the rules below (13-repo.md).",
+    "src/ imports its own modules by relative path; lilydeck-mcp/* would bypass the rules below (13-repo.md).",
 };
 
 /**

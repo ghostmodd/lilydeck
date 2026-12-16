@@ -11,7 +11,7 @@ import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
 import type { ToolDefinition } from "../src/tools/contract.ts";
 import { deckApply } from "../src/tools/deck_apply.ts";
 import { slideSummaries } from "../src/tools/support/summary.ts";
-import type { DeckChangeEvent, DeckStore, LilideckMcpOptions } from "../src/types.ts";
+import type { DeckChangeEvent, DeckStore, LilydeckMcpOptions } from "../src/types.ts";
 import { semanticExampleOps } from "./support/fixtures.ts";
 import {
   connect,
@@ -28,7 +28,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions, how?: ConnectOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions, how?: ConnectOptions): Promise<Session> {
   session = await connect(options, how);
   return session;
 }
@@ -36,7 +36,7 @@ async function open(options?: LilideckMcpOptions, how?: ConnectOptions): Promise
 const context = storeContext();
 
 /** A memory store, a deck of three title slides in it, and the change events. */
-async function setup(options: LilideckMcpOptions = {}, store: DeckStore = createMemoryDeckStore()) {
+async function setup(options: LilydeckMcpOptions = {}, store: DeckStore = createMemoryDeckStore()) {
   const deckId = await seedDeck(store, [titleSlide("One"), titleSlide("Two"), titleSlide("Three")]);
   const events: DeckChangeEvent[] = [];
   const s = await open({

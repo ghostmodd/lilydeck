@@ -28,7 +28,7 @@ describe.each(["legacy", "modern"] as const)("runCli over real HTTP, %s era", (e
     expect(url).not.toContain(":0/");
 
     const client = new Client(
-      { name: "lilideck-cli-http", version: "1.0.0" },
+      { name: "lilydeck-cli-http", version: "1.0.0" },
       era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
     );
     await client.connect(new StreamableHTTPClientTransport(new URL(url!)));
@@ -54,7 +54,7 @@ describe.each(["legacy", "modern"] as const)("runCli over real HTTP, %s era", (e
 
 describe("the log of runCli", () => {
   it("carries the exception text next to the errorId of an mcp/internal", async () => {
-    const data = await mkdtemp(join(tmpdir(), "lilideck-cli-log-"));
+    const data = await mkdtemp(join(tmpdir(), "lilydeck-cli-log-"));
     const stderr: string[] = [];
     const stop = new AbortController();
     const exit = runCli(
@@ -64,7 +64,7 @@ describe("the log of runCli", () => {
     try {
       await eventually(() => stderr.some((line) => line.includes("listening on")));
       const url = /listening on (http:\/\/\S+)/.exec(stderr.join(""))?.[1];
-      const client = new Client({ name: "lilideck-cli-log", version: "1.0.0" });
+      const client = new Client({ name: "lilydeck-cli-log", version: "1.0.0" });
       await client.connect(new StreamableHTTPClientTransport(new URL(url!)));
       try {
         const created = await client.callTool({ name: "deck_create", arguments: {} });

@@ -53,7 +53,7 @@ type Geometry =
 
 | Поле | OOXML |
 |---|---|
-| `id` | `p:cNvPr/@name = "lilideck:<id>"`; `@id` — порядковый номер на слайде, начиная с 2 |
+| `id` | `p:cNvPr/@name = "lilydeck:<id>"`; `@id` — порядковый номер на слайде, начиная с 2 |
 | `x`, `y`, `w`, `h` | `a:xfrm/a:off`, `a:xfrm/a:ext` в EMU |
 | `rotation` | `a:xfrm/@rot` в 1/60000 градуса |
 | `flipH`, `flipV` | `a:xfrm/@flipH`, `@flipV` |

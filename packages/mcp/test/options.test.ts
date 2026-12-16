@@ -3,9 +3,9 @@
  * невалидный шаблон, повтор имени шаблона, шаблон с картинкой, неизвестный инструмент в
  * disabledTools, нечисловой лимит — TypeError при создании".
  */
-import { defaultTemplate, type Template } from "lilideck/semantic";
+import { defaultTemplate, type Template } from "lilydeck/semantic";
 import { describe, expect, it } from "vitest";
-import { createLilideckMcp } from "../src/index.ts";
+import { createLilydeckMcp } from "../src/index.ts";
 
 const ASSET = "0123456789abcdef0123456789abcdef";
 
@@ -83,20 +83,20 @@ const invalid: [string, unknown, RegExp][] = [
   ["an unknown import limit", { importLimits: { maxPictures: 5 } }, /options\/importLimits/],
 ];
 
-describe("createLilideckMcp options", () => {
+describe("createLilydeckMcp options", () => {
   it.each(invalid)("rejects %s with TypeError", (_name, options, message) => {
-    expect(() => createLilideckMcp(options as never)).toThrow(TypeError);
-    expect(() => createLilideckMcp(options as never)).toThrow(message);
+    expect(() => createLilydeckMcp(options as never)).toThrow(TypeError);
+    expect(() => createLilydeckMcp(options as never)).toThrow(message);
   });
 
   it("lists every problem in one TypeError", () => {
-    expect(() => createLilideckMcp({ nmae: "x", limits: { maxResultChars: 0 } } as never)).toThrow(
+    expect(() => createLilydeckMcp({ nmae: "x", limits: { maxResultChars: 0 } } as never)).toThrow(
       /nmae.*maxResultChars|maxResultChars.*nmae/,
     );
   });
 
   it("accepts the documented options", () => {
-    const mcp = createLilideckMcp({
+    const mcp = createLilydeckMcp({
       name: "decks",
       version: "1.2.3",
       templates: [template("a"), template("b")],
@@ -115,7 +115,7 @@ describe("createLilideckMcp options", () => {
   });
 
   it("the instance is frozen and has only createServer", () => {
-    const mcp = createLilideckMcp({ auth: { authenticate: () => ({ id: "u1" }) } });
+    const mcp = createLilydeckMcp({ auth: { authenticate: () => ({ id: "u1" }) } });
     expect(Object.isFrozen(mcp)).toBe(true);
     expect(Object.keys(mcp)).toEqual(["createServer"]);
     expect("authenticates" in mcp).toBe(false);
@@ -129,7 +129,7 @@ describe("createLilideckMcp options", () => {
   });
 
   it("createServer checks its argument", () => {
-    const mcp = createLilideckMcp();
+    const mcp = createLilydeckMcp();
     expect(() => mcp.createServer({ transport: "" })).toThrow(TypeError);
     expect(() => mcp.createServer({ kind: "x" } as never)).toThrow(TypeError);
     expect(() => mcp.createServer(null as never)).toThrow(TypeError);

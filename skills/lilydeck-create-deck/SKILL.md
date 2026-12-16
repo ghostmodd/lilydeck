@@ -1,9 +1,9 @@
 ---
-name: lilideck-create-deck
-description: Builds a presentation from scratch with the lilideck MCP server (tools template_describe, deck_create, deck_apply, asset_add, slide_list, deck_export). Use when the user asks for a presentation, a deck, slides or a pptx and lilideck tools are available; read it before the first lilideck call. Covers planning the story, choosing layouts, writing slot text that fits, pictures, speaker notes, reading diagnostics and exporting.
+name: lilydeck-create-deck
+description: Builds a presentation from scratch with the lilydeck MCP server (tools template_describe, deck_create, deck_apply, asset_add, slide_list, deck_export). Use when the user asks for a presentation, a deck, slides or a pptx and lilydeck tools are available; read it before the first lilydeck call. Covers planning the story, choosing layouts, writing slot text that fits, pictures, speaker notes, reading diagnostics and exporting.
 ---
 
-# Building a deck with lilideck
+# Building a deck with lilydeck
 
 The deck lives on the server. You send operations; the template places and styles the content of
 layout slots, so you never set coordinates or fonts for slot text. Every write returns diagnostics:
@@ -23,9 +23,9 @@ slot names and capacities from `template_describe`, not from this file.
 4. Read `created` (the new ids) and `diagnostics`; fix what they report (see "Read the result").
 5. Second batch, one `deck_apply`: everything that needs the deck or an id from the first
    batch. Picture slides (after `asset_add`), and charts, tables and cards on the slides you
-   prepared for them. Read the skill `lilideck-charts-tables` before the first chart or table and
-   `lilideck-backgrounds-decor` before the first card.
-6. Third batch, backgrounds and decoration (`lilideck-backgrounds-decor`): the colors and style
+   prepared for them. Read the skill `lilydeck-charts-tables` before the first chart or table and
+   `lilydeck-backgrounds-decor` before the first card.
+6. Third batch, backgrounds and decoration (`lilydeck-backgrounds-decor`): the colors and style
    the user asked for. If the user said nothing about the look and the template is the built-in
    `default`, apply that skill's default look in full: this step is part of building the deck,
    not an extra. Skip it only if the user asked for a plain deck, or the host has its own
@@ -94,9 +94,9 @@ Photo of the station: dock-3.png."
 | Two things side by side: before/after, pros/cons, A or B   | `two-columns`                                           |
 | One picture with its explanation                           | `image-text`                                            |
 | One statement that stands alone: a takeaway, a quotation   | `quote`                                                 |
-| Numbers over time or across categories                     | title-only slide + chart (`lilideck-charts-tables`)     |
-| Items compared by several attributes                       | title-only slide + table (`lilideck-charts-tables`)     |
-| One to four key numbers, or a few steps                    | title-only slide + cards (`lilideck-backgrounds-decor`) |
+| Numbers over time or across categories                     | title-only slide + chart (`lilydeck-charts-tables`)     |
+| Items compared by several attributes                       | title-only slide + table (`lilydeck-charts-tables`)     |
+| One to four key numbers, or a few steps                    | title-only slide + cards (`lilydeck-backgrounds-decor`) |
 
 A title-only slide is a layout whose only required slot is the title: in `default` that is
 `two-columns` with both columns left empty. The `op/slot-unfilled` info diagnostics it returns are
@@ -423,7 +423,7 @@ what the user should check or supply. Do not narrate the tool calls.
 
 ## Not in this skill
 
-- Charts, tables and other free elements: `lilideck-charts-tables`.
-- Changing a deck that exists, or an imported pptx: `lilideck-edit-deck`.
-- Backgrounds, decoration and cards: `lilideck-backgrounds-decor`.
+- Charts, tables and other free elements: `lilydeck-charts-tables`.
+- Changing a deck that exists, or an imported pptx: `lilydeck-edit-deck`.
+- Backgrounds, decoration and cards: `lilydeck-backgrounds-decor`.
 - Free positioning of slot text and other fonts: stay with the template's layouts.

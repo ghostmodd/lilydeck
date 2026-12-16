@@ -4,7 +4,7 @@
  *
  *   node contact_sheet.ts <trial home> <deckId> <out.html>
  *
- * It reads the deck straight from the file store of `lilideck-mcp` (`<home>/data/<deckId>`)
+ * It reads the deck straight from the file store of `lilydeck-mcp` (`<home>/data/<deckId>`)
  * and renders it with the built core. COLS and SCALE change the grid.
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";

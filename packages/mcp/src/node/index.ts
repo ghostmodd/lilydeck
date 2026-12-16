@@ -1,4 +1,4 @@
-/** Entry point `lilideck-mcp/node` (14-mcp.md): disk, stdio, HTTP server, command line. Node 22+. */
+/** Entry point `lilydeck-mcp/node` (14-mcp.md): disk, stdio, HTTP server, command line. Node 22+. */
 export { createFileDeckStore } from "./file_deck_store.ts";
 export { createFileWorkspace } from "./file_workspace.ts";
 export { serveStdio } from "./serve_stdio.ts";

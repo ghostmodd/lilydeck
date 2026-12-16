@@ -103,7 +103,7 @@ describe("chart: export (features/chart.md, Экспорт)", () => {
   it("chart: the graphic frame: id, name, p:xfrm in EMU, a reference to the chart part", async () => {
     const xml = partText(await exported(oneChart()), "ppt/slides/slide1.xml");
     expect(xml.slice(xml.indexOf("<p:graphicFrame"), xml.indexOf("</p:spTree>"))).toBe(
-      '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="2" name="lilideck:e1"/>' +
+      '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="2" name="lilydeck:e1"/>' +
         '<p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>' +
         '<p:xfrm><a:off x="127000" y="254000"/><a:ext cx="5080000" cy="3810000"/></p:xfrm>' +
         '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart">' +

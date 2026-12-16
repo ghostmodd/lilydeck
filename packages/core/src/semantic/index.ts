@@ -1,5 +1,5 @@
 /**
- * Entry point `lilideck/semantic` (13-repo.md): `apply`, `validateTemplate`,
+ * Entry point `lilydeck/semantic` (13-repo.md): `apply`, `validateTemplate`,
  * `defaultTemplate`, operation and template types, `TextMeasurer`.
  */
 export { apply } from "./apply.ts";

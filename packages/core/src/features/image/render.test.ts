@@ -24,7 +24,7 @@ describe("image: render", () => {
   it("image render: wrapper with overflow hidden, img with image-orientation none", () => {
     const html = render(base);
     expect(html).toBe(
-      '<div data-lilideck-element="e1" style="position:absolute;left:10pt;top:20pt;width:300pt;height:200pt;overflow:hidden">' +
+      '<div data-lilydeck-element="e1" style="position:absolute;left:10pt;top:20pt;width:300pt;height:200pt;overflow:hidden">' +
         `<img src="blob:https://host/${ASSET}" alt="" style="position:absolute;display:block;left:0%;top:0%;width:100%;height:100%;max-width:none;max-height:none;image-orientation:none">` +
         "</div>",
     );
@@ -53,14 +53,14 @@ describe("image: render", () => {
       /^<a href="https:\/\/example\.com" target="_blank" rel="noopener noreferrer"[^>]*><div /,
     );
     expect(render({ ...base, link: { slide: "s2" } })).toMatch(
-      /^<span data-lilideck-link-slide="s2"[^>]*><div /,
+      /^<span data-lilydeck-link-slide="s2"[^>]*><div /,
     );
   });
 
   it("image render: no URL draws the grey placeholder with the alt text", () => {
     const html = render({ ...base, alt: "<script>x</script>" }, {});
     expect(html).not.toContain("<img");
-    expect(html).toContain('data-lilideck-placeholder="image"');
+    expect(html).toContain('data-lilydeck-placeholder="image"');
     expect(html).toContain("background-color:#E4E7EB;border:1pt dashed #9AA5B1");
     expect(html).toContain("&lt;script&gt;x&lt;/script&gt;");
     expect(render(base, { assetUrl: () => undefined })).toContain(">Image</div>");

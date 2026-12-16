@@ -1,5 +1,5 @@
 /**
- * 14-mcp.md, "Сборка": the built `lilideck-mcp` and `lilideck-mcp/http` contain no `node:`
+ * 14-mcp.md, "Сборка": the built `lilydeck-mcp` and `lilydeck-mcp/http` contain no `node:`
  * imports, and every entry point imports in Node. The package is built with its tsdown
  * config into `.vitest/built` inside the package (git-ignored), so that the bundles resolve
  * their dependencies from the package's node_modules.
@@ -81,7 +81,7 @@ describe("built package", () => {
       const imports = [...externals(closure(entry))];
       expect(imports.filter((name) => name.startsWith("node:"))).toEqual([]);
       const allowed =
-        /^(lilideck(\/(import|export|render|semantic))?|zod|@modelcontextprotocol\/server)$/;
+        /^(lilydeck(\/(import|export|render|semantic))?|zod|@modelcontextprotocol\/server)$/;
       expect(imports.filter((name) => !allowed.test(name))).toEqual([]);
     },
   );
@@ -97,7 +97,7 @@ describe("built package", () => {
       unknown
     >;
     for (const name of [
-      "createLilideckMcp",
+      "createLilydeckMcp",
       "createMemoryDeckStore",
       "ToolError",
       "ownerPolicy",
@@ -140,7 +140,7 @@ describe("built package", () => {
       load("node.js"),
     ]);
     const ToolError = root.ToolError as unknown as new (code: string, message: string) => Error;
-    const createLilideckMcp = root.createLilideckMcp as unknown as (options?: unknown) => object;
+    const createLilydeckMcp = root.createLilydeckMcp as unknown as (options?: unknown) => object;
     const createHttpHandler = http.createHttpHandler as unknown as (
       mcp: object,
       options: unknown,
@@ -162,7 +162,7 @@ describe("built package", () => {
       });
 
     // createHttpHandler of the built http entry accepts an instance of the built root entry.
-    const handler = createHttpHandler(createLilideckMcp(), {
+    const handler = createHttpHandler(createLilydeckMcp(), {
       allowedHosts: ["localhost"],
       allowAnonymous: true,
     });
@@ -178,7 +178,7 @@ describe("built package", () => {
 
     // A ToolError of the built root entry, thrown by a hook, is recognised by a server
     // started through the built node entry: the agent gets its host/ code.
-    const mcp = createLilideckMcp({
+    const mcp = createLilydeckMcp({
       hooks: {
         beforeTool: () => {
           throw new ToolError("host/quota", "Quota exceeded.");

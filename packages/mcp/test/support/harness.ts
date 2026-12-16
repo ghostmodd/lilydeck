@@ -1,5 +1,5 @@
 /**
- * Test harness: a `LilideckMcp` connected to the real protocol client.
+ * Test harness: a `LilydeckMcp` connected to the real protocol client.
  *
  * Two routes (14-mcp.md, "Критерии приёмки": tool tests go through a real client):
  * - `"memory"` (default): `InMemoryTransport` pair, legacy era, no HTTP context;
@@ -31,7 +31,7 @@ import { createMcpWithTools } from "../../src/create_mcp.ts";
 import type { ToolFailure } from "../../src/errors.ts";
 import type { ToolDefinition } from "../../src/tools/contract.ts";
 import { TOOLS } from "../../src/tools/registry.ts";
-import type { LilideckMcp, LilideckMcpOptions } from "../../src/types.ts";
+import type { LilydeckMcp, LilydeckMcpOptions } from "../../src/types.ts";
 
 export interface ConnectOptions {
   route?: "memory" | "http";
@@ -57,7 +57,7 @@ export type CallOutcome =
   | { ok: false; error: ToolFailure; result: CallToolResult };
 
 export interface Session {
-  mcp: LilideckMcp;
+  mcp: LilydeckMcp;
   client: Client;
   /** Calls a tool; tool errors come back as `{ ok: false }`, protocol errors throw. */
   call(
@@ -89,12 +89,12 @@ export function parseResult(result: CallToolResult): CallOutcome {
 }
 
 export async function connect(
-  options?: LilideckMcpOptions,
+  options?: LilydeckMcpOptions,
   how: ConnectOptions = {},
 ): Promise<Session> {
   const mcp = createMcpWithTools(options, toolsWith(how.tools));
   const client = new Client(
-    { name: "lilideck-test", version: "1.0.0" },
+    { name: "lilydeck-test", version: "1.0.0" },
     how.era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
   );
   let closeServer = async () => {};

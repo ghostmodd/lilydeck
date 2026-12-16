@@ -1,5 +1,5 @@
 /**
- * `createLilideckMcp` (14-mcp.md, "Создание сервера"; decision M8). One instance holds the
+ * `createLilydeckMcp` (14-mcp.md, "Создание сервера"; decision M8). One instance holds the
  * shared state — checked settings, stores, locks — and makes any number of protocol
  * servers: one per stdio connection, one per HTTP request. Each server is the SDK's
  * low-level `Server` with its own `tools/list` and `tools/call`: the SDK validates nothing,
@@ -23,7 +23,7 @@ import { createLocks } from "./stores/locks.ts";
 import type { ToolDefinition, ToolSettings } from "./tools/contract.ts";
 import { TOOLS } from "./tools/registry.ts";
 import { publishedSchema, withoutDisabled } from "./tools/support/publish.ts";
-import type { LilideckMcp, LilideckMcpOptions } from "./types.ts";
+import type { LilydeckMcp, LilydeckMcpOptions } from "./types.ts";
 
 /** A tool as `tools/list` publishes it, with the JSON Schema its results are projected by. */
 interface PublishedTool {
@@ -74,23 +74,23 @@ function publishTool(definition: ToolDefinition, settings: ToolSettings): Publis
 const ConnectionSchema = z.strictObject({ transport: z.string().min(1).optional() });
 
 /** Checked settings of every instance made here; not part of the public type. */
-const instanceSettings = new WeakMap<LilideckMcp, ToolSettings>();
+const instanceSettings = new WeakMap<LilydeckMcp, ToolSettings>();
 
 /**
- * Internal: the checked settings of an instance made by `createLilideckMcp`, `undefined`
+ * Internal: the checked settings of an instance made by `createLilydeckMcp`, `undefined`
  * for any other object. The HTTP layer learns from them whether `authenticate` is set and
  * reports its own failures through them.
  */
-export const settingsOf = (mcp: LilideckMcp): ToolSettings | undefined => instanceSettings.get(mcp);
+export const settingsOf = (mcp: LilydeckMcp): ToolSettings | undefined => instanceSettings.get(mcp);
 
 /**
  * Builds an instance over the given tool definitions. Internal seam: tests replace a
- * definition by name; `createLilideckMcp` passes the registry.
+ * definition by name; `createLilydeckMcp` passes the registry.
  */
 export function createMcpWithTools(
   options: unknown,
   tools: readonly ToolDefinition[],
-): LilideckMcp {
+): LilydeckMcp {
   const settings = parseMcpOptions(options);
   const state: PipelineState = { settings, locks: createLocks() };
   const enabled = new Map<string, PublishedTool>();
@@ -132,7 +132,7 @@ export function createMcpWithTools(
   }
 
   // Frozen: the HTTP layer reads the settings through `settingsOf`, never from fields.
-  const mcp: LilideckMcp = Object.freeze({
+  const mcp: LilydeckMcp = Object.freeze({
     createServer(connection?: { transport?: string }) {
       const parsed = ConnectionSchema.safeParse(connection === undefined ? {} : connection);
       if (!parsed.success) {
@@ -172,6 +172,6 @@ export function createMcpWithTools(
 }
 
 /** Throws `TypeError` for invalid options (see `src/options.ts`). */
-export function createLilideckMcp(options?: LilideckMcpOptions): LilideckMcp {
+export function createLilydeckMcp(options?: LilydeckMcpOptions): LilydeckMcp {
   return createMcpWithTools(options, TOOLS);
 }

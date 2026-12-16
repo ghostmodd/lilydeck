@@ -113,10 +113,10 @@ describe("exportPptx: reproducibility (06, Воспроизводимость)",
   it("06: the reference exports have pinned SHA-256 digests (Node and browser)", async () => {
     const options = { title: "Reference", timestamp: "2026-12-03T10:00:00Z" };
     expect(await sha256(await exported(shapeDeck(), createMemoryAssetStore(), options))).toBe(
-      "d362c28e530c4a6d9a57d0c4e3dcdaad9a87f39e6cdf6a5140e044aa4d34a488",
+      "7457d705da20a16e9266a29bfad562f24cb67c59b115041f5c4038996f03badd",
     );
     expect(await sha256(await exported(assetsDeck(), await fixtureStore(), options))).toBe(
-      "81684850940f41d02bef920e74ec2f111982b59b77ef6bc07743e8b9efd2c953",
+      "0adfa62e267a60656fb1699f1e2183cf4fc5b7b650c7c2396a9b0a9e34095a5c",
     );
   });
 
@@ -175,7 +175,7 @@ describe("exportPptx: package skeleton (06, Каркас пакета)", () => {
       ["title", undefined],
       ["body", "1"],
     ]);
-    expect(attr(descendants(layout, NS.p, "cSld")[0]!, "name")).toBe("lilideck");
+    expect(attr(descendants(layout, NS.p, "cSld")[0]!, "name")).toBe("lilydeck");
   });
 
   it("06: content types list every part, with Defaults for rels, xml and media", async () => {
@@ -218,7 +218,7 @@ describe("exportPptx: package skeleton (06, Каркас пакета)", () => {
     ]);
   });
 
-  it("06: document properties carry the title, author lilideck and the timestamp", async () => {
+  it("06: document properties carry the title, author lilydeck and the timestamp", async () => {
     const parts = await readPackage(
       await exported(createDeck(), createMemoryAssetStore(), {
         title: 'Quarterly <review> & "plans"',
@@ -228,11 +228,11 @@ describe("exportPptx: package skeleton (06, Каркас пакета)", () => {
     const core = partXml(parts, "docProps/core.xml");
     const dc = "http://purl.org/dc/elements/1.1/";
     expect(textContent(descendants(core, dc, "title")[0]!)).toBe('Quarterly <review> & "plans"');
-    expect(textContent(descendants(core, dc, "creator")[0]!)).toBe("lilideck");
+    expect(textContent(descendants(core, dc, "creator")[0]!)).toBe("lilydeck");
     expect(textContent(descendants(core, "http://purl.org/dc/terms/", "created")[0]!)).toBe(
       "2026-12-03T10:00:00+03:00",
     );
-    expect(partText(parts, "docProps/app.xml")).toContain("<Application>lilideck</Application>");
+    expect(partText(parts, "docProps/app.xml")).toContain("<Application>lilydeck</Application>");
   });
 
   it("06: notes master and its theme are written only when some slide has notes", async () => {
@@ -398,15 +398,15 @@ describe("exportPptx: slides (06, Слайд)", () => {
   it("06: object ids are 1 for the tree root, then 2, 3, … in element order; names carry ids", async () => {
     const parts = await readPackage(await exported(assetsDeck(), await fixtureStore()));
     const slide = partXml(parts, "ppt/slides/slide1.xml");
-    expect(attr(descendants(slide, NS.p, "cSld")[0]!, "name")).toBe("lilideck:s1");
+    expect(attr(descendants(slide, NS.p, "cSld")[0]!, "name")).toBe("lilydeck:s1");
     expect(descendants(slide, NS.p, "cNvPr").map((c) => [attr(c, "id"), attr(c, "name")])).toEqual([
       ["1", ""],
-      ["2", "lilideck:e1"],
-      ["3", "lilideck:e2"],
-      ["4", "lilideck:e3"],
-      ["5", "lilideck:e4"],
-      ["6", "lilideck:e5"],
-      ["7", "lilideck:e6"],
+      ["2", "lilydeck:e1"],
+      ["3", "lilydeck:e2"],
+      ["4", "lilydeck:e3"],
+      ["5", "lilydeck:e4"],
+      ["6", "lilydeck:e5"],
+      ["7", "lilydeck:e6"],
     ]);
   });
 

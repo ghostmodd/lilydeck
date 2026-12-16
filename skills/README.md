@@ -1,6 +1,6 @@
-# Skills for agents that use lilideck-mcp
+# Skills for agents that use lilydeck-mcp
 
-The tool descriptions of [`lilideck-mcp`](../packages/mcp) tell an agent how to call the tools.
+The tool descriptions of [`lilydeck-mcp`](../packages/mcp) tell an agent how to call the tools.
 These skills tell it how to make a good deck with them: how to plan the story, which layout fits
 which content, how much text a slot holds, where a chart goes, what a diagnostic asks for.
 
@@ -9,10 +9,10 @@ matter (`name`, `description`) tells the client when to load it.
 
 | Skill                                                             | The agent reads it when                                          |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [lilideck-create-deck](lilideck-create-deck/SKILL.md)             | it builds a deck from scratch; this is the entry point           |
-| [lilideck-charts-tables](lilideck-charts-tables/SKILL.md)         | the deck needs a chart or a table                                |
-| [lilideck-backgrounds-decor](lilideck-backgrounds-decor/SKILL.md) | the deck needs backgrounds, accents, cards with numbers or steps |
-| [lilideck-edit-deck](lilideck-edit-deck/SKILL.md)                 | it changes a deck that exists, or an imported pptx               |
+| [lilydeck-create-deck](lilydeck-create-deck/SKILL.md)             | it builds a deck from scratch; this is the entry point           |
+| [lilydeck-charts-tables](lilydeck-charts-tables/SKILL.md)         | the deck needs a chart or a table                                |
+| [lilydeck-backgrounds-decor](lilydeck-backgrounds-decor/SKILL.md) | the deck needs backgrounds, accents, cards with numbers or steps |
+| [lilydeck-edit-deck](lilydeck-edit-deck/SKILL.md)                 | it changes a deck that exists, or an imported pptx               |
 
 The examples use the built-in template `default`. With a host template the method stays the same
 and the names and frames come from `template_describe`.
@@ -25,12 +25,12 @@ The server does not serve the skills; they go into the client next to the server
   `.claude/skills/` of one project.
 
   ```sh
-  mkdir -p ~/.claude/skills && cp -R skills/lilideck-* ~/.claude/skills/
+  mkdir -p ~/.claude/skills && cp -R skills/lilydeck-* ~/.claude/skills/
   ```
 
 - **Claude Desktop and claude.ai**: zip each folder and upload it in the skills settings.
 - **Another client that reads Agent Skills**: point it at these folders.
-- **A client without skills**: put the text of `lilideck-create-deck/SKILL.md` into the system
+- **A client without skills**: put the text of `lilydeck-create-deck/SKILL.md` into the system
   prompt of the agent, and the other three if the context allows.
 
 ## The examples are tests
@@ -45,7 +45,7 @@ Every example is a literal tool call, marked in the info string of its code bloc
 | `json result`                  | a part of the result of the call above it                                            |
 
 `packages/mcp/test/skills.test.ts` replays the marked calls of each file in order through a real
-MCP client and compares the shown results. Run it with `pnpm --filter lilideck-mcp test`.
+MCP client and compares the shown results. Run it with `pnpm --filter lilydeck-mcp test`.
 
 When you write an example:
 

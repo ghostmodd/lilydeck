@@ -6,8 +6,8 @@
  * exception or a non-string answer is `mcp/internal`; without it pictures are
  * placeholders. The value for `afterTool` is `{ html }`.
  */
-import type { AssetMeta } from "lilideck";
-import { renderSlide } from "lilideck/render";
+import type { AssetMeta } from "lilydeck";
+import { renderSlide } from "lilydeck/render";
 import { z } from "zod";
 import { CallbackContractError } from "../pipeline/callbacks.ts";
 import { defineTool } from "./contract.ts";

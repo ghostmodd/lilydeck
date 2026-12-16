@@ -8,8 +8,8 @@
  * - `withoutLabels(deck)`: the deck in normal form without the provenance labels
  *   `template`, `layout`, `slot` (00-overview.md, G2).
  */
-import { normalize, type Deck } from "lilideck";
-import { apply, defaultTemplate, type Op } from "lilideck/semantic";
+import { normalize, type Deck } from "lilydeck";
+import { apply, defaultTemplate, type Op } from "lilydeck/semantic";
 import type { DeckStore } from "../../src/types.ts";
 
 export const storeContext = (principal = "anonymous") => ({

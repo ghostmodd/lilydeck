@@ -82,7 +82,7 @@ interface ImageElement extends ElementBase, Transform {
 
 | Поле | OOXML |
 |---|---|
-| `id` | `p:cNvPr/@name = "lilideck:<id>"` |
+| `id` | `p:cNvPr/@name = "lilydeck:<id>"` |
 | `alt` | `p:cNvPr/@descr` |
 | `link` | `p:cNvPr/a:hlinkClick`, как у фрагмента текста |
 | `asset` | `a:blip/@r:embed` и связь с частью `/ppt/media/<AssetId>.<ext>` |

@@ -1,6 +1,6 @@
-# lilideck-mcp
+# lilydeck-mcp
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server over [`lilideck`](../core), the
+A [Model Context Protocol](https://modelcontextprotocol.io) server over [`lilydeck`](../core), the
 library that keeps a presentation as a light JSON document and exports it to pptx. The server holds
 decks, so an agent sends operations and reads an outline instead of passing whole documents around.
 Rules of the format stay in the core: the agent gets the same diagnostic codes and paths as a caller
@@ -15,8 +15,8 @@ The normative description is [`docs/spec/14-mcp.md`](../../docs/spec/14-mcp.md) 
 ## Quick start (stdio)
 
 ```sh
-mkdir -p ~/lilideck-files
-npx lilideck-mcp --workspace ~/lilideck-files
+mkdir -p ~/lilydeck-files
+npx lilydeck-mcp --workspace ~/lilydeck-files
 ```
 
 Decks live in memory until the process ends; add `--data <dir>` to keep them on disk. `--workspace`
@@ -29,15 +29,15 @@ Claude Code `.mcp.json`):
 ```json
 {
   "mcpServers": {
-    "lilideck": {
+    "lilydeck": {
       "command": "npx",
       "args": [
         "-y",
-        "lilideck-mcp",
+        "lilydeck-mcp",
         "--workspace",
-        "/Users/me/lilideck-files",
+        "/Users/me/lilydeck-files",
         "--data",
-        "/Users/me/lilideck-data"
+        "/Users/me/lilydeck-data"
       ]
     }
   }
@@ -45,7 +45,7 @@ Claude Code `.mcp.json`):
 ```
 
 Claude Code can add the same entry with
-`claude mcp add lilideck -- npx -y lilideck-mcp --workspace /Users/me/lilideck-files`.
+`claude mcp add lilydeck -- npx -y lilydeck-mcp --workspace /Users/me/lilydeck-files`.
 
 ## Tools
 
@@ -150,12 +150,12 @@ through; their paths count from the `ops` array:
 
 Tool descriptions say how to call the tools, not how to make a good deck. The repository carries
 four [Agent Skills](https://agentskills.io) for that in [`skills/`](../../skills): building a deck
-(`lilideck-create-deck`), charts and tables (`lilideck-charts-tables`), backgrounds and decoration
-(`lilideck-backgrounds-decor`) and changing a deck (`lilideck-edit-deck`). Install them into the
+(`lilydeck-create-deck`), charts and tables (`lilydeck-charts-tables`), backgrounds and decoration
+(`lilydeck-backgrounds-decor`) and changing a deck (`lilydeck-edit-deck`). Install them into the
 client next to the server entry, for Claude Code:
 
 ```sh
-mkdir -p ~/.claude/skills && cp -R skills/lilideck-* ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R skills/lilydeck-* ~/.claude/skills/
 ```
 
 Their examples are literal tool calls that `test/skills.test.ts` replays against the server, so
@@ -164,17 +164,17 @@ they stay true to the tools. See [`skills/README.md`](../../skills/README.md).
 ## Embedding
 
 The CLI cannot configure callbacks. A server with authentication, authorization and hooks is a few
-lines of code: `createLilideckMcp(options)` plus a transport. Runnable programs are in
+lines of code: `createLilydeckMcp(options)` plus a transport. Runnable programs are in
 [`examples/`](examples) in the repository (type-checked with the package, not part of the npm
 tarball; they run on Node 22.18 or newer, which executes TypeScript directly).
 
 ```ts
-import { createLilideckMcp } from "lilideck-mcp";
-import { serveStdio, serveHttp, createNodeListener } from "lilideck-mcp/node"; // Node only
-import { createHttpHandler } from "lilideck-mcp/http"; // any runtime with the Fetch API
+import { createLilydeckMcp } from "lilydeck-mcp";
+import { serveStdio, serveHttp, createNodeListener } from "lilydeck-mcp/node"; // Node only
+import { createHttpHandler } from "lilydeck-mcp/http"; // any runtime with the Fetch API
 ```
 
-`createLilideckMcp(options?)` throws `TypeError` listing every problem in the options (unknown key,
+`createLilydeckMcp(options?)` throws `TypeError` listing every problem in the options (unknown key,
 bad template, unknown name in `disabledTools`, bad limit). Other options: `store`, `workspace`,
 `templates` (default: the core's `defaultTemplate`), `defaultTemplate`, `limits`, `disabledTools`,
 `assetGate`, `importLimits`, `measurer`, `assetUrl` (picture addresses in `slide_render` HTML; it may
@@ -185,7 +185,7 @@ are silent. A `logger` of yours replaces it
 entirely. The server never writes to standard output.
 
 The instance is frozen and has one method, `createServer`. The HTTP layer recognises an instance by
-the object itself: pass what `createLilideckMcp` returned, not a copy or a wrapper.
+the object itself: pass what `createLilydeckMcp` returned, not a copy or a wrapper.
 
 Callbacks are called as methods of the objects you pass them in: `auth.authorize(request)`,
 `hooks.beforeTool(event)`, the methods of your store, workspace and logger. Inside, `this` is your
@@ -203,7 +203,7 @@ class Audit implements Hooks {
     process.stderr.write(`${this.#calls} ${tool}\n`);
   }
 }
-const mcp = createLilideckMcp({ hooks: new Audit() });
+const mcp = createLilydeckMcp({ hooks: new Audit() });
 ```
 
 ### Authentication
@@ -219,7 +219,7 @@ const authenticate: Authenticate = ({ headers }) => {
   const key = headers?.["x-api-key"];
   return key === undefined ? null : (principals.get(digest(key)) ?? null);
 };
-const mcp = createLilideckMcp({ auth: { authenticate } });
+const mcp = createLilydeckMcp({ auth: { authenticate } });
 ```
 
 ### Authorization
@@ -293,7 +293,7 @@ response (`afterTool`) or the next change of the same deck (`onDeckChange`).
 ### Storage
 
 - `store: DeckStore`: default in memory (`createMemoryDeckStore({ maxDecks })`, at most 1000 decks);
-  `createFileDeckStore(dir)` from `lilideck-mcp/node` keeps decks on disk (one process per directory).
+  `createFileDeckStore(dir)` from `lilydeck-mcp/node` keeps decks on disk (one process per directory).
   A host store receives `StoreContext` (`principal`, `signal`) in every call, so it can partition
   data; see [`examples/custom_store.ts`](examples/custom_store.ts). The store only stores: the asset
   gate runs in the server, the store gets cleaned bytes. The server checks every answer of a store;
@@ -312,12 +312,12 @@ response (`afterTool`) or the next change of the same deck (`onDeckChange`).
   a multi-user host its own `Workspace` that looks at `context.principal`.
 - **Without a workspace**: a `file` argument is `mcp/unsupported`; send `base64` instead (strict
   standard alphabet with padding, no whitespace); `deck_export` returns the bytes in the result as a
-  `resource` block (`delivery: "inline"`, `uri` `lilideck://exports/<deckId>/<name>` is only a label).
+  `resource` block (`delivery: "inline"`, `uri` `lilydeck://exports/<deckId>/<name>` is only a label).
 
 ## HTTP
 
 ```ts
-const mcp = createLilideckMcp({ auth: { authenticate } });
+const mcp = createLilydeckMcp({ auth: { authenticate } });
 const { url, close } = await serveHttp(mcp, { port: 3000 }); // 127.0.0.1:3000/mcp
 ```
 
@@ -360,10 +360,10 @@ Rules for mounting the bridge:
 - TLS is not terminated here; put a reverse proxy in front and forward the public `Host`.
 - **OAuth 2.1 resource-server mode** (`oauth: { verifier, metadata, requiredScopes }`) checks tokens
   that another server issued; it needs `authenticate` too, because only the host can turn token
-  information into a principal. The verifier is an `OAuthTokenVerifier`; `lilideck-mcp/http`
+  information into a principal. The verifier is an `OAuthTokenVerifier`; `lilydeck-mcp/http`
   re-exports it with `AuthInfo`, `AuthMetadataOptions`, `OAuthError` and `OAuthErrorCode`, so the
   host needs no direct SDK import. Throw `OAuthError(OAuthErrorCode.InvalidToken, ...)` for a bad
-  token, with `OAuthError` imported from `lilideck-mcp/http`; any other exception is a `500`. It MUST
+  token, with `OAuthError` imported from `lilydeck-mcp/http`; any other exception is a `500`. It MUST
   return `expiresAt` (seconds) and `resource` (equal to `metadata.resourceServerUrl`),
   or the token is refused with `401`; missing `requiredScopes` is `403`. Its answer is checked before
   use: `token` and `clientId` strings, `scopes` an array of strings, `expiresAt` a finite number,
@@ -447,7 +447,7 @@ Hosts may add their own codes `host/<lowercase-name>`. An `mcp/internal` error a
 
 ## Known limits
 
-- The built-in stores serve one process: locks live in the `LilideckMcp` instance, and several
+- The built-in stores serve one process: locks live in the `LilydeckMcp` instance, and several
   processes on one `createFileDeckStore` directory are not supported. Two instances over one store
   rely on compare-and-swap alone: concurrent changes of one deck may give `mcp/revision-conflict`,
   and events may arrive out of order.
@@ -465,7 +465,7 @@ Hosts may add their own codes `host/<lowercase-name>`. An `mcp/internal` error a
 ## Command line
 
 ```
-lilideck-mcp [--transport stdio|http] [--workspace <dir>] [--data <dir>]
+lilydeck-mcp [--transport stdio|http] [--workspace <dir>] [--data <dir>]
              [--host <addr>] [--port <n>] [--allowed-host <name>]... [--allow-anonymous]
 ```
 

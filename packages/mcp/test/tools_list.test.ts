@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ProtocolError, fromJsonSchema } from "@modelcontextprotocol/client";
-import { defaultTemplate } from "lilideck/semantic";
+import { defaultTemplate } from "lilydeck/semantic";
 import { afterEach, describe, expect, it } from "vitest";
 import packageJson from "../package.json" with { type: "json" };
 import { TOOL_NAMES } from "../src/tools/names.ts";
@@ -111,7 +111,7 @@ describe("tools/list", () => {
   it("announces the name, the package version, tools without list notifications and instructions", async () => {
     session = await connect();
     expect(session.client.getServerVersion()).toMatchObject({
-      name: "lilideck",
+      name: "lilydeck",
       version: packageJson.version,
     });
     expect(session.client.getServerCapabilities()?.tools).toEqual({ listChanged: false });

@@ -187,12 +187,12 @@ const rejected: [string, string, string][] = [
   [
     "app importing core internals",
     "apps/preview/src/x.ts",
-    'import { validate } from "lilideck/src/validate.ts";\nexport const x = validate;\n',
+    'import { validate } from "lilydeck/src/validate.ts";\nexport const x = validate;\n',
   ],
   [
     "C5: svelte component importing core internals",
     SVELTE_FILE,
-    svelte('import { validate } from "lilideck/src/validate.ts";\nconst x = validate;'),
+    svelte('import { validate } from "lilydeck/src/validate.ts";\nconst x = validate;'),
   ],
   [
     "C5: svelte component importing the core by path",
@@ -384,12 +384,12 @@ const allowed: [string, string, string][] = [
   [
     "app importing a public entry point",
     "apps/preview/src/x.ts",
-    'import { renderSlide } from "lilideck/render";\nexport const x = renderSlide;\n',
+    'import { renderSlide } from "lilydeck/render";\nexport const x = renderSlide;\n',
   ],
   [
     "C5: svelte component importing a public entry point",
     SVELTE_FILE,
-    svelte('import { renderSlide } from "lilideck/render";\nconst x = renderSlide;'),
+    svelte('import { renderSlide } from "lilydeck/render";\nconst x = renderSlide;'),
   ],
   [
     "C5: svelte component with runes and DOM types",

@@ -1,4 +1,4 @@
-# Как развернуть lilideck-mcp
+# Как развернуть lilydeck-mcp
 
 Инструкция для тех, кто ставит сервер себе или поднимает его для команды. Как сервер устроен
 и почему, описано в [spec/14-mcp.md](spec/14-mcp.md). Справочник по API, опциям и кодам ошибок
@@ -17,13 +17,13 @@
 - Node 22.18 или новее (`node --version`). На этой версии скрипты на TypeScript запускаются без сборки.
 - pnpm 10 (`corepack enable`).
 
-Пакеты `lilideck` и `lilideck-mcp` в npm пока **не опубликованы**, поэтому команда `npx lilideck-mcp`
+Пакеты `lilydeck` и `lilydeck-mcp` в npm пока **не опубликованы**, поэтому команда `npx lilydeck-mcp`
 из README заработает только после публикации. До неё сервер собирают из репозитория:
 
 ```sh
 pnpm install
-pnpm --filter lilideck run build
-pnpm --filter lilideck-mcp run build
+pnpm --filter lilydeck run build
+pnpm --filter lilydeck-mcp run build
 node packages/mcp/dist/bin.js --version   # 0.1.0
 ```
 
@@ -35,17 +35,17 @@ node packages/mcp/dist/bin.js --version   # 0.1.0
 Соберите оба пакета в архивы и установите их рядом:
 
 ```sh
-(cd packages/core && pnpm pack --pack-destination /tmp/lilideck)
-(cd packages/mcp && pnpm pack --pack-destination /tmp/lilideck)
+(cd packages/core && pnpm pack --pack-destination /tmp/lilydeck)
+(cd packages/mcp && pnpm pack --pack-destination /tmp/lilydeck)
 
 # на целевой машине
-mkdir lilideck-server && cd lilideck-server
+mkdir lilydeck-server && cd lilydeck-server
 npm init -y && npm pkg set type=module
-npm install --omit=dev /path/to/lilideck-0.1.0.tgz /path/to/lilideck-mcp-0.1.0.tgz
-./node_modules/.bin/lilideck-mcp --version
+npm install --omit=dev /path/to/lilydeck-0.1.0.tgz /path/to/lilydeck-mcp-0.1.0.tgz
+./node_modules/.bin/lilydeck-mcp --version
 ```
 
-Ставьте оба архива одной командой. `lilideck-mcp` зависит от `lilideck@0.1.0`, и npm не будет
+Ставьте оба архива одной командой. `lilydeck-mcp` зависит от `lilydeck@0.1.0`, и npm не будет
 искать ядро в реестре, если архив ядра передан вместе с ним.
 
 ## 1. Локально по stdio (Claude Code, Claude Desktop)
@@ -53,20 +53,20 @@ npm install --omit=dev /path/to/lilideck-0.1.0.tgz /path/to/lilideck-mcp-0.1.0.t
 Клиент сам запускает процесс и общается с ним через стандартные потоки. Сеть не используется.
 
 ```sh
-mkdir -p ~/lilideck-files ~/lilideck-data
+mkdir -p ~/lilydeck-files ~/lilydeck-data
 ```
 
-- `--workspace ~/lilideck-files`: сюда `deck_export` пишет pptx, отсюда `deck_import` и `asset_add`
+- `--workspace ~/lilydeck-files`: сюда `deck_export` пишет pptx, отсюда `deck_import` и `asset_add`
   читают файлы. Без этого флага файлы передаются в сообщениях в base64.
-- `--data ~/lilideck-data`: колоды хранятся на диске и переживают перезапуск. Без флага колоды
+- `--data ~/lilydeck-data`: колоды хранятся на диске и переживают перезапуск. Без флага колоды
   живут в памяти до конца процесса. Папка данных не может совпадать с рабочей папкой или лежать
   внутри неё.
 
 **Claude Code:**
 
 ```sh
-claude mcp add lilideck -- node /abs/path/presentation/packages/mcp/dist/bin.js \
-  --workspace ~/lilideck-files --data ~/lilideck-data
+claude mcp add lilydeck -- node /abs/path/presentation/packages/mcp/dist/bin.js \
+  --workspace ~/lilydeck-files --data ~/lilydeck-data
 ```
 
 **Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json` на macOS):
@@ -74,14 +74,14 @@ claude mcp add lilideck -- node /abs/path/presentation/packages/mcp/dist/bin.js 
 ```json
 {
   "mcpServers": {
-    "lilideck": {
+    "lilydeck": {
       "command": "/abs/path/to/node",
       "args": [
         "/abs/path/presentation/packages/mcp/dist/bin.js",
         "--workspace",
-        "/Users/me/lilideck-files",
+        "/Users/me/lilydeck-files",
         "--data",
-        "/Users/me/lilideck-data"
+        "/Users/me/lilydeck-data"
       ]
     }
   }
@@ -89,11 +89,11 @@ claude mcp add lilideck -- node /abs/path/presentation/packages/mcp/dist/bin.js 
 ```
 
 Путь к `node` указывайте полный (`which node`): Desktop не видит `PATH` из nvm или fnm.
-После публикации в npm вместо `node .../bin.js` можно писать `npx -y lilideck-mcp`.
+После публикации в npm вместо `node .../bin.js` можно писать `npx -y lilydeck-mcp`.
 
 Проверка: в клиенте должно появиться 12 инструментов, от `template_describe` до `asset_add`.
 Попросите агента сделать колоду из двух слайдов и выгрузить её; файл `.pptx` появится в
-`~/lilideck-files`.
+`~/lilydeck-files`.
 
 ### Скиллы для агента
 
@@ -102,7 +102,7 @@ claude mcp add lilideck -- node /abs/path/presentation/packages/mcp/dist/bin.js 
 правка готовой колоды. Сервер их не раздаёт, их ставят в клиент рядом с записью о сервере.
 
 ```sh
-mkdir -p ~/.claude/skills && cp -R skills/lilideck-* ~/.claude/skills/   # Claude Code, все проекты
+mkdir -p ~/.claude/skills && cp -R skills/lilydeck-* ~/.claude/skills/   # Claude Code, все проекты
 ```
 
 В Claude Desktop каждая папка скилла загружается архивом zip в настройках скиллов. Без скиллов
@@ -113,7 +113,7 @@ mkdir -p ~/.claude/skills && cp -R skills/lilideck-* ~/.claude/skills/   # Claud
 
 ```sh
 node packages/mcp/dist/bin.js --transport http --allow-anonymous --port 3000
-# lilideck-mcp: listening on http://127.0.0.1:3000/mcp
+# lilydeck-mcp: listening on http://127.0.0.1:3000/mcp
 ```
 
 Командная строка не умеет настраивать аутентификацию, поэтому HTTP запускается только с
@@ -129,7 +129,7 @@ curl -s http://127.0.0.1:3000/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}'
 ```
 
-В ответе должны быть `serverInfo.name: "lilideck"` и `instructions`.
+В ответе должны быть `serverInfo.name: "lilydeck"` и `instructions`.
 
 ## 3. HTTP для команды: свой скрипт с ключами API
 
@@ -139,8 +139,8 @@ curl -s http://127.0.0.1:3000/mcp \
 
 ```ts
 import { createHash } from "node:crypto";
-import { createLilideckMcp, type Principal } from "lilideck-mcp";
-import { createFileDeckStore, serveHttp } from "lilideck-mcp/node";
+import { createLilydeckMcp, type Principal } from "lilydeck-mcp";
+import { createFileDeckStore, serveHttp } from "lilydeck-mcp/node";
 
 const env = (name: string): string => {
   const value = process.env[name];
@@ -149,17 +149,17 @@ const env = (name: string): string => {
 };
 const digest = (key: string) => createHash("sha256").update(key).digest("hex");
 
-// LILIDECK_API_KEYS=alice=<secret>,bob=<secret>
+// LILYDECK_API_KEYS=alice=<secret>,bob=<secret>
 const principals = new Map<string, Principal>(
-  env("LILIDECK_API_KEYS")
+  env("LILYDECK_API_KEYS")
     .split(",")
     .map((pair) => pair.split("="))
     .filter(([id, key]) => id && key)
     .map(([id, key]) => [digest(key!), { id: id! }]),
 );
 
-const mcp = createLilideckMcp({
-  store: createFileDeckStore(env("LILIDECK_DATA")),
+const mcp = createLilydeckMcp({
+  store: createFileDeckStore(env("LILYDECK_DATA")),
   auth: {
     authenticate: ({ headers }) => {
       const key = headers?.["x-api-key"];
@@ -171,7 +171,7 @@ const mcp = createLilideckMcp({
 const server = await serveHttp(mcp, {
   host: "127.0.0.1",
   port: Number(process.env.PORT ?? 3000),
-  allowedHosts: env("LILIDECK_PUBLIC_HOST").split(","),
+  allowedHosts: env("LILYDECK_PUBLIC_HOST").split(","),
 });
 process.stderr.write(`listening on ${server.url}\n`);
 
@@ -181,9 +181,9 @@ process.once("SIGTERM", stop);
 ```
 
 ```sh
-LILIDECK_API_KEYS="alice=$(openssl rand -hex 24)" \
-LILIDECK_DATA=/var/lib/lilideck \
-LILIDECK_PUBLIC_HOST=decks.example.com \
+LILYDECK_API_KEYS="alice=$(openssl rand -hex 24)" \
+LILYDECK_DATA=/var/lib/lilydeck \
+LILYDECK_PUBLIC_HOST=decks.example.com \
 node server.ts
 ```
 
@@ -228,18 +228,18 @@ server {
 
 ### Как процесс службы
 
-Пример unit-файла systemd (`/etc/systemd/system/lilideck-mcp.service`). Он не проверялся;
+Пример unit-файла systemd (`/etc/systemd/system/lilydeck-mcp.service`). Он не проверялся;
 поправьте пути и пользователя под себя:
 
 ```ini
 [Unit]
-Description=lilideck MCP server
+Description=lilydeck MCP server
 After=network.target
 
 [Service]
-User=lilideck
-WorkingDirectory=/opt/lilideck-server
-EnvironmentFile=/etc/lilideck-mcp.env
+User=lilydeck
+WorkingDirectory=/opt/lilydeck-server
+EnvironmentFile=/etc/lilydeck-mcp.env
 ExecStart=/usr/bin/node server.ts
 Restart=on-failure
 MemoryMax=1G
@@ -248,13 +248,13 @@ MemoryMax=1G
 WantedBy=multi-user.target
 ```
 
-В `/etc/lilideck-mcp.env` (права `600`) задайте `LILIDECK_API_KEYS`, `LILIDECK_DATA` и
-`LILIDECK_PUBLIC_HOST`. `MemoryMax` ограничивает разбор крупных pptx: импорт идёт в потоке сервера.
+В `/etc/lilydeck-mcp.env` (права `600`) задайте `LILYDECK_API_KEYS`, `LILYDECK_DATA` и
+`LILYDECK_PUBLIC_HOST`. `MemoryMax` ограничивает разбор крупных pptx: импорт идёт в потоке сервера.
 
 ### Подключение клиента
 
 ```sh
-claude mcp add --transport http lilideck https://decks.example.com/mcp \
+claude mcp add --transport http lilydeck https://decks.example.com/mcp \
   --header "x-api-key: <secret>"
 ```
 

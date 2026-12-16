@@ -91,20 +91,20 @@ jobs:
       - name: Every entry point imports in Node
         working-directory: packages/core
         run: |
-          for entry in lilideck lilideck/import lilideck/export lilideck/render lilideck/semantic; do
+          for entry in lilydeck lilydeck/import lilydeck/export lilydeck/render lilydeck/semantic; do
             node --input-type=module -e "await import('$entry')"
           done
       # 14-mcp.md, "Сборка": the server package imports through each entry point (self-reference).
       - name: Every MCP server entry point imports in Node
         working-directory: packages/mcp
         run: |
-          for entry in lilideck-mcp lilideck-mcp/http lilideck-mcp/node; do
+          for entry in lilydeck-mcp lilydeck-mcp/http lilydeck-mcp/node; do
             node --input-type=module -e "await import('$entry')"
           done
       # D6: builds the package, follows the chunk imports of dist/index.js (no fflate or sax code)
       # and of dist/render.js (no import/export code).
       - name: Bundle contents
-        run: pnpm --filter lilideck exec vitest run --project node test/node/bundle_content.test.ts
+        run: pnpm --filter lilydeck exec vitest run --project node test/node/bundle_content.test.ts
 
   visual:
     name: Visual regression (Docker)

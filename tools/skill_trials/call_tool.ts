@@ -1,12 +1,12 @@
 /**
- * Calls one tool of the built `lilideck-mcp` server over stdio and prints the result: the
+ * Calls one tool of the built `lilydeck-mcp` server over stdio and prints the result: the
  * hands of a trial agent that has no MCP client of its own (see README.md).
  *
  *   node call_tool.ts --list                  server instructions, tools and their schemas
  *   node call_tool.ts <tool> '<json args>'    arguments as a JSON string
  *   node call_tool.ts <tool> @args.json       arguments from a file
  *
- * Decks persist in `$LILIDECK_TRIAL_HOME/data`, files live in `$LILIDECK_TRIAL_HOME/files`,
+ * Decks persist in `$LILYDECK_TRIAL_HOME/data`, files live in `$LILYDECK_TRIAL_HOME/files`,
  * so every trial gets its own home. Exit code 1: the tool returned an error result.
  */
 import { spawn } from "node:child_process";
@@ -16,11 +16,11 @@ import { fileURLToPath } from "node:url";
 
 const BIN = fileURLToPath(new URL("../../packages/mcp/dist/bin.js", import.meta.url));
 
-const home = process.env.LILIDECK_TRIAL_HOME;
+const home = process.env.LILYDECK_TRIAL_HOME;
 const [tool, rawArgs] = process.argv.slice(2);
 if (home === undefined || tool === undefined) {
   console.error(
-    "usage: LILIDECK_TRIAL_HOME=<dir> node call_tool.ts --list | <tool> '<json>' | <tool> @file",
+    "usage: LILYDECK_TRIAL_HOME=<dir> node call_tool.ts --list | <tool> '<json>' | <tool> @file",
   );
   process.exit(2);
 }

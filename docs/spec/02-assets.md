@@ -63,7 +63,7 @@ function admitAsset(
 function compareAssetRef(id: AssetId, meta: AssetMeta, computed: AssetRef): Diagnostic[];
 ```
 
-- Ядро поставляет одну реализацию — хранилище в памяти. Другие реализации хоста ДОЛЖНЫ вызывать те же ворота: `admitAsset` и `compareAssetRef` экспортируются из `lilideck`. Хранилище хоста сохраняет байты, которые вернули ворота, а не входные.
+- Ядро поставляет одну реализацию — хранилище в памяти. Другие реализации хоста ДОЛЖНЫ вызывать те же ворота: `admitAsset` и `compareAssetRef` экспортируются из `lilydeck`. Хранилище хоста сохраняет байты, которые вернули ворота, а не входные.
 - Лимиты в `AssetGateOptions.limits` проверяются строго, как любые параметры: значение — положительное конечное число, неизвестное имя — ошибка `schema/*` с `data.source = "options"`.
 - `AssetGateOptions` целиком подчиняется общему правилу параметров ([10](10-diagnostics.md#правила)): неизвестный ключ или `processor` без функции `convert` — `schema/*` с `data.source = "options"`, `null` или не объект — `TypeError`. `createMemoryAssetStore` результата не возвращает: `null` или не объект — `TypeError` сразу, а содержимое параметров проверяют ворота при каждом `put`, и его ошибки приходят в результате `put`.
 - Контракт `ImageProcessor.convert`: возвращает байты PNG, JPEG или GIF либо `undefined`. Исключение, результат не `Uint8Array` или всё ещё неподдерживаемый формат — неудачное преобразование, `asset/unsupported-type`; принятый результат проходит ворота заново. Методы `AssetStore` хоста: `put` возвращает `Result` ворот, `get` — копию сохранённых байтов или `undefined`, `has` — логическое значение. Исключение хранилища при `exportPptx` не перехватывается, при `importPptx` становится `import/internal-error`.

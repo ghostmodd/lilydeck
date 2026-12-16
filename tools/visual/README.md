@@ -14,7 +14,7 @@ Everything, including the comparison, runs in the container, so results do not d
 
 ## Commands
 
-Needs only Docker and bash. The image is built on first use (several minutes) and cached under `lilideck-visual:<hash of Dockerfile and container.sh>`.
+Needs only Docker and bash. The image is built on first use (several minutes) and cached under `lilydeck-visual:<hash of Dockerfile and container.sh>`.
 
 ```sh
 pnpm test:visual                              # = bash tools/visual/run.sh compare

@@ -1,4 +1,4 @@
-import type { AssetMeta, Diagnostic } from "lilideck";
+import type { AssetMeta, Diagnostic } from "lilydeck";
 
 /** Diagnostics of the last user action (12-preview-app.md, "Диагностики"). */
 export interface ActionReport {

@@ -8,8 +8,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { OAuthError as SdkOAuthError } from "@modelcontextprotocol/server";
-import { createDeck } from "lilideck";
-import { OAuthError, type AuthInfo } from "lilideck-mcp/http";
+import { createDeck } from "lilydeck";
+import { OAuthError, type AuthInfo } from "lilydeck-mcp/http";
 import { afterEach, describe, expect, it } from "vitest";
 import { createApiKeyAuthenticate } from "../examples/http_api_key.ts";
 import { RESOURCE, authenticate, authorize, verifier } from "../examples/http_oauth.ts";
@@ -69,7 +69,7 @@ describe("http_oauth.ts", () => {
     expect(info.expiresAt).toBeGreaterThan(Date.now() / 1000);
     expect(info.resource?.href).toBe(RESOURCE.href);
     const refusal = await verifier.verifyAccessToken("nope").catch((error: unknown) => error);
-    // The class re-exported by lilideck-mcp/http is the SDK's own: the HTTP layer maps it to 401.
+    // The class re-exported by lilydeck-mcp/http is the SDK's own: the HTTP layer maps it to 401.
     expect(refusal).toBeInstanceOf(OAuthError);
     expect(OAuthError).toBe(SdkOAuthError);
   });
@@ -154,7 +154,7 @@ describe("custom_store.ts", () => {
   });
 
   it("perPrincipalWorkspace keeps files of different principals apart", async () => {
-    directory = await mkdtemp(join(tmpdir(), "lilideck-example-"));
+    directory = await mkdtemp(join(tmpdir(), "lilydeck-example-"));
     const workspace = perPrincipalWorkspace(directory);
     const context = (id: string): CallContext => ({
       requestId: 1,

@@ -29,7 +29,7 @@ let base: string;
 let directory: string;
 
 beforeEach(async () => {
-  base = await mkdtemp(join(tmpdir(), "lilideck-file-store-"));
+  base = await mkdtemp(join(tmpdir(), "lilydeck-file-store-"));
   directory = join(base, "decks");
 });
 afterEach(() => rm(base, { recursive: true, force: true }));

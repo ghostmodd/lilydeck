@@ -4,7 +4,7 @@
  * is never shown to the agent: the call ends with `mcp/internal`. `import/aborted` is
  * `mcp/cancelled`.
  */
-import type { Diagnostic } from "lilideck";
+import type { Diagnostic } from "lilydeck";
 import { ToolError } from "../../errors.ts";
 
 /** An importer defect reported by the core; the pipeline turns it into `mcp/internal`. */

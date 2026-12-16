@@ -3,14 +3,14 @@
  *
  * Run (Node 22.18 or newer runs TypeScript directly; the package must be installed):
  *
- *   LILIDECK_DATA=./data/decks LILIDECK_WORKSPACE=./data/files node stdio_with_hooks.ts
+ *   LILYDECK_DATA=./data/decks LILYDECK_WORKSPACE=./data/files node stdio_with_hooks.ts
  *
  * Standard output belongs to the protocol while serving stdio: every log line goes to
  * standard error. The hooks are the only place where the host sees every call.
  */
 import { mkdir } from "node:fs/promises";
-import { createLilideckMcp, type Hooks } from "lilideck-mcp";
-import { createFileDeckStore, createFileWorkspace, serveStdio } from "lilideck-mcp/node";
+import { createLilydeckMcp, type Hooks } from "lilydeck-mcp";
+import { createFileDeckStore, createFileWorkspace, serveStdio } from "lilydeck-mcp/node";
 
 const toStderr = (line: string): void => void process.stderr.write(`${line}\n`);
 
@@ -44,12 +44,12 @@ export function createHooks(log: (line: string) => void = toStderr): Hooks {
 }
 
 async function main(): Promise<void> {
-  const dataDirectory = process.env.LILIDECK_DATA ?? "./data/decks";
-  const workspaceDirectory = process.env.LILIDECK_WORKSPACE ?? "./data/files";
+  const dataDirectory = process.env.LILYDECK_DATA ?? "./data/decks";
+  const workspaceDirectory = process.env.LILYDECK_WORKSPACE ?? "./data/files";
   // The file workspace requires an existing directory; the deck store creates its own.
   await mkdir(workspaceDirectory, { recursive: true });
 
-  const mcp = createLilideckMcp({
+  const mcp = createLilydeckMcp({
     store: createFileDeckStore(dataDirectory),
     workspace: createFileWorkspace(workspaceDirectory),
     hooks: createHooks(),

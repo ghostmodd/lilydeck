@@ -5,11 +5,11 @@
  * of `renderSlide` as the only text block, with picture addresses from the host's
  * `assetUrl`, whose exception or non-string answer is `mcp/internal`.
  */
-import { renderSlide } from "lilideck/render";
+import { renderSlide } from "lilydeck/render";
 import { afterEach, describe, expect, it } from "vitest";
 import { ToolError } from "../src/errors.ts";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { CallContext, ErrorEvent, LilideckMcpOptions } from "../src/types.ts";
+import type { CallContext, ErrorEvent, LilydeckMcpOptions } from "../src/types.ts";
 import { connect, expectError, expectOk, type Session } from "./support/harness.ts";
 import { imageSlide, picture, seedDeck, storeContext, titleSlide } from "./support/seed.ts";
 
@@ -19,7 +19,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   session = await connect(options);
   return session;
 }

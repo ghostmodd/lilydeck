@@ -50,7 +50,7 @@ describe("table: export (features/table.md, Экспорт)", () => {
     expect(await shapeTree(deck(), 2)).toBe(
       [
         "<p:graphicFrame>",
-        '<p:nvGraphicFramePr><p:cNvPr id="2" name="lilideck:e2"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>',
+        '<p:nvGraphicFramePr><p:cNvPr id="2" name="lilydeck:e2"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>',
         '<p:xfrm><a:off x="4826000" y="2794000"/><a:ext cx="2540000" cy="1270000"/></p:xfrm>',
         '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl>',
         '<a:tblPr/><a:tblGrid><a:gridCol w="2540000"/></a:tblGrid>',

@@ -3,11 +3,11 @@
  * `assets` only of the page, an oversized slide as `{ id, omitted: true }`; `slideIds`
  * narrows the read to the named slides and `notes: false` leaves speaker notes out.
  */
-import { admitAsset, createDeck, type AssetMeta, type Deck } from "lilideck";
-import { apply, defaultTemplate } from "lilideck/semantic";
+import { admitAsset, createDeck, type AssetMeta, type Deck } from "lilydeck";
+import { apply, defaultTemplate } from "lilydeck/semantic";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { DeckStore, LilideckMcpOptions, StoredAsset } from "../src/types.ts";
+import type { DeckStore, LilydeckMcpOptions, StoredAsset } from "../src/types.ts";
 import { makePng } from "./support/fixtures.ts";
 import { connect, expectError, expectOk, type Session } from "./support/harness.ts";
 
@@ -17,7 +17,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   session = await connect(options);
   return session;
 }

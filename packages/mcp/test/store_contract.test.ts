@@ -9,7 +9,7 @@ import { runStoreContract } from "./support/store_contract.ts";
 runStoreContract("memory", async () => ({ store: createMemoryDeckStore() }));
 
 runStoreContract("disk", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "lilideck-store-"));
+  const directory = await mkdtemp(join(tmpdir(), "lilydeck-store-"));
   return {
     store: createFileDeckStore(join(directory, "decks")),
     cleanup: () => rm(directory, { recursive: true, force: true }),

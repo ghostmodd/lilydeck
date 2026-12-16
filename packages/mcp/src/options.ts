@@ -1,18 +1,18 @@
 /**
- * Strict checking of `LilideckMcpOptions` (14-mcp.md, "Создание сервера"). As in the core
+ * Strict checking of `LilydeckMcpOptions` (14-mcp.md, "Создание сервера"). As in the core
  * (10-diagnostics.md, "Правила"): options that are not an object are a `TypeError`; an
  * unknown key, a wrong type, an invalid template, a repeated template name, a template
  * that references assets, an unknown name in `defaultTemplate` or `disabledTools`, an
  * invalid limit — a `TypeError` listing every problem. Nothing else is done before.
  */
-import type { AssetGateOptions } from "lilideck";
-import { DEFAULT_IMPORT_LIMITS, type ImportLimits } from "lilideck/import";
+import type { AssetGateOptions } from "lilydeck";
+import { DEFAULT_IMPORT_LIMITS, type ImportLimits } from "lilydeck/import";
 import {
   defaultTemplate as coreDefaultTemplate,
   validateTemplate,
   type Template,
   type TextMeasurer,
-} from "lilideck/semantic";
+} from "lilydeck/semantic";
 import { z } from "zod";
 import packageJson from "../package.json" with { type: "json" };
 import { McpLimitsSchema, withDefaultLimits } from "./limits.ts";
@@ -212,7 +212,7 @@ export function parseMcpOptions(options: unknown): ToolSettings {
     (typeof options !== "object" || options === null || Array.isArray(options))
   ) {
     const found = options === null ? "null" : Array.isArray(options) ? "an array" : typeof options;
-    throw new TypeError(`createLilideckMcp: options must be an object or undefined, not ${found}.`);
+    throw new TypeError(`createLilydeckMcp: options must be an object or undefined, not ${found}.`);
   }
   const parsed = OptionsSchema.safeParse(options ?? {});
   if (!parsed.success) {
@@ -221,7 +221,7 @@ export function parseMcpOptions(options: unknown): ToolSettings {
         ? issue.keys.map((key) => `${pathOf([...issue.path, key])}: unknown option.`)
         : [`${pathOf(issue.path)}: ${issue.message}`],
     );
-    throw new TypeError(`createLilideckMcp: invalid options: ${problems.join("; ")}`);
+    throw new TypeError(`createLilydeckMcp: invalid options: ${problems.join("; ")}`);
   }
   const value = parsed.data;
   const disabledTools = new Set<ToolName>(value.disabledTools ?? []);
@@ -232,11 +232,11 @@ export function parseMcpOptions(options: unknown): ToolSettings {
     problems.push(`options/defaultTemplate: no template named '${defaultTemplate}'.`);
   }
   if (problems.length > 0) {
-    throw new TypeError(`createLilideckMcp: invalid options: ${problems.join("; ")}`);
+    throw new TypeError(`createLilydeckMcp: invalid options: ${problems.join("; ")}`);
   }
 
   return Object.freeze({
-    name: value.name ?? "lilideck",
+    name: value.name ?? "lilydeck",
     version: value.version ?? PACKAGE_VERSION,
     store: value.store ?? createMemoryDeckStore(),
     workspace: value.workspace,

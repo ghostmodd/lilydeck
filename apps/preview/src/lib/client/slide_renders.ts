@@ -1,9 +1,9 @@
-import type { AssetMeta, Deck, Slide } from "lilideck";
+import type { AssetMeta, Deck, Slide } from "lilydeck";
 
 /** Asset URL hook of `renderSlide` (07-render.md). */
 export type AssetUrl = (id: string, meta: AssetMeta) => string | undefined;
 
-/** `renderSlide` of `lilideck/render`, passed in so this module stays free of the render entry. */
+/** `renderSlide` of `lilydeck/render`, passed in so this module stays free of the render entry. */
 export type RenderSlide = (deck: Deck, slideId: string, assetUrl: AssetUrl) => string;
 
 export interface SlideRender {

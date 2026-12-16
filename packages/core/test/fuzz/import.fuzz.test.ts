@@ -105,7 +105,7 @@ const XML_EDITS = [
   ["<a:srgbClr", "<a:schemeClr"],
   ['rot="', 'rot="-'],
   ["</p:spTree>", "<p:grpSp><p:grpSpPr/></p:grpSp></p:spTree>"],
-  ['name="lilideck:', 'name="lilideck:x'],
+  ['name="lilydeck:', 'name="lilydeck:x'],
 ] as const;
 
 it(

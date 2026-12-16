@@ -47,7 +47,7 @@ export function serverInstructions(settings: ToolSettings): string {
   const workflow = WORKFLOW.filter(([name]) => !disabledTools.has(name)).map(([, step]) => step);
   return withoutDisabled(
     [
-      `lilideck builds presentations as JSON decks stored on this server${exports ? " and exports them to pptx" : ""}.`,
+      `lilydeck builds presentations as JSON decks stored on this server${exports ? " and exports them to pptx" : ""}.`,
       ...(workflow.length === 0 ? [] : [`Workflow: ${workflow.join(" → ")}.`]),
       READING,
       "A deck_apply batch is atomic: if any operation fails, nothing changes. Read diagnostics by code and path; paths count from the ops array.",

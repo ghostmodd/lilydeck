@@ -3,7 +3,7 @@
  * рабочая область" for memory; the disk store reuses them), the checked view of a host
  * store, and the per-deck locks.
  */
-import { admitAsset, createDeck, type AssetRef, type Deck } from "lilideck";
+import { admitAsset, createDeck, type AssetRef, type Deck } from "lilydeck";
 import { describe, expect, it } from "vitest";
 import { ToolError } from "../src/errors.ts";
 import { createCallStore, StoreContractError } from "../src/stores/checked_store.ts";

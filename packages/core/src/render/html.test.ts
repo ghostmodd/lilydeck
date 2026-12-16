@@ -96,8 +96,8 @@ describe("07: safe HTML builder", () => {
     expect(() => element("div", { [name]: "x" })).toThrow(HtmlBuilderError);
     // @ts-expect-error -- CSS properties are whitelisted too
     expect(() => element("div", { style: { behavior: "x" } })).toThrow(HtmlBuilderError);
-    expect(() => element("div", { "data-lilideck-x": "1" })).not.toThrow();
-    expect(() => element("div", { "data-lilideck-X y": "1" })).toThrow(HtmlBuilderError);
+    expect(() => element("div", { "data-lilydeck-x": "1" })).not.toThrow();
+    expect(() => element("div", { "data-lilydeck-X y": "1" })).toThrow(HtmlBuilderError);
   });
 
   it("07 numbers: formatted by code, non-finite values become 0", () => {

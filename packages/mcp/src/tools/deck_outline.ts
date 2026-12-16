@@ -8,7 +8,7 @@
  * `assets` holds only the assets of the page's slides. An `offset` past the end gives an
  * empty page.
  */
-import { SlideIdSchema, outline, type OutlineSlide } from "lilideck";
+import { SlideIdSchema, outline, type OutlineSlide } from "lilydeck";
 import { z } from "zod";
 import { deckNotFound } from "../errors.ts";
 import { defineTool } from "./contract.ts";

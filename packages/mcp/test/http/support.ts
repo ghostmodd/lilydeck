@@ -59,7 +59,7 @@ export async function clientFor(
   options: { era?: "legacy" | "modern"; headers?: Record<string, string>; url?: string } = {},
 ): Promise<HttpClient> {
   const client = new Client(
-    { name: "lilideck-http-test", version: "1.0.0" },
+    { name: "lilydeck-http-test", version: "1.0.0" },
     options.era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
   );
   const transport = new StreamableHTTPClientTransport(

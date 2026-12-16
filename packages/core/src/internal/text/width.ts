@@ -1,7 +1,7 @@
 /**
  * Width of a line of text from the built-in Arial table (04-semantic.md, "Подгонка текста";
- * decisions.md I118). Shared by the overflow estimator of `lilideck/semantic` and the
- * chart legend of `lilideck/render`.
+ * decisions.md I118). Shared by the overflow estimator of `lilydeck/semantic` and the
+ * chart legend of `lilydeck/render`.
  */
 import { ARIAL_UNITS_PER_EM, ARIAL_WIDTHS, type WidthRanges } from "./arial_widths.ts";
 

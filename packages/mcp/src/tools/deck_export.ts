@@ -2,11 +2,11 @@
  * `deck_export` (14-mcp.md): a pptx file of the current revision. With a workspace the
  * file goes through `Workspace.write` (`delivery: "workspace"`); without one the bytes
  * come back in the result as a `resource` block (`ToolEnv.attach`) with a
- * `lilideck://exports/{deckId}/{name}` label, limited by `maxInlineBytes`. Names follow
+ * `lilydeck://exports/{deckId}/{name}` label, limited by `maxInlineBytes`. Names follow
  * `support/export_name.ts`. `onExport` (`ToolEnv.exported`) runs after the file is written
  * or attached.
  */
-import { exportPptx } from "lilideck/export";
+import { exportPptx } from "lilydeck/export";
 import { z } from "zod";
 import { deckNotFound, ToolError } from "../errors.ts";
 import { defineTool } from "./contract.ts";
@@ -122,7 +122,7 @@ export const deckExport = defineTool({
         );
       }
       delivery = "inline";
-      uri = `lilideck://exports/${encodeURIComponent(record.id)}/${encodeURIComponent(name)}`;
+      uri = `lilydeck://exports/${encodeURIComponent(record.id)}/${encodeURIComponent(name)}`;
       env.attach([{ type: "resource", resource: { uri, mimeType, blob: toBase64(bytes) } }]);
     }
     await env.exported({

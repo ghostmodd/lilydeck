@@ -5,7 +5,7 @@
  * manifest. A full catalogue (`maxAssetsPerDeck`) refuses a new picture; the same bytes
  * again give the same id.
  */
-import { admitAsset } from "lilideck";
+import { admitAsset } from "lilydeck";
 import { z } from "zod";
 import { ToolError } from "../errors.ts";
 import { defineTool } from "./contract.ts";

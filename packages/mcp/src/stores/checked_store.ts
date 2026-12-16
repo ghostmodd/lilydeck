@@ -23,7 +23,7 @@ import {
   type AssetRef,
   type AssetStore,
   type Deck,
-} from "lilideck";
+} from "lilydeck";
 import { z } from "zod";
 import { deckNotFound, ToolError } from "../errors.ts";
 import type {

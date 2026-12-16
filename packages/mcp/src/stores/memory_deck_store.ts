@@ -11,7 +11,7 @@
  * token it never issued, has forgotten or issued to another subject is `ToolError`
  * `mcp/invalid-arguments`.
  */
-import type { AssetRef } from "lilideck";
+import type { AssetRef } from "lilydeck";
 import { z } from "zod";
 import { ToolError } from "../errors.ts";
 import type { DeckRecord, DeckStore, DeckSummary, StoredAsset } from "../types.ts";

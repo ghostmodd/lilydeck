@@ -379,19 +379,19 @@ describe("05 slide walk", () => {
 });
 
 describe("05 ids", () => {
-  it("05 ids: names lilideck:<id> restore ids; others get new ids after the largest restored one", async () => {
+  it("05 ids: names lilydeck:<id> restore ids; others get new ids after the largest restored one", async () => {
     const bytes = buildPptx({
       slides: [
         {
-          name: "lilideck:s7",
-          tree: text("a", { id: 2, name: "lilideck:e40" }) + text("b", { id: 3, name: "Title 1" }),
+          name: "lilydeck:s7",
+          tree: text("a", { id: 2, name: "lilydeck:e40" }) + text("b", { id: 3, name: "Title 1" }),
         },
         {
           name: "Slide two",
           tree:
-            text("c", { id: 2, name: "lilideck:e40" }) + text("d", { id: 3, name: "lilideck:e5" }),
+            text("c", { id: 2, name: "lilydeck:e40" }) + text("d", { id: 3, name: "lilydeck:e5" }),
         },
-        { name: "lilideck:s7", tree: "" },
+        { name: "lilydeck:s7", tree: "" },
       ],
     });
     const { deck } = await importOk(bytes);
@@ -420,11 +420,11 @@ describe("05 ids", () => {
     const bytes = buildPptx({
       slides: [
         {
-          name: "lilideck:s3",
+          name: "lilydeck:s3",
           tree: sp({ txBody: txBody(para(run("go", "", link))) }),
           rels: [{ id: "rIdJ", type: "slide", target: "slide2.xml" }],
         },
-        { name: "lilideck:s9", tree: "" },
+        { name: "lilydeck:s9", tree: "" },
       ],
     });
     const { deck } = await importOk(bytes);

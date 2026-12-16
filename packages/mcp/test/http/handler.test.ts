@@ -4,13 +4,13 @@
  */
 import { Server } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { createHttpHandler, type HttpHandler, type HttpOptions } from "../../src/http/index.ts";
-import type { LilideckMcp } from "../../src/types.ts";
+import type { LilydeckMcp } from "../../src/types.ts";
 import { INITIALIZE, JSON_HEADERS, TOOLS_LIST, expectNoCors, post } from "./support.ts";
 
-const anonymous = () => createLilideckMcp();
-const authenticated = () => createLilideckMcp({ auth: { authenticate: () => ({ id: "alice" }) } });
+const anonymous = () => createLilydeckMcp();
+const authenticated = () => createLilydeckMcp({ auth: { authenticate: () => ({ id: "alice" }) } });
 
 const oauth = (
   resourceServerUrl = "https://mcp.example.com/mcp",
@@ -33,7 +33,7 @@ afterEach(async () => {
   handler = undefined;
 });
 
-function open(mcp: LilideckMcp = anonymous(), options: Partial<HttpOptions> = {}): HttpHandler {
+function open(mcp: LilydeckMcp = anonymous(), options: Partial<HttpOptions> = {}): HttpHandler {
   handler = createHttpHandler(mcp, {
     allowedHosts: ["localhost"],
     allowAnonymous: true,
@@ -96,7 +96,7 @@ describe("creation", () => {
     ).not.toThrow();
   });
 
-  it("refuses unknown keys, wrong types and objects not made by createLilideckMcp", () => {
+  it("refuses unknown keys, wrong types and objects not made by createLilydeckMcp", () => {
     const mcp = authenticated();
     const base = { allowedHosts: ["localhost"] };
     expect(() => createHttpHandler(mcp, { ...base, cors: true } as HttpOptions)).toThrow(
@@ -112,7 +112,7 @@ describe("creation", () => {
     );
     expect(() => createHttpHandler(mcp, null as never)).toThrow(TypeError);
     expect(() =>
-      createHttpHandler({ createServer: mcp.createServer } as unknown as LilideckMcp, base),
+      createHttpHandler({ createServer: mcp.createServer } as unknown as LilydeckMcp, base),
     ).toThrow(TypeError);
   });
 
@@ -133,9 +133,9 @@ describe("creation", () => {
       }),
     ).toThrow(/requires the authenticate callback/);
     // A look-alike object carrying anything it likes is not an instance.
-    const fake = { ...mcp, authenticate: () => ({ id: "x" }) } as unknown as LilideckMcp;
+    const fake = { ...mcp, authenticate: () => ({ id: "x" }) } as unknown as LilydeckMcp;
     expect(() => createHttpHandler(fake, { allowedHosts: ["localhost"] })).toThrow(
-      /must be an instance from createLilideckMcp/,
+      /must be an instance from createLilydeckMcp/,
     );
   });
 
@@ -277,7 +277,7 @@ describe("body", () => {
   it("a JSON-RPC batch and a body that is not an object are 400, before authenticate", async () => {
     const authenticate = vi.fn(() => ({ id: "alice" }));
     const onError = vi.fn();
-    open(createLilideckMcp({ auth: { authenticate }, hooks: { onError } }), {
+    open(createLilydeckMcp({ auth: { authenticate }, hooks: { onError } }), {
       allowAnonymous: false,
     });
     const call = {
@@ -339,7 +339,7 @@ describe("statelessness", () => {
 describe("failures of the HTTP layer", () => {
   it("an unexpected failure is a 500 with an errorId only, reported to onError", async () => {
     const onError = vi.fn();
-    open(createLilideckMcp({ hooks: { onError } }));
+    open(createLilydeckMcp({ hooks: { onError } }));
     const request = post(TOOLS_LIST);
     // A request whose headers throw when read: nothing the client can send, but it must not escape.
     Object.defineProperty(request, "url", {
@@ -381,7 +381,7 @@ describe("failures of the HTTP layer", () => {
     async (era) => {
       const onError = vi.fn();
       const debug = vi.fn();
-      const mcp = createLilideckMcp({
+      const mcp = createLilydeckMcp({
         hooks: { onError },
         logger: { debug, info: vi.fn(), warn: vi.fn(), error: vi.fn() },
       });
@@ -408,7 +408,7 @@ describe("failures of the HTTP layer", () => {
     const onError = vi.fn();
     const debug = vi.fn();
     open(
-      createLilideckMcp({
+      createLilydeckMcp({
         hooks: { onError },
         logger: { debug, info: vi.fn(), warn: vi.fn(), error: vi.fn() },
       }),

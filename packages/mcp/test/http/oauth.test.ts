@@ -11,9 +11,9 @@ import {
   type OAuthTokenVerifier,
 } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { createHttpHandler, type HttpHandler } from "../../src/http/index.ts";
-import type { AuthRequest, LilideckMcpOptions } from "../../src/types.ts";
+import type { AuthRequest, LilydeckMcpOptions } from "../../src/types.ts";
 import { expectError, expectOk } from "../support/harness.ts";
 import { TOOLS_LIST, clientFor, expectNoCors, post, type HttpClient } from "./support.ts";
 
@@ -70,7 +70,7 @@ const OAUTH = {
     },
     resourceServerUrl: RESOURCE,
     scopesSupported: ["decks"],
-    resourceName: "lilideck",
+    resourceName: "lilydeck",
   },
 };
 
@@ -83,8 +83,8 @@ afterEach(async () => {
 });
 
 /** Maps the token subject to the principal, as a host would. */
-function open(seen: AuthRequest[] = [], options: LilideckMcpOptions = {}): HttpHandler {
-  const mcp = createLilideckMcp({
+function open(seen: AuthRequest[] = [], options: LilydeckMcpOptions = {}): HttpHandler {
+  const mcp = createLilydeckMcp({
     ...options,
     auth: {
       ...options.auth,
@@ -199,7 +199,7 @@ describe("the verifier's answer", () => {
     async (_what, make) => {
       const onError = vi.fn();
       const seen: AuthRequest[] = [];
-      const mcp = createLilideckMcp({
+      const mcp = createLilydeckMcp({
         hooks: { onError },
         auth: { authenticate: (request) => (seen.push(request), { id: "alice" }) },
       });
@@ -228,7 +228,7 @@ describe("the verifier's answer", () => {
       get: () => (reads++ === 0 ? [] : "xx-decks-xx"),
     });
     const seen: AuthRequest[] = [];
-    const mcp = createLilideckMcp({
+    const mcp = createLilydeckMcp({
       auth: { authenticate: (request) => (seen.push(request), { id: "alice" }) },
     });
     handler = createHttpHandler(mcp, {
@@ -246,7 +246,7 @@ describe("the verifier's answer", () => {
 
   it("unknown fields and extra of an accepted answer reach authenticate", async () => {
     const seen: AuthRequest[] = [];
-    const mcp = createLilideckMcp({
+    const mcp = createLilydeckMcp({
       auth: { authenticate: (request) => (seen.push(request), { id: "alice" }) },
     });
     handler = createHttpHandler(mcp, {
@@ -265,7 +265,7 @@ describe("the verifier's answer", () => {
 
   it("a resource given as a URL string is accepted", async () => {
     const seen: AuthRequest[] = [];
-    const mcp = createLilideckMcp({
+    const mcp = createLilydeckMcp({
       auth: { authenticate: (request) => (seen.push(request), { id: "alice" }) },
     });
     handler = createHttpHandler(mcp, {
@@ -334,7 +334,7 @@ describe("protected resource metadata", () => {
       resource: ENDPOINT,
       authorization_servers: ["https://auth.example.com"],
       scopes_supported: ["decks"],
-      resource_name: "lilideck",
+      resource_name: "lilydeck",
     });
     const as = await send(
       new Request("https://mcp.example.com/.well-known/oauth-authorization-server"),

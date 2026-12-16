@@ -4,14 +4,14 @@
  * act at import, an aborted import is `mcp/cancelled`, `import/internal-error` never
  * reaches the agent, a failed import creates no deck, and `onDeckChange` reports `created`.
  */
-import type { Diagnostic } from "lilideck";
-import type * as CoreImport from "lilideck/import";
+import type { Diagnostic } from "lilydeck";
+import type * as CoreImport from "lilydeck/import";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
 import type {
   DeckChangeEvent,
   ErrorEvent,
-  LilideckMcpOptions,
+  LilydeckMcpOptions,
   ToolResultEvent,
 } from "../src/types.ts";
 import { geotaggedJpeg, zipBomb } from "./support/binary_files.ts";
@@ -22,7 +22,7 @@ import { createMemoryWorkspace } from "./support/workspace.ts";
 
 /** Makes `importPptx` report an importer defect, as the core does for a bug or a broken store. */
 const defect = vi.hoisted(() => ({ on: false }));
-vi.mock("lilideck/import", async (importOriginal) => {
+vi.mock("lilydeck/import", async (importOriginal) => {
   const original = await importOriginal<typeof CoreImport>();
   return {
     ...original,
@@ -50,7 +50,7 @@ afterEach(async () => {
   sessions = [];
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   const s = await connect(options);
   sessions.push(s);
   return s;

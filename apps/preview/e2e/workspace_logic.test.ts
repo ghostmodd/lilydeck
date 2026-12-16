@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { type AssetStore, type Deck, type Diagnostic } from "lilideck";
-import { importPptx } from "lilideck/import";
-import { renderSlide } from "lilideck/render";
+import { type AssetStore, type Deck, type Diagnostic } from "lilydeck";
+import { importPptx } from "lilydeck/import";
+import { renderSlide } from "lilydeck/render";
 import { SlideRenders } from "../src/lib/client/slide_renders.ts";
 import { isWorkerResponse, type AssetBytes } from "../src/lib/client/worker/protocol.ts";
 import { restoreAssets } from "../src/routes/assets.ts";
@@ -11,7 +11,7 @@ import { handMadePptx, picture } from "./fixtures.ts";
 
 /**
  * Logic of the workspace that needs no page: it runs in Node through the same public
- * entry points of `lilideck` the app uses.
+ * entry points of `lilydeck` the app uses.
  */
 
 async function handMade(): Promise<{ deck: Deck; store: AssetStore; assets: AssetBytes[] }> {

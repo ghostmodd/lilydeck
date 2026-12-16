@@ -9,8 +9,8 @@
  * hands out the id of the new deck, so its lock cannot be taken in advance (14-mcp.md,
  * "Хуки").
  */
-import { createMemoryAssetStore } from "lilideck";
-import { importPptx } from "lilideck/import";
+import { createMemoryAssetStore } from "lilydeck";
+import { importPptx } from "lilydeck/import";
 import { z } from "zod";
 import type { StoredAsset } from "../types.ts";
 import { defineTool } from "./contract.ts";

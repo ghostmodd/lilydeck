@@ -484,7 +484,7 @@ describe("chart: import (features/chart.md, Импорт)", () => {
   });
 
   it("chart criterion: a chart saved by PowerPoint with an embedded workbook imports with the cached values", async () => {
-    const workbook = new TextEncoder().encode("PK-not-a-real-workbook-LILIDECK-MARKER");
+    const workbook = new TextEncoder().encode("PK-not-a-real-workbook-LILYDECK-MARKER");
     const bytes = buildPptx({
       slides: [
         {
@@ -501,7 +501,7 @@ describe("chart: import (features/chart.md, Импорт)", () => {
       ],
     });
     // Corrupt the stored workbook: reading it would fail the CRC check of the archive.
-    const marker = new TextEncoder().encode("LILIDECK-MARKER");
+    const marker = new TextEncoder().encode("LILYDECK-MARKER");
     const at = bytes.findIndex((_, i) => marker.every((b, j) => bytes[i + j] === b));
     expect(at).toBeGreaterThan(0);
     bytes[at] = 0x21;

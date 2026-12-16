@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter lilideck run build && vite dev",
+    "dev": "pnpm --filter lilydeck run build && vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "pnpm --filter lilideck run build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p e2e",
+    "typecheck": "pnpm --filter lilydeck run build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p e2e",
     "test:e2e": "vite build && playwright test"
   },
   "dependencies": {
-    "lilideck": "workspace:*",
+    "lilydeck": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

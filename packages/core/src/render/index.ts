@@ -1,4 +1,4 @@
-/** Entry point `lilideck/render` (07-render.md). */
+/** Entry point `lilydeck/render` (07-render.md). */
 export { renderSlide } from "./render_slide.ts";
 export type { RenderOptions } from "./context.ts";
 export type {

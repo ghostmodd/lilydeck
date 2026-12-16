@@ -27,7 +27,7 @@ describe("table: render (features/table.md, Рендер)", () => {
     );
     expect(html).toContain('<tr style="height:60pt">');
     expect(html).toMatch(
-      /^<div data-lilideck-element="e9" style="position:absolute;left:10pt;top:20pt;width:200pt;height:60pt">/,
+      /^<div data-lilydeck-element="e9" style="position:absolute;left:10pt;top:20pt;width:200pt;height:60pt">/,
     );
   });
 

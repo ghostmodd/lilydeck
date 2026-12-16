@@ -13,9 +13,9 @@ const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: [
-      { find: /^lilideck-mcp$/, replacement: source("./src/index.ts") },
-      { find: /^lilideck-mcp\/http$/, replacement: source("./src/http/index.ts") },
-      { find: /^lilideck-mcp\/node$/, replacement: source("./src/node/index.ts") },
+      { find: /^lilydeck-mcp$/, replacement: source("./src/index.ts") },
+      { find: /^lilydeck-mcp\/http$/, replacement: source("./src/http/index.ts") },
+      { find: /^lilydeck-mcp\/node$/, replacement: source("./src/node/index.ts") },
     ],
   },
   test: {

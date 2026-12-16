@@ -19,17 +19,17 @@ export interface JsonSchemaDocument {
 export const JSON_SCHEMAS: readonly JsonSchemaDocument[] = [
   {
     file: `deck-${FORMAT_VERSION}.json`,
-    title: `lilideck deck ${FORMAT_VERSION}`,
+    title: `lilydeck deck ${FORMAT_VERSION}`,
     schema: DeckSchema,
   },
   {
     file: `ops-${FORMAT_VERSION}.json`,
-    title: `lilideck operations ${FORMAT_VERSION}`,
+    title: `lilydeck operations ${FORMAT_VERSION}`,
     schema: OpBatchSchema,
   },
   {
     file: `template-${FORMAT_VERSION}.json`,
-    title: `lilideck template ${FORMAT_VERSION}`,
+    title: `lilydeck template ${FORMAT_VERSION}`,
     schema: TemplateSchema,
   },
 ];

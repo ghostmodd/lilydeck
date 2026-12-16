@@ -1,4 +1,4 @@
-import type { AssetMeta } from "lilideck";
+import type { AssetMeta } from "lilydeck";
 import type { DeckId } from "../../types.ts";
 import type { ToolEnv } from "../contract.ts";
 

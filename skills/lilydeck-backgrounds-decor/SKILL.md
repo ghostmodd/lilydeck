@@ -1,9 +1,9 @@
 ---
-name: lilideck-backgrounds-decor
-description: Gives a lilideck deck its look with slide backgrounds and decoration, in the default theme or in any colors and style the user asks for - background color or picture, light text on a dark slide, accent rules, bands, frames, panels behind a column, cards with key numbers or steps. Use when a lilideck deck is built and looks bare, or when the user asks for brand colors, another palette, a background, a cover picture, a darker, brighter, stricter or more playful look, or highlighted numbers. Read it before the first updateSlide background or decorative addElement.
+name: lilydeck-backgrounds-decor
+description: Gives a lilydeck deck its look with slide backgrounds and decoration, in the default theme or in any colors and style the user asks for - background color or picture, light text on a dark slide, accent rules, bands, frames, panels behind a column, cards with key numbers or steps. Use when a lilydeck deck is built and looks bare, or when the user asks for brand colors, another palette, a background, a cover picture, a darker, brighter, stricter or more playful look, or highlighted numbers. Read it before the first updateSlide background or decorative addElement.
 ---
 
-# Backgrounds and decoration in lilideck
+# Backgrounds and decoration in lilydeck
 
 The built-in template is plain on purpose: white slides, dark text, one accent bar on the title
 and section slides. Backgrounds and a few rectangles turn that into a deck with a rhythm: the
@@ -75,7 +75,7 @@ white or dark and put the color into shapes.
 
 With the user's colors the default blue must not stay anywhere. Recolor the accent bar of the
 `title` and `section` layouts (their first element) with `updateElement`, or take it out with
-`removeElement`, and give charts and table headers the same palette (`lilideck-charts-tables`).
+`removeElement`, and give charts and table headers the same palette (`lilydeck-charts-tables`).
 
 ## One treatment per kind of slide
 

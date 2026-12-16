@@ -111,7 +111,7 @@ export function createRenderContext(
     ) {
       return element(
         "span",
-        { "data-lilideck-link-slide": target.slide, style: { cursor: "pointer" } },
+        { "data-lilydeck-link-slide": target.slide, style: { cursor: "pointer" } },
         content,
       );
     }
@@ -130,7 +130,7 @@ export function createRenderContext(
     return element(
       "div",
       {
-        "data-lilideck-element": typeof loose.id === "string" ? loose.id : undefined,
+        "data-lilydeck-element": typeof loose.id === "string" ? loose.id : undefined,
         style: {
           position: "absolute",
           left: pt(loose.x),

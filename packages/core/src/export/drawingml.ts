@@ -18,7 +18,7 @@ import {
 import type { ExportContext, Units } from "./contract.ts";
 
 /**
- * `cSld/@name` of a slide and `p:cNvPr/@name` of an object: `lilideck:<id>`, so import can
+ * `cSld/@name` of a slide and `p:cNvPr/@name` of an object: `lilydeck:<id>`, so import can
  * restore canonical ids (01-canonical.md, "Идентификаторы").
  */
 export { objectName } from "../internal/ooxml/vocabulary.ts";

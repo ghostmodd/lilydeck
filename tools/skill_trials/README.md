@@ -13,13 +13,13 @@ call. Skills that work for the small model work for the large one.
 
 - `call_tool.ts` calls one tool of the built server over stdio and prints the result. It is the
   hands of a trial agent that has no MCP client of its own. Each trial has its own home
-  (`LILIDECK_TRIAL_HOME`) with the decks in `data/` and the workspace in `files/`.
+  (`LILYDECK_TRIAL_HOME`) with the decks in `data/` and the workspace in `files/`.
 - `contact_sheet.ts` renders all slides of a deck from a trial home into one HTML page.
 
 ```sh
-pnpm --filter lilideck run build && pnpm --filter lilideck-mcp run build
+pnpm --filter lilydeck run build && pnpm --filter lilydeck-mcp run build
 
-export LILIDECK_TRIAL_HOME=/tmp/trials/a          # one directory per trial
+export LILYDECK_TRIAL_HOME=/tmp/trials/a          # one directory per trial
 node tools/skill_trials/call_tool.ts --list > /tmp/trials/tools.md
 node tools/skill_trials/call_tool.ts template_describe '{}'
 node tools/skill_trials/call_tool.ts deck_create @/tmp/trials/a/args/01.json
@@ -31,7 +31,7 @@ node tools/skill_trials/contact_sheet.ts /tmp/trials/a <deckId> /tmp/trials/a/sh
 
 1. Build both packages and dump the tool list (`--list`): it is what an MCP client shows an agent.
 2. Give a fresh agent on the small model this brief, and nothing about the repository:
-   - it is an assistant connected to the lilideck MCP server, and calls tools through
+   - it is an assistant connected to the lilydeck MCP server, and calls tools through
      `call_tool.ts` with the home of this trial, one run per call, arguments from numbered files,
      the output of each call saved next to its arguments;
    - the tool list from step 1;

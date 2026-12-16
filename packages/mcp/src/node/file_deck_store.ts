@@ -46,7 +46,7 @@ import {
   type FileHandle,
 } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { AssetIdSchema, type AssetRef } from "lilideck";
+import { AssetIdSchema, type AssetRef } from "lilydeck";
 import { z } from "zod";
 import { ToolError } from "../errors.ts";
 import { StoreDateTimeSchema } from "../stores/checked_store.ts";

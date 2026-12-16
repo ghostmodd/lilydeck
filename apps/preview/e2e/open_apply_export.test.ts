@@ -49,8 +49,8 @@ test("12: the selected slide is reflected in the URL hash", async ({ page }) => 
   await slides(page).nth(1).click();
   await expect(page).not.toHaveURL(applied);
   const id = decodeURIComponent(new URL(page.url()).hash.slice(1));
-  await expect(page.locator("main [data-lilideck-slide]")).toHaveAttribute(
-    "data-lilideck-slide",
+  await expect(page.locator("main [data-lilydeck-slide]")).toHaveAttribute(
+    "data-lilydeck-slide",
     id,
   );
 });

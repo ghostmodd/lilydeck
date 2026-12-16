@@ -4,7 +4,7 @@
  * (decision M26). The title comes from the core's `texts`, so the server knows no element
  * type by name.
  */
-import { outline, texts, type Deck } from "lilideck";
+import { outline, texts, type Deck } from "lilydeck";
 import { z } from "zod";
 
 export interface SlideSummary {

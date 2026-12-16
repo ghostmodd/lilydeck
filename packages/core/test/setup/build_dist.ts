@@ -1,7 +1,7 @@
 /**
  * Browser project, global setup: builds the package with the repository's tsdown config into
  * `.vitest/built/` (git-ignored) so a browser test can load the BUILT entry points, not the
- * sources (V10: sax bundled into `lilideck/import` works in a browser).
+ * sources (V10: sax bundled into `lilydeck/import` works in a browser).
  */
 import { fileURLToPath } from "node:url";
 import { build } from "tsdown";

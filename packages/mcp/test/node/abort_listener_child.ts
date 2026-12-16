@@ -7,7 +7,7 @@
  */
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 
 const gc = (globalThis as { gc?: () => void }).gc;
 if (gc === undefined) throw new Error("Run with --expose-gc.");
@@ -21,7 +21,7 @@ const gate: { release?: (() => void) | undefined } = {};
 /** Read through a call, so that the loop below is not narrowed away. */
 const released = (): (() => void) | undefined => gate.release;
 
-const mcp = createLilideckMcp({
+const mcp = createLilydeckMcp({
   logger: { debug() {}, info() {}, warn() {}, error() {} },
   hooks: {
     async beforeTool(event) {

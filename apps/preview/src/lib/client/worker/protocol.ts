@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type Severity } from "lilideck";
+import { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type Severity } from "lilydeck";
 
 /**
  * Message protocol between the page and the open-file worker. Both directions are

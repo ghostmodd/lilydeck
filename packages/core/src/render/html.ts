@@ -1,4 +1,4 @@
-// Safe HTML builder of `lilideck/render` (07-render.md, "Безопасность вывода").
+// Safe HTML builder of `lilydeck/render` (07-render.md, "Безопасность вывода").
 //
 // Guarantee: a string from the deck becomes escaped text or an escaped attribute value,
 // never markup, a tag name, an attribute name or a CSS property name.
@@ -88,8 +88,8 @@ export const HTML_ATTRIBUTES = [
   "font-size",
   "font-weight",
 ] as const;
-/** `data-lilideck-*` attributes; the suffix is lower-case words joined by `-`. */
-export type DataAttributeName = `data-lilideck-${string}`;
+/** `data-lilydeck-*` attributes; the suffix is lower-case words joined by `-`. */
+export type DataAttributeName = `data-lilydeck-${string}`;
 export type HtmlAttributeName = (typeof HTML_ATTRIBUTES)[number] | DataAttributeName;
 
 /** CSS properties the renderers may set. Values: see `CSS_VALUE` below. */
@@ -174,7 +174,7 @@ const TAGS: ReadonlySet<string> = new Set(HTML_TAGS);
 const ATTRIBUTES: ReadonlySet<string> = new Set(HTML_ATTRIBUTES);
 const PROPERTIES: ReadonlySet<string> = new Set(CSS_PROPERTIES);
 const VOID_TAGS: ReadonlySet<string> = new Set(["br", "img", "col"]);
-const DATA_ATTRIBUTE = /^data-lilideck-[a-z]+(?:-[a-z]+)*$/;
+const DATA_ATTRIBUTE = /^data-lilydeck-[a-z]+(?:-[a-z]+)*$/;
 
 /** 07 "Адреса картинок": schemes allowed in `src`. */
 export const ASSET_URL = /^(?:blob:|https?:|data:image\/(?:png|jpeg|gif)[;,])/i;

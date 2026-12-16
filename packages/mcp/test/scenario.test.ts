@@ -6,7 +6,7 @@
  * were sent (04-semantic.md: up to Markdown normalisation and defaults, none of which the
  * example hits).
  */
-import { importPptx } from "lilideck/import";
+import { importPptx } from "lilydeck/import";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
 import { fromBase64 } from "./support/binary_files.ts";

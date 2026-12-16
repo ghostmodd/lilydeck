@@ -4,7 +4,7 @@
  * `runStoreContract("name", factory)` inside a test file; `factory` returns a fresh store
  * and an optional cleanup.
  */
-import { admitAsset, createDeck, type Deck } from "lilideck";
+import { admitAsset, createDeck, type Deck } from "lilydeck";
 import { afterEach, describe, expect, it } from "vitest";
 import { ToolError } from "../../src/errors.ts";
 import { createCallStore } from "../../src/stores/checked_store.ts";

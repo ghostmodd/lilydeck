@@ -1,9 +1,9 @@
 /** 14-mcp.md, `template_describe` and `schema_get`. */
-import { FORMAT_VERSION } from "lilideck";
-import deckSchema from "lilideck/schema/deck-0.1.json" with { type: "json" };
-import opsSchema from "lilideck/schema/ops-0.1.json" with { type: "json" };
-import templateSchema from "lilideck/schema/template-0.1.json" with { type: "json" };
-import { defaultTemplate } from "lilideck/semantic";
+import { FORMAT_VERSION } from "lilydeck";
+import deckSchema from "lilydeck/schema/deck-0.1.json" with { type: "json" };
+import opsSchema from "lilydeck/schema/ops-0.1.json" with { type: "json" };
+import templateSchema from "lilydeck/schema/template-0.1.json" with { type: "json" };
+import { defaultTemplate } from "lilydeck/semantic";
 import { afterEach, describe, expect, it } from "vitest";
 import { connect, expectError, expectOk, type Session } from "./support/harness.ts";
 

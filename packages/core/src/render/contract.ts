@@ -96,12 +96,12 @@ export interface RenderContext {
   /**
    * Wraps `content` in a link (07, "Ссылки"): `{ url }` with an allowed scheme gives
    * `<a href target="_blank" rel="noopener noreferrer">`, `{ slide }` gives
-   * `<span data-lilideck-link-slide>`. A missing or invalid link returns `content` as is.
+   * `<span data-lilydeck-link-slide>`. A missing or invalid link returns `content` as is.
    */
   link(link: unknown, content: readonly HtmlContent[]): Html;
 
   /**
-   * The element block (07, "Структура вывода"): `<div data-lilideck-element>` with
+   * The element block (07, "Структура вывода"): `<div data-lilydeck-element>` with
    * `position:absolute`, position and size in points, and `transform: rotate() scale()`
    * around the center when the element is rotated or flipped. `style` is appended.
    */

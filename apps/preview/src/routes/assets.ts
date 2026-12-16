@@ -7,7 +7,7 @@ import {
   type Diagnostic,
   type DiagnosticCode,
   type Result,
-} from "lilideck";
+} from "lilydeck";
 import type { AssetBytes, FileKind } from "#lib/client/worker/protocol.ts";
 
 /**

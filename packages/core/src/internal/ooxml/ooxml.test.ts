@@ -26,8 +26,8 @@ describe("internal/ooxml: one vocabulary for import and export", () => {
     expect(importRelationships.MAIN_CONTENT_TYPES.has(CONTENT_TYPE.presentation)).toBe(true);
   });
 
-  it("CR5: object names carry the lilideck: prefix that import strips", () => {
-    expect(objectName("e12")).toBe("lilideck:e12");
+  it("CR5: object names carry the lilydeck: prefix that import strips", () => {
+    expect(objectName("e12")).toBe("lilydeck:e12");
     expect(objectName("s1").startsWith(OBJECT_NAME_PREFIX)).toBe(true);
   });
 

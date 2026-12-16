@@ -4,11 +4,11 @@
  * template is `mcp/template-not-found`, a state-changing tool never fails because of size,
  * and diagnostics above `maxDiagnostics` come errors first.
  */
-import { defaultTemplate } from "lilideck/semantic";
+import { defaultTemplate } from "lilydeck/semantic";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
 import { slideSummaries } from "../src/tools/support/summary.ts";
-import type { DeckChangeEvent, LilideckMcpOptions } from "../src/types.ts";
+import type { DeckChangeEvent, LilydeckMcpOptions } from "../src/types.ts";
 import { semanticExampleOps } from "./support/fixtures.ts";
 import {
   connect,
@@ -24,7 +24,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions, how?: ConnectOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions, how?: ConnectOptions): Promise<Session> {
   session = await connect(options, how);
   return session;
 }

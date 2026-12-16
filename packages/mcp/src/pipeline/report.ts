@@ -18,7 +18,7 @@ export async function reportError(
   event: ErrorEvent,
   message = "unexpected failure",
 ): Promise<void> {
-  settings.logger.error(`lilideck-mcp: ${message}`, {
+  settings.logger.error(`lilydeck-mcp: ${message}`, {
     errorId: event.errorId,
     error: event.error,
     ...(event.tool === undefined ? {} : { tool: event.tool }),
@@ -28,7 +28,7 @@ export async function reportError(
   try {
     await onError(event);
   } catch (error) {
-    settings.logger.error("lilideck-mcp: onError failed", { errorId: newErrorId(), error });
+    settings.logger.error("lilydeck-mcp: onError failed", { errorId: newErrorId(), error });
   }
 }
 

@@ -7,8 +7,8 @@
  * const deckId = await seedDeck(store, [imageSlide(pic.ref.id)], { pictures: [pic] });
  * ```
  */
-import { admitAsset, createDeck, type AssetMeta, type Deck } from "lilideck";
-import { apply, defaultTemplate } from "lilideck/semantic";
+import { admitAsset, createDeck, type AssetMeta, type Deck } from "lilydeck";
+import { apply, defaultTemplate } from "lilydeck/semantic";
 import type { DeckStore, StoredAsset } from "../../src/types.ts";
 import { makePng } from "./fixtures.ts";
 

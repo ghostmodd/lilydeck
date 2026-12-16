@@ -1,12 +1,12 @@
 /**
  * `schema_get` (14-mcp.md): JSON Schema of the core's documents, for an agent that needs
- * canonical operations. The schemas come from the core package (`lilideck/schema/*.json`)
+ * canonical operations. The schemas come from the core package (`lilydeck/schema/*.json`)
  * and are inlined into the build.
  */
-import { FORMAT_VERSION } from "lilideck";
-import deckSchema from "lilideck/schema/deck-0.1.json" with { type: "json" };
-import opsSchema from "lilideck/schema/ops-0.1.json" with { type: "json" };
-import templateSchema from "lilideck/schema/template-0.1.json" with { type: "json" };
+import { FORMAT_VERSION } from "lilydeck";
+import deckSchema from "lilydeck/schema/deck-0.1.json" with { type: "json" };
+import opsSchema from "lilydeck/schema/ops-0.1.json" with { type: "json" };
+import templateSchema from "lilydeck/schema/template-0.1.json" with { type: "json" };
 import { z } from "zod";
 import { defineTool } from "./contract.ts";
 

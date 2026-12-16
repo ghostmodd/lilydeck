@@ -3,7 +3,7 @@
  * текста"): advance widths of Liberation Sans, which is metrically compatible with Arial.
  * The font files are not part of the repository; take them from the visual Docker image:
  *
- *   cid=$(docker create lilideck-visual:<tag>)
+ *   cid=$(docker create lilydeck-visual:<tag>)
  *   docker cp $cid:/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf .
  *   docker cp $cid:/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf .
  *   node scripts/gen_arial_widths.ts LiberationSans-Regular.ttf LiberationSans-Bold.ttf

@@ -7,7 +7,7 @@
  * holds a short record of every added and changed slide, not its text (decision M26), and
  * only the diagnostics that concern the batch (decision M28).
  */
-import { apply, type Op } from "lilideck/semantic";
+import { apply, type Op } from "lilydeck/semantic";
 import { z } from "zod";
 import { deckNotFound, ToolError } from "../errors.ts";
 import type { DeckId } from "../types.ts";

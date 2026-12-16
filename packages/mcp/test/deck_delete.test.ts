@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { DeckChangeEvent, LilideckMcpOptions } from "../src/types.ts";
+import type { DeckChangeEvent, LilydeckMcpOptions } from "../src/types.ts";
 import { connect, expectError, expectOk, type Session } from "./support/harness.ts";
 import { imageSlide, picture, seedDeck, storeContext, titleSlide } from "./support/seed.ts";
 
@@ -15,7 +15,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   session = await connect(options);
   return session;
 }

@@ -44,7 +44,7 @@ importers:
 
   apps/preview:
     dependencies:
-      lilideck:
+      lilydeck:
         specifier: workspace:*
         version: link:../../packages/core
       zod:
@@ -121,7 +121,7 @@ importers:
       '@modelcontextprotocol/server':
         specifier: 2.4.0
         version: 2.4.0
-      lilideck:
+      lilydeck:
         specifier: workspace:*
         version: link:../core
       zod:

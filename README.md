@@ -1,4 +1,4 @@
-# lilideck
+# lilydeck
 
 Библиотека на TypeScript (MIT): облегчённое JSON-представление презентаций, импорт из pptx, экспорт в pptx, рендер для предпросмотра и операции над колодой. JSON — источник правды, pptx — артефакт экспорта.
 
@@ -6,9 +6,9 @@
 
 | Пакет                          | Что это                                               |
 | ------------------------------ | ----------------------------------------------------- |
-| [packages/core](packages/core) | пакет npm `lilideck`: ядро                            |
-| [packages/mcp](packages/mcp)   | пакет npm `lilideck-mcp`: MCP-сервер над ядром        |
-| [skills](skills)               | скиллы для агента, который работает с `lilideck-mcp`  |
+| [packages/core](packages/core) | пакет npm `lilydeck`: ядро                            |
+| [packages/mcp](packages/mcp)   | пакет npm `lilydeck-mcp`: MCP-сервер над ядром        |
+| [skills](skills)               | скиллы для агента, который работает с `lilydeck-mcp`  |
 | [apps/preview](apps/preview)   | приложение предпросмотра на SvelteKit, не публикуется |
 | [tools/visual](tools/visual)   | визуальная регрессия: LibreOffice в Docker            |
 | [tools/browser](tools/browser) | браузерные тесты ядра в закреплённом Linux-контейнере |
@@ -28,7 +28,7 @@ pnpm build   # ядро, затем сервер и приложение
 pnpm test    # тесты ядра и сервера в Node
 ```
 
-Сервер и приложение импортируют ядро из его `dist/`, поэтому после правок в `packages/core` ядро нужно пересобрать (`pnpm --filter lilideck build`). Скрипты `dev`, `typecheck` и `test` у сервера и приложения делают это сами.
+Сервер и приложение импортируют ядро из его `dist/`, поэтому после правок в `packages/core` ядро нужно пересобрать (`pnpm --filter lilydeck build`). Скрипты `dev`, `typecheck` и `test` у сервера и приложения делают это сами.
 
 ## Общие команды
 
@@ -50,21 +50,21 @@ pnpm test    # тесты ядра и сервера в Node
 pnpm typecheck && pnpm lint && pnpm check:diagnostics && pnpm check:features && pnpm test
 ```
 
-## packages/core — `lilideck`
+## packages/core — `lilydeck`
 
 ```sh
-pnpm --filter lilideck build          # tsdown → packages/core/dist
-pnpm --filter lilideck typecheck
-pnpm test                             # или: pnpm --filter lilideck test
+pnpm --filter lilydeck build          # tsdown → packages/core/dist
+pnpm --filter lilydeck typecheck
+pnpm test                             # или: pnpm --filter lilydeck test
 ```
 
-Точки входа: `lilideck`, `lilideck/import`, `lilideck/export`, `lilideck/render`, `lilideck/semantic`.
+Точки входа: `lilydeck`, `lilydeck/import`, `lilydeck/export`, `lilydeck/render`, `lilydeck/semantic`.
 
 ### Тесты
 
 | Команда                       | Что запускает                                                                             |
 | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| `pnpm --filter lilideck test` | все тесты ядра в Node                                                                     |
+| `pnpm --filter lilydeck test` | все тесты ядра в Node                                                                     |
 | `pnpm test:browser`           | изоморфные тесты в Chromium, со сравнением скриншотов рендера                             |
 | `pnpm test:browser:linux`     | те же тесты в Docker-образе, как в CI                                                     |
 | `pnpm test:fuzz`              | фаззинг; бюджет — секунды на свойство: `FUZZ_SECONDS=600 pnpm test:fuzz` (по умолчанию 5) |
@@ -72,7 +72,7 @@ pnpm test                             # или: pnpm --filter lilideck test
 Перед первым `pnpm test:browser` установите браузер:
 
 ```sh
-pnpm --filter lilideck exec playwright install chromium
+pnpm --filter lilydeck exec playwright install chromium
 ```
 
 Эталонные скриншоты лежат в `packages/core/test/browser/__screenshots__/`. Для macOS они делаются вручную, для Linux — только через `pnpm test:browser:update-linux` (подробнее — [tools/browser/README.md](tools/browser/README.md)).
@@ -87,29 +87,29 @@ pnpm --filter lilideck exec playwright install chromium
 | `pnpm visual:cases`          | экспорт эталонных колод фич в `tools/visual/cases/*.pptx`                                              |
 | `pnpm unpack <pptx> [папка]` | импорт pptx в `<папка>/deck.json` и `<папка>/assets/<id>.<ext>`; пути — от корня репозитория           |
 
-## packages/mcp — `lilideck-mcp`
+## packages/mcp — `lilydeck-mcp`
 
 MCP-сервер над ядром. Полная документация — [packages/mcp/README.md](packages/mcp/README.md), спецификация — [docs/spec/14-mcp.md](docs/spec/14-mcp.md).
 
 ```sh
-pnpm --filter lilideck-mcp build      # собирает только сервер; ядро должно быть собрано
-pnpm --filter lilideck-mcp test       # пересобирает ядро и гоняет тесты через настоящий MCP-клиент
-pnpm --filter lilideck-mcp typecheck
+pnpm --filter lilydeck-mcp build      # собирает только сервер; ядро должно быть собрано
+pnpm --filter lilydeck-mcp test       # пересобирает ядро и гоняет тесты через настоящий MCP-клиент
+pnpm --filter lilydeck-mcp typecheck
 ```
 
 ### Запуск из репозитория
 
-Пакет ещё не опубликован, поэтому вместо `npx lilideck-mcp` запускайте собранный файл:
+Пакет ещё не опубликован, поэтому вместо `npx lilydeck-mcp` запускайте собранный файл:
 
 ```sh
 pnpm build
-mkdir -p ~/lilideck-files ~/lilideck-data
+mkdir -p ~/lilydeck-files ~/lilydeck-data
 
 # stdio (по умолчанию)
-node packages/mcp/dist/bin.js --workspace ~/lilideck-files --data ~/lilideck-data
+node packages/mcp/dist/bin.js --workspace ~/lilydeck-files --data ~/lilydeck-data
 
 # HTTP на 127.0.0.1:3000, без аутентификации
-node packages/mcp/dist/bin.js --transport http --allow-anonymous --workspace ~/lilideck-files
+node packages/mcp/dist/bin.js --transport http --allow-anonymous --workspace ~/lilydeck-files
 ```
 
 - `--workspace` — папка для экспорта pptx и для файлов в аргументах `deck_import` и `asset_add`. Значения по умолчанию нет; без неё файлы передаются только внутри сообщений.
@@ -121,7 +121,7 @@ node packages/mcp/dist/bin.js --transport http --allow-anonymous --workspace ~/l
 ### Подключение к Claude Code
 
 ```sh
-claude mcp add lilideck -- node "$PWD/packages/mcp/dist/bin.js" --workspace ~/lilideck-files
+claude mcp add lilydeck -- node "$PWD/packages/mcp/dist/bin.js" --workspace ~/lilydeck-files
 ```
 
 Для клиентов с конфигом `mcpServers` (Claude Desktop, `.mcp.json`):
@@ -129,12 +129,12 @@ claude mcp add lilideck -- node "$PWD/packages/mcp/dist/bin.js" --workspace ~/li
 ```json
 {
   "mcpServers": {
-    "lilideck": {
+    "lilydeck": {
       "command": "node",
       "args": [
         "/абсолютный/путь/к/репозиторию/packages/mcp/dist/bin.js",
         "--workspace",
-        "/Users/me/lilideck-files"
+        "/Users/me/lilydeck-files"
       ]
     }
   }
@@ -160,7 +160,7 @@ pnpm --filter preview typecheck       # svelte-check без предупрежд
 
 ```sh
 pnpm --filter preview exec playwright install chromium   # один раз
-pnpm --filter lilideck build                             # приложение берёт ядро из dist
+pnpm --filter lilydeck build                             # приложение берёт ядро из dist
 pnpm --filter preview test:e2e                           # сборка, vite preview на :4173, Playwright
 ```
 

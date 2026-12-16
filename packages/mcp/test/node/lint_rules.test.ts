@@ -51,7 +51,7 @@ const rejected: [string, string, string][] = [
   [
     "core internals by package path",
     `${SRC}/x.ts`,
-    'import { validate } from "lilideck/src/validate.ts";\nexport const x = validate;\n',
+    'import { validate } from "lilydeck/src/validate.ts";\nexport const x = validate;\n',
   ],
   [
     "core by relative path",
@@ -112,7 +112,7 @@ const rejected: [string, string, string][] = [
   [
     "dynamic import of core internals from src/node",
     `${SRC}/node/x.ts`,
-    'export const x = () => import("lilideck/src/validate.ts");\n',
+    'export const x = () => import("lilydeck/src/validate.ts");\n',
   ],
   ["globalThis.process", `${SRC}/tools/x.ts`, "export const x = globalThis.process.env;\n"],
   ['globalThis["Buffer"]', `${SRC}/pipeline/x.ts`, 'export const x = globalThis["Buffer"];\n'],
@@ -125,19 +125,19 @@ const rejected: [string, string, string][] = [
   ["window.Buffer", `${SRC}/x.ts`, "export const x = window.Buffer;\n"],
   ["globalThis.require", `${SRC}/x.ts`, 'export const x = globalThis.require("fs");\n'],
   [
-    "lilideck-mcp/node from a tool",
+    "lilydeck-mcp/node from a tool",
     `${SRC}/tools/x.ts`,
-    'import { runCli } from "lilideck-mcp/node";\nexport const x = runCli;\n',
+    'import { runCli } from "lilydeck-mcp/node";\nexport const x = runCli;\n',
   ],
   [
-    "lilideck-mcp/node from src/http",
+    "lilydeck-mcp/node from src/http",
     `${SRC}/http/x.ts`,
-    'import { serveHttp } from "lilideck-mcp/node";\nexport const x = serveHttp;\n',
+    'import { serveHttp } from "lilydeck-mcp/node";\nexport const x = serveHttp;\n',
   ],
   [
-    "lilideck-mcp/http from a tool",
+    "lilydeck-mcp/http from a tool",
     `${SRC}/tools/x.ts`,
-    'import { createHttpHandler } from "lilideck-mcp/http";\nexport const x = createHttpHandler;\n',
+    'import { createHttpHandler } from "lilydeck-mcp/http";\nexport const x = createHttpHandler;\n',
   ],
   ["export * from a Node module", `${SRC}/tools/x.ts`, 'export * from "node:fs";\n'],
   [
@@ -154,7 +154,7 @@ const rejected: [string, string, string][] = [
   [
     ".mts file in src/node with core internals",
     `${SRC}/node/x.mts`,
-    'import { validate } from "lilideck/src/validate.ts";\nexport const x = validate;\n',
+    'import { validate } from "lilydeck/src/validate.ts";\nexport const x = validate;\n',
   ],
 ];
 
@@ -236,12 +236,12 @@ const allowed: [string, string, string][] = [
   [
     "public entry points of the core",
     `${SRC}/x.ts`,
-    'import { outline } from "lilideck";\nimport { apply } from "lilideck/semantic";\nexport const x = [outline, apply];\n',
+    'import { outline } from "lilydeck";\nimport { apply } from "lilydeck/semantic";\nexport const x = [outline, apply];\n',
   ],
   [
     "core JSON Schema",
     `${SRC}/x.ts`,
-    'import ops from "lilideck/schema/ops-0.1.json" with { type: "json" };\nexport const x = ops;\n',
+    'import ops from "lilydeck/schema/ops-0.1.json" with { type: "json" };\nexport const x = ops;\n',
   ],
   [
     "server SDK root",
@@ -251,7 +251,7 @@ const allowed: [string, string, string][] = [
   [
     "src/http importing package modules",
     `${SRC}/http/x.ts`,
-    'import type { LilideckMcp } from "../types.ts";\nexport type X = LilideckMcp;\n',
+    'import type { LilydeckMcp } from "../types.ts";\nexport type X = LilydeckMcp;\n',
   ],
   [
     "Node modules and globals in src/node",

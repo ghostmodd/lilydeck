@@ -10,7 +10,7 @@ export type RendererRegistry = {
 };
 
 /**
- * Renderers of `lilideck/render` by element type. This registry imports only
+ * Renderers of `lilydeck/render` by element type. This registry imports only
  * `features/<type>/render.ts`.
  *
  * How to register a feature: `import { <type>Renderer } from "../features/<type>/render.ts";`

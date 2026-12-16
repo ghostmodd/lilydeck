@@ -4,17 +4,17 @@
  * definition (`spyTool`) takes its place: the pipeline does not know tools by name.
  */
 import { ProtocolError } from "@modelcontextprotocol/client";
-import { createDeck } from "lilideck";
+import { createDeck } from "lilydeck";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ToolError } from "../src/errors.ts";
-import { createLilideckMcp, createMemoryDeckStore, ownerPolicy } from "../src/index.ts";
+import { createLilydeckMcp, createMemoryDeckStore, ownerPolicy } from "../src/index.ts";
 import type { ToolDefinition } from "../src/tools/contract.ts";
 import { templateDescribe } from "../src/tools/template_describe.ts";
 import type {
   AccessRequest,
   DeckStore,
   ErrorEvent,
-  LilideckMcpOptions,
+  LilydeckMcpOptions,
   ToolCallEvent,
   ToolResultEvent,
 } from "../src/types.ts";
@@ -34,7 +34,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options: LilideckMcpOptions, how: ConnectOptions = {}): Promise<Session> {
+async function open(options: LilydeckMcpOptions, how: ConnectOptions = {}): Promise<Session> {
   session = await connect(options, { listTools: false, ...how });
   return session;
 }
@@ -191,7 +191,7 @@ describe("authorization", () => {
 });
 
 describe("answers and failures of callbacks", () => {
-  const weird: [string, LilideckMcpOptions][] = [
+  const weird: [string, LilydeckMcpOptions][] = [
     ["authorize returned undefined", { auth: { authorize: (() => undefined) as never } }],
     ["authorize returned a string", { auth: { authorize: (() => "yes") as never } }],
     [
@@ -247,7 +247,7 @@ describe("answers and failures of callbacks", () => {
       const fail = () => {
         throw boom;
       };
-      const options: LilideckMcpOptions = {
+      const options: LilydeckMcpOptions = {
         hooks: { onError, ...(where === "beforeTool" ? { beforeTool: fail } : {}) },
         logger: { debug() {}, info() {}, warn() {}, error: logged },
         auth: {
@@ -430,7 +430,7 @@ describe("afterTool", () => {
         name: "a.pptx",
         bytes: 1,
         delivery: "inline",
-        uri: "lilideck://exports/x/a.pptx",
+        uri: "lilydeck://exports/x/a.pptx",
       });
       return { exported: true };
     });
@@ -879,7 +879,7 @@ describe("callbacks are methods of the host's objects", () => {
         name: "a.pptx",
         bytes: 1,
         delivery: "inline",
-        uri: "lilideck://exports/x/a.pptx",
+        uri: "lilydeck://exports/x/a.pptx",
       });
       throw new Error("export bug");
     });
@@ -946,10 +946,10 @@ describe("callbacks are methods of the host's objects", () => {
   });
 
   it("a plain object with an unknown key is still a TypeError; a class instance's own fields are not checked", () => {
-    expect(() => createLilideckMcp({ hooks: { afterTool() {}, beforeTol() {} } as never })).toThrow(
+    expect(() => createLilydeckMcp({ hooks: { afterTool() {}, beforeTol() {} } as never })).toThrow(
       /options\/hooks\/beforeTol: unknown option/,
     );
-    expect(() => createLilideckMcp({ auth: Object.assign(Object.create(null), { x: 1 }) })).toThrow(
+    expect(() => createLilydeckMcp({ auth: Object.assign(Object.create(null), { x: 1 }) })).toThrow(
       TypeError,
     );
     class Hooks {
@@ -958,11 +958,11 @@ describe("callbacks are methods of the host's objects", () => {
         this.counter++;
       }
     }
-    expect(() => createLilideckMcp({ hooks: new Hooks() })).not.toThrow();
+    expect(() => createLilydeckMcp({ hooks: new Hooks() })).not.toThrow();
     class Broken {
       afterTool = "log";
     }
-    expect(() => createLilideckMcp({ hooks: new Broken() as never })).toThrow(
+    expect(() => createLilydeckMcp({ hooks: new Broken() as never })).toThrow(
       /options\/hooks\/afterTool/,
     );
   });

@@ -1,5 +1,5 @@
 /**
- * V10 (decisions.md): `sax` is bundled into the built `lilideck/import`, and it works in a
+ * V10 (decisions.md): `sax` is bundled into the built `lilydeck/import`, and it works in a
  * browser without Node polyfills. The test loads the BUILT bundle (globalSetup builds it into
  * `.vitest/built/`), imports a pptx with it and compares the result with the source import.
  */

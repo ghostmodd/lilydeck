@@ -3,11 +3,11 @@
  * objects. In output schemas the top level is strict while nested core documents (slide,
  * slide outline, diagnostic, template, schema) are open objects: the core defines them.
  */
-import { SlideIdSchema, type Outline, type OutlineSlide, type Size, type Slide } from "lilideck";
-import type { Created } from "lilideck/semantic";
+import { SlideIdSchema, type Outline, type OutlineSlide, type Size, type Slide } from "lilydeck";
+import type { Created } from "lilydeck/semantic";
 import type { ToolDiagnostic } from "../../errors.ts";
 import { z } from "zod";
-import opsSchema from "lilideck/schema/ops-0.1.json" with { type: "json" };
+import opsSchema from "lilydeck/schema/ops-0.1.json" with { type: "json" };
 import { DeckIdSchema } from "../../stores/checked_store.ts";
 
 export const DeckIdArg = DeckIdSchema.describe(

@@ -1,6 +1,6 @@
 /**
  * Ids of imported slides and elements (05-import.md, "Идентификаторы"): a name
- * `lilideck:<id>` restores the id if it is still free; the rest get new ids in document
+ * `lilydeck:<id>` restores the id if it is still free; the rest get new ids in document
  * order after the largest restored number. Slide links get their final ids here.
  */
 import type { DiagnosticSink } from "../diagnostics/result.ts";

@@ -3,8 +3,8 @@
  * server's templates. Without `template`, every template; an unknown name is
  * `mcp/template-not-found`.
  */
-import { LIMITS } from "lilideck";
-import type { Template } from "lilideck/semantic";
+import { LIMITS } from "lilydeck";
+import type { Template } from "lilydeck/semantic";
 import { z } from "zod";
 import { defineTool } from "./contract.ts";
 import { SizeOut } from "./support/schemas.ts";

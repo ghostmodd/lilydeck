@@ -106,7 +106,7 @@ interface ChartSlot extends SlotBase {
 
 ### Правила валидации
 
-Точка входа `lilideck/semantic`:
+Точка входа `lilydeck/semantic`:
 
 ```ts
 function validateTemplate(input: unknown): Result<Template>;
@@ -132,7 +132,7 @@ function validateTemplate(input: unknown): Result<Template>;
 
 ## Встроенный шаблон
 
-Точка входа `lilideck/semantic` экспортирует константу `defaultTemplate` с именем `default` и размером 960×540.
+Точка входа `lilydeck/semantic` экспортирует константу `defaultTemplate` с именем `default` и размером 960×540.
 
 ### Тема
 

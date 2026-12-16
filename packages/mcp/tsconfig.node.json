@@ -4,9 +4,9 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"],
     "paths": {
-      "lilideck-mcp": ["./src/index.ts"],
-      "lilideck-mcp/http": ["./src/http/index.ts"],
-      "lilideck-mcp/node": ["./src/node/index.ts"]
+      "lilydeck-mcp": ["./src/index.ts"],
+      "lilydeck-mcp/http": ["./src/http/index.ts"],
+      "lilydeck-mcp/node": ["./src/node/index.ts"]
     }
   },
   "include": ["src/node", "test", "examples", "vitest.config.ts", "tsdown.config.ts"]

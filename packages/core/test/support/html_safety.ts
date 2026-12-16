@@ -43,7 +43,7 @@ const ALLOWED_ATTRIBUTES: ReadonlySet<string> = new Set([
   ...SPEC_TABLE_ATTRIBUTES,
   ...SVG_ATTRIBUTES,
 ]);
-const DATA_ATTRIBUTE = /^data-lilideck-[a-z]+(?:-[a-z]+)*$/;
+const DATA_ATTRIBUTE = /^data-lilydeck-[a-z]+(?:-[a-z]+)*$/;
 const CSS: ReadonlySet<string> = new Set(CSS_PROPERTIES);
 
 const LINK_SCHEME = /^(?:https?|mailto):/i;

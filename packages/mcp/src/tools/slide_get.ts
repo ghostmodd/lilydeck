@@ -4,7 +4,7 @@
  * An unknown slide is `mcp/slide-not-found`, an element the slide does not have is
  * `mcp/element-not-found`.
  */
-import { ElementIdSchema, type Slide } from "lilideck";
+import { ElementIdSchema, type Slide } from "lilydeck";
 import { z } from "zod";
 import { ToolError } from "../errors.ts";
 import { defineTool } from "./contract.ts";

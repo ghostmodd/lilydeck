@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { createHttpHandler, type HttpHandler } from "../../src/http/index.ts";
 import { createNodeListener } from "../../src/node/index.ts";
 import type { ErrorEvent } from "../../src/types.ts";
@@ -35,7 +35,7 @@ afterEach(async () => {
 
 /** A host-made server over `createNodeListener`; resolves with the endpoint URL. */
 async function hostServer(maxRequestBytes?: number): Promise<URL> {
-  handler = createHttpHandler(createLilideckMcp(), {
+  handler = createHttpHandler(createLilydeckMcp(), {
     allowedHosts: ["localhost", "127.0.0.1"],
     allowAnonymous: true,
     ...(maxRequestBytes === undefined ? {} : { maxRequestBytes }),
@@ -118,7 +118,7 @@ describe("createNodeListener", () => {
   it("a request whose body was read before the bridge gets a 500 at once and reaches onError", async () => {
     const errors: ErrorEvent[] = [];
     handler = createHttpHandler(
-      createLilideckMcp({
+      createLilydeckMcp({
         logger: { debug() {}, info() {}, warn() {}, error() {} },
         hooks: { onError: (event) => void errors.push(event) },
       }),

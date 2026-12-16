@@ -54,7 +54,7 @@ interface TableCell {
 
 | Поле | OOXML |
 |---|---|
-| `id` | `p:cNvPr/@name = "lilideck:<id>"` |
+| `id` | `p:cNvPr/@name = "lilydeck:<id>"` |
 | `x`, `y`, `w`, `h` | `p:xfrm/a:off`, `p:xfrm/a:ext` |
 | `columns` | `a:tblGrid/a:gridCol/@w` |
 | `rows[].height` | `a:tr/@h` |

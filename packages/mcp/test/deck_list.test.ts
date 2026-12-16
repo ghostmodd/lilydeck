@@ -6,7 +6,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { AccessRequest, DeckStore, LilideckMcpOptions } from "../src/types.ts";
+import type { AccessRequest, DeckStore, LilydeckMcpOptions } from "../src/types.ts";
 import {
   connect,
   expectError,
@@ -21,7 +21,7 @@ afterEach(async () => {
   for (const s of sessions.splice(0)) await s.close();
 });
 
-async function open(options?: LilideckMcpOptions, how?: ConnectOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions, how?: ConnectOptions): Promise<Session> {
   const s = await connect(options, how);
   sessions.push(s);
   return s;
@@ -250,7 +250,7 @@ describe("deck_list", () => {
   it("a cursor issued to another subject is refused like one never issued", async () => {
     const store = createMemoryDeckStore();
     await seedTitles(store, ["A", "B"]);
-    const options: LilideckMcpOptions = {
+    const options: LilydeckMcpOptions = {
       store,
       auth: {
         authenticate: ({ headers }) => ({ id: headers?.["x-user"] ?? "nobody" }),
@@ -271,7 +271,7 @@ describe("deck_list", () => {
 
   it("under ownerPolicy (the default) a second subject sees nothing of the first one's deck", async () => {
     const store = createMemoryDeckStore();
-    const options: LilideckMcpOptions = {
+    const options: LilydeckMcpOptions = {
       store,
       auth: { authenticate: ({ headers }) => ({ id: headers?.["x-user"] ?? "nobody" }) },
     };

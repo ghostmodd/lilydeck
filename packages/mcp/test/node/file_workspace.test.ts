@@ -35,7 +35,7 @@ let root: string;
 let workspace: Workspace;
 
 beforeEach(async () => {
-  base = await mkdtemp(join(tmpdir(), "lilideck-workspace-"));
+  base = await mkdtemp(join(tmpdir(), "lilydeck-workspace-"));
   root = join(base, "space");
   await mkdir(join(root, "sub"), { recursive: true });
   await mkdir(join(root, "dir"));

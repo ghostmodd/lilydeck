@@ -1,4 +1,4 @@
-import type { AssetMeta, AssetStore } from "lilideck";
+import type { AssetMeta, AssetStore } from "lilydeck";
 import { SvelteMap } from "svelte/reactivity";
 
 /**

@@ -5,7 +5,7 @@
  */
 import { ProtocolError } from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { createHttpHandler, type HttpHandler } from "../../src/http/index.ts";
 import type { AuthRequest, ToolResultEvent } from "../../src/types.ts";
 import { expectError, expectOk } from "../support/harness.ts";
@@ -24,7 +24,7 @@ const ERAS = ["legacy", "modern"] as const;
 /** API-key authentication: the key in `x-api-key` names the subject. */
 function apiKeyMcp(seen: AuthRequest[] = [], events: ToolResultEvent[] = []) {
   const keys: Record<string, string> = { "key-alice": "alice", "key-bob": "bob" };
-  return createLilideckMcp({
+  return createLilydeckMcp({
     auth: {
       authenticate: (request) => {
         seen.push(request);
@@ -93,7 +93,7 @@ describe.each(ERAS)("%s era", (era) => {
 
 describe("anonymous", () => {
   it("allowAnonymous serves the anonymous subject", async () => {
-    handler = createHttpHandler(createLilideckMcp(), {
+    handler = createHttpHandler(createLilydeckMcp(), {
       allowedHosts: ["localhost"],
       allowAnonymous: true,
     });
@@ -103,7 +103,7 @@ describe("anonymous", () => {
   });
 
   it("subscriptions/listen gets a JSON error, not a stream", async () => {
-    handler = createHttpHandler(createLilideckMcp(), {
+    handler = createHttpHandler(createLilydeckMcp(), {
       allowedHosts: ["localhost"],
       allowAnonymous: true,
     });
@@ -138,7 +138,7 @@ describe("anonymous", () => {
   });
 
   it("a tools/call built by hand in the 2026 era is answered with JSON, not a stream, also for an error", async () => {
-    handler = createHttpHandler(createLilideckMcp(), {
+    handler = createHttpHandler(createLilydeckMcp(), {
       allowedHosts: ["localhost"],
       allowAnonymous: true,
     });

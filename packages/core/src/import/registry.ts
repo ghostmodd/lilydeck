@@ -5,7 +5,7 @@ import { tableImporter } from "../features/table/import.ts";
 import type { FeatureImporter } from "./contract.ts";
 
 /**
- * Importers of `lilideck/import`, tried in order for every shape tree node; the first
+ * Importers of `lilydeck/import`, tried in order for every shape tree node; the first
  * match wins. This registry imports only `features/<type>/import.ts`.
  *
  * How to register a feature: add `import { <type>Importer } from "../features/<type>/import.ts";`

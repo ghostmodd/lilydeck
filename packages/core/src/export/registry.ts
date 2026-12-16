@@ -10,7 +10,7 @@ export type ExporterRegistry = {
 };
 
 /**
- * Exporters of `lilideck/export` by element type. This registry imports only
+ * Exporters of `lilydeck/export` by element type. This registry imports only
  * `features/<type>/export.ts`.
  *
  * How to register a feature: `import { <type>Exporter } from "../features/<type>/export.ts";`

@@ -10,7 +10,7 @@
  * uses. A platform without references skips with a notice locally, but FAILS in CI
  * (`CI=true`), so a clean checkout never passes by skipping. Other platforms: create
  * references with
- * `pnpm --filter lilideck exec vitest run --project browser test/browser/render_visual.test.ts -u`
+ * `pnpm --filter lilydeck exec vitest run --project browser test/browser/render_visual.test.ts -u`
  * and review the PNGs before committing.
  */
 import { commands, page, server } from "vitest/browser";

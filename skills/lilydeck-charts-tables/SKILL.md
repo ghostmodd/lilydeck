@@ -1,9 +1,9 @@
 ---
-name: lilideck-charts-tables
-description: Adds charts and tables to a lilideck deck with addElement in deck_apply, and changes their data with updateElement. Use before the first chart or table in a lilideck deck, when the user gives numbers, a comparison by several attributes, or asks for a graph, diagram of data or table. Covers which chart fits the message, where the element goes on the slide, frames, theme colors, number formats, table grid arithmetic and the errors these elements return.
+name: lilydeck-charts-tables
+description: Adds charts and tables to a lilydeck deck with addElement in deck_apply, and changes their data with updateElement. Use before the first chart or table in a lilydeck deck, when the user gives numbers, a comparison by several attributes, or asks for a graph, diagram of data or table. Covers which chart fits the message, where the element goes on the slide, frames, theme colors, number formats, table grid arithmetic and the errors these elements return.
 ---
 
-# Charts and tables in lilideck
+# Charts and tables in lilydeck
 
 Charts and tables have no layout slot yet. You add them as elements, so three things the template
 does for slot text are yours: the slide to put them on, the frame, and the colors and fonts.
@@ -35,7 +35,7 @@ slide, so take every frame from `template_describe`.
    `textStyle.size` 14 in a whole-area frame and 12 in a half. If the user asked for other
    colors, the examples' blue is not theirs: take the series colors and the table header from
    their palette (the roles and the rule for text on a color are in
-   `lilideck-backgrounds-decor`).
+   `lilydeck-backgrounds-decor`).
 
 ## Which chart
 
@@ -48,7 +48,7 @@ slide, so take every frame from `template_describe`.
 | Parts of a whole over time                | `bar` with `"grouping": "stacked"`                                    |
 | Two measures in different units           | `bar` plus a series with `"kind": "line", "axis": "secondary"`        |
 | Items by several attributes, exact values | table                                                                 |
-| One to four numbers                       | no chart: the title and text, or cards (`lilideck-backgrounds-decor`) |
+| One to four numbers                       | no chart: the title and text, or cards (`lilydeck-backgrounds-decor`) |
 
 Rules that make a chart read correctly:
 

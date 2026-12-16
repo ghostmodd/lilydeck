@@ -38,7 +38,7 @@ async function sha256(value: string): Promise<string> {
  * projects, so both must produce this exact string. A deliberate change of the output
  * updates the constant.
  */
-const REFERENCE_HASH = "8d5ae37693112c9a26c773ca21c5fa3a0f56c4c8f352142f50c1e8459ff4adb9";
+const REFERENCE_HASH = "3cf36f9755ee11355fbf826fceaff877cbf90870f74b5af8f2d14cf563fef9b7";
 
 describe("07: renderSlide", () => {
   it("07 criterion: renderSlide returns the same string in Node and in the browser", async () => {
@@ -58,17 +58,17 @@ describe("07: renderSlide", () => {
   it("07 structure: root box in points with the background color", () => {
     const html = renderSlide(shapes(), "s1");
     expect(html).toMatch(
-      /^<div class="lilideck-slide" data-lilideck-slide="s1" style="position:relative;width:960pt;height:540pt;overflow:hidden;background-color:#FFFFFF">/,
+      /^<div class="lilydeck-slide" data-lilydeck-slide="s1" style="position:relative;width:960pt;height:540pt;overflow:hidden;background-color:#FFFFFF">/,
     );
     expect(html.endsWith("</div>")).toBe(true);
   });
 
   it("07 structure: elements in array order, absolutely positioned, no z-index", () => {
     const html = renderSlide(shapes(), "s1");
-    const ids = [...html.matchAll(/data-lilideck-element="(e\d+)"/g)].map((m) => m[1]);
+    const ids = [...html.matchAll(/data-lilydeck-element="(e\d+)"/g)].map((m) => m[1]);
     expect(ids).toEqual(["e1", "e2", "e3", "e4"]);
     expect(html).toContain(
-      '<div data-lilideck-element="e1" style="position:absolute;left:48pt;top:40pt;width:864pt;height:64pt">',
+      '<div data-lilydeck-element="e1" style="position:absolute;left:48pt;top:40pt;width:864pt;height:64pt">',
     );
     expect(html).not.toMatch(/z-index/);
     expect(html).not.toMatch(/<style|<script/i);
@@ -83,7 +83,7 @@ describe("07: renderSlide", () => {
   it("07 structure: the background picture is the first child of the root", () => {
     const html = renderSlide(images(), "s1", { assetUrl: blobUrl });
     expect(html).toMatch(
-      /^<div class="lilideck-slide"[^>]*><img src="blob:https:\/\/host\.example\/3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block;image-orientation:none">/,
+      /^<div class="lilydeck-slide"[^>]*><img src="blob:https:\/\/host\.example\/3f2a9c0d5e6b7a8f1c2d3e4f5a6b7c8d" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block;image-orientation:none">/,
     );
   });
 
@@ -92,7 +92,7 @@ describe("07: renderSlide", () => {
     expect(html).toContain(
       '<a href="https://example.com/report" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">',
     );
-    expect(html).toContain('<span data-lilideck-link-slide="s2" style="cursor:pointer">');
+    expect(html).toContain('<span data-lilydeck-link-slide="s2" style="cursor:pointer">');
   });
 
   it("07 links: the scheme is re-checked; a forbidden one leaves plain text", () => {
@@ -118,7 +118,7 @@ describe("07: renderSlide", () => {
     ];
     const html = renderSlide(deck, "s1");
     expect(html).not.toContain("<a ");
-    expect(html).not.toContain("data-lilideck-link-slide");
+    expect(html).not.toContain("data-lilydeck-link-slide");
     expect(checkRenderedHtml(html).problems).toEqual([]);
   });
 
@@ -145,7 +145,7 @@ describe("07: renderSlide", () => {
     for (const url of refused) {
       const html = renderSlide(images(), "s1", { assetUrl: () => url });
       expect(html).not.toContain("src=");
-      expect(html).toContain('data-lilideck-placeholder="image"');
+      expect(html).toContain('data-lilydeck-placeholder="image"');
     }
   });
 
@@ -155,8 +155,8 @@ describe("07: renderSlide", () => {
     expect(report.problems).toEqual([]);
     expect(report.sources).toEqual([]);
     expect(report.tags.get("img")).toBeUndefined();
-    expect(html.match(/data-lilideck-placeholder="image"/g)).toHaveLength(3);
-    expect(html).toContain('data-lilideck-placeholder="background"');
+    expect(html.match(/data-lilydeck-placeholder="image"/g)).toHaveLength(3);
+    expect(html).toContain('data-lilydeck-placeholder="background"');
     expect(html).toContain("Team at the conference");
   });
 

@@ -1,7 +1,7 @@
 /**
  * Command line (14-mcp.md, "Командная строка"):
  *
- *   lilideck-mcp [--transport stdio|http] [--workspace <dir>] [--data <dir>]
+ *   lilydeck-mcp [--transport stdio|http] [--workspace <dir>] [--data <dir>]
  *                [--host <addr>] [--port <n>] [--allowed-host <name>]... [--allow-anonymous]
  *
  * Resolves with the exit code once the server has stopped; it never calls `process.exit`.
@@ -24,9 +24,9 @@
  */
 import { realpath, stat } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { createLilideckMcp } from "../create_mcp.ts";
+import { createLilydeckMcp } from "../create_mcp.ts";
 import { PACKAGE_VERSION } from "../options.ts";
-import type { LilideckMcpOptions, Logger } from "../types.ts";
+import type { LilydeckMcpOptions, Logger } from "../types.ts";
 import { createFileDeckStore } from "./file_deck_store.ts";
 import { createFileWorkspace, isInside } from "./file_workspace.ts";
 import { LOOPBACK, serveHttp } from "./serve_http.ts";
@@ -42,7 +42,7 @@ export interface CliIo {
   signal?: AbortSignal;
 }
 
-const USAGE = `Usage: lilideck-mcp [options]
+const USAGE = `Usage: lilydeck-mcp [options]
 
 Options:
   --transport <stdio|http>  Transport (default: stdio).
@@ -68,10 +68,10 @@ export async function runCli(
     return await run(argv, io, stdout, stderr);
   } catch (error) {
     if (error instanceof UsageError || error instanceof TypeError) {
-      stderr(`lilideck-mcp: ${error.message}\nTry 'lilideck-mcp --help'.\n`);
+      stderr(`lilydeck-mcp: ${error.message}\nTry 'lilydeck-mcp --help'.\n`);
       return 2;
     }
-    stderr(`lilideck-mcp: ${error instanceof Error ? error.message : String(error)}\n`);
+    stderr(`lilydeck-mcp: ${error instanceof Error ? error.message : String(error)}\n`);
     return 1;
   }
 }
@@ -131,7 +131,7 @@ async function run(
   } else if (values["allow-anonymous"] !== true) {
     throw new UsageError(
       "--transport http requires --allow-anonymous: the command line cannot configure " +
-        "authentication. Use createLilideckMcp and serveHttp in code for a server with auth.",
+        "authentication. Use createLilydeckMcp and serveHttp in code for a server with auth.",
     );
   }
   let port: number | undefined;
@@ -167,18 +167,18 @@ async function run(
     warn: (message, data) => stderr(logLine("warn", message, data)),
     error: (message, data) => stderr(logLine("error", message, data)),
   };
-  const options: LilideckMcpOptions = {
+  const options: LilydeckMcpOptions = {
     logger,
     ...(values.workspace === undefined ? {} : { workspace: createFileWorkspace(values.workspace) }),
     ...(values.data === undefined ? {} : { store: createFileDeckStore(values.data) }),
   };
   if (values.workspace === undefined) {
     stderr(
-      "lilideck-mcp: no --workspace given: file references are unavailable; " +
+      "lilydeck-mcp: no --workspace given: file references are unavailable; " +
         "use base64 arguments and inline exports.\n",
     );
   }
-  const mcp = createLilideckMcp(options);
+  const mcp = createLilydeckMcp(options);
 
   if (transport === "stdio") {
     const handle = serveStdio(mcp);
@@ -192,10 +192,10 @@ async function run(
     ...(port === undefined ? {} : { port }),
     ...(allowedHosts === undefined ? {} : { allowedHosts }),
   });
-  stderr(`lilideck-mcp: listening on ${server.url}\n`);
+  stderr(`lilydeck-mcp: listening on ${server.url}\n`);
   if (values.host !== undefined && !LOOPBACK.has(values.host)) {
     stderr(
-      `lilideck-mcp: warning: listening on '${values.host}' with --allow-anonymous: the server ` +
+      `lilydeck-mcp: warning: listening on '${values.host}' with --allow-anonymous: the server ` +
         "is reachable from the network without authentication.\n",
     );
   }
@@ -226,7 +226,7 @@ function logLine(level: string, message: string, data: Record<string, unknown> |
       tail = " [unserializable data]";
     }
   }
-  return `lilideck-mcp ${level}: ${message}${tail}\n`;
+  return `lilydeck-mcp ${level}: ${message}${tail}\n`;
 }
 
 /** Resolves on SIGINT, SIGTERM, an abort of `signal`, or the end of `stdin` when given. */

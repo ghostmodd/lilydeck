@@ -1,5 +1,5 @@
 /**
- * Public types of `lilideck-mcp` (14-mcp.md): options, callbacks, events, state and the
+ * Public types of `lilydeck-mcp` (14-mcp.md): options, callbacks, events, state and the
  * store and workspace contracts. The listings of the spec are normative; field comments
  * repeat what a host must know.
  *
@@ -10,9 +10,9 @@
  * at creation; assigning a method to the host object later has no effect.
  */
 import type { AuthInfo, Server } from "@modelcontextprotocol/server";
-import type { AssetGateOptions, AssetMeta, AssetRef, Deck } from "lilideck";
-import type { ImportLimits } from "lilideck/import";
-import type { Template, TextMeasurer } from "lilideck/semantic";
+import type { AssetGateOptions, AssetMeta, AssetRef, Deck } from "lilydeck";
+import type { ImportLimits } from "lilydeck/import";
+import type { Template, TextMeasurer } from "lilydeck/semantic";
 import type { ToolFailure } from "./errors.ts";
 import type { ToolName } from "./tools/names.ts";
 
@@ -288,8 +288,8 @@ export interface Logger {
   error(message: string, data?: Record<string, unknown>): void;
 }
 
-export interface LilideckMcpOptions {
-  /** Server name and version for the client. Default `"lilideck"` and the package version. */
+export interface LilydeckMcpOptions {
+  /** Server name and version for the client. Default `"lilydeck"` and the package version. */
   name?: string;
   version?: string;
   /** Default: a store in memory. */
@@ -323,7 +323,7 @@ export interface LilideckMcpOptions {
 }
 
 /** A frozen instance; the HTTP layer knows its settings by the object itself. */
-export interface LilideckMcp {
+export interface LilydeckMcp {
   /** A new protocol server bound to this instance. It connects to exactly one transport. */
   createServer(connection?: { transport?: string }): Server;
 }

@@ -15,16 +15,16 @@ import { createHash } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  createLilideckMcp,
+  createLilydeckMcp,
   createMemoryDeckStore,
   type Authenticate,
   type DeckStore,
   type DeckSummary,
-  type LilideckMcp,
+  type LilydeckMcp,
   type StoreContext,
   type Workspace,
-} from "lilideck-mcp";
-import { createFileWorkspace } from "lilideck-mcp/node";
+} from "lilydeck-mcp";
+import { createFileWorkspace } from "lilydeck-mcp/node";
 
 /** Decks of other principals do not exist for this store. */
 export function scopeByPrincipal(inner: DeckStore): DeckStore {
@@ -81,8 +81,8 @@ export function perPrincipalWorkspace(base: string): Workspace {
 }
 
 /** The wiring: any `authenticate`, the two wrappers over an in-memory store and a directory. */
-export function createScopedMcp(authenticate: Authenticate, workspaceBase: string): LilideckMcp {
-  return createLilideckMcp({
+export function createScopedMcp(authenticate: Authenticate, workspaceBase: string): LilydeckMcp {
+  return createLilydeckMcp({
     store: scopeByPrincipal(createMemoryDeckStore()),
     workspace: perPrincipalWorkspace(workspaceBase),
     auth: { authenticate },

@@ -34,7 +34,7 @@ afterAll(() => rm(dist, { recursive: true, force: true }));
 
 let workspace: string;
 beforeEach(async () => {
-  workspace = await mkdtemp(join(tmpdir(), "lilideck-e2e-"));
+  workspace = await mkdtemp(join(tmpdir(), "lilydeck-e2e-"));
 });
 afterEach(() => rm(workspace, { recursive: true, force: true }));
 
@@ -47,7 +47,7 @@ interface ToolResult {
 describe.each(["legacy", "modern"] as const)("stdio e2e, %s era", (era) => {
   it("lists fourteen tools, creates a deck, exports it into the workspace and imports it back", async () => {
     const client = new Client(
-      { name: "lilideck-e2e", version: "1.0.0" },
+      { name: "lilydeck-e2e", version: "1.0.0" },
       era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
     );
     const transport = new StdioClientTransport({

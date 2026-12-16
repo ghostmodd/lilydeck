@@ -4,8 +4,8 @@
  * server template of that name; if the server has none, `apply` runs without a template
  * and semantic operations get `op/template-required` from the core.
  */
-import type { Deck } from "lilideck";
-import type { Template } from "lilideck/semantic";
+import type { Deck } from "lilydeck";
+import type { Template } from "lilydeck/semantic";
 import { ToolError } from "../../errors.ts";
 import type { DeckMeta } from "../../types.ts";
 import type { ToolSettings } from "../contract.ts";

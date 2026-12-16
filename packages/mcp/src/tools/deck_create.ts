@@ -9,8 +9,8 @@
  * hands out the id of the new deck, so its lock cannot be taken in advance (14-mcp.md,
  * "Хуки").
  */
-import { LIMITS, createDeck, type Deck } from "lilideck";
-import { apply, type Created, type Op, type Template } from "lilideck/semantic";
+import { LIMITS, createDeck, type Deck } from "lilydeck";
+import { apply, type Created, type Op, type Template } from "lilydeck/semantic";
 import { z } from "zod";
 import { defineTool, type ToolSettings } from "./contract.ts";
 import { operationFailed } from "./support/core_result.ts";

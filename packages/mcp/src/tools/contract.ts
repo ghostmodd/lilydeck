@@ -8,9 +8,9 @@
  * `mcp/internal`. Its value is checked against `output` before it is sent.
  */
 import type { ContentBlock } from "@modelcontextprotocol/server";
-import type { AssetGateOptions } from "lilideck";
-import type { ImportLimits } from "lilideck/import";
-import type { Template, TextMeasurer } from "lilideck/semantic";
+import type { AssetGateOptions } from "lilydeck";
+import type { ImportLimits } from "lilydeck/import";
+import type { Template, TextMeasurer } from "lilydeck/semantic";
 import type { z } from "zod";
 import type { CallStore } from "../stores/checked_store.ts";
 import type {
@@ -24,7 +24,7 @@ import type {
   DeckSummary,
   ExportEvent,
   Hooks,
-  LilideckMcpOptions,
+  LilydeckMcpOptions,
   Logger,
   McpLimits,
   Workspace,
@@ -49,7 +49,7 @@ export interface ToolSettings {
   readonly importLimits: Partial<ImportLimits> | undefined;
   readonly measurer: TextMeasurer | undefined;
   /** An exception or a wrong answer of it is the handler's `mcp/internal`. */
-  readonly assetUrl: LilideckMcpOptions["assetUrl"];
+  readonly assetUrl: LilydeckMcpOptions["assetUrl"];
   /**
    * The host's `auth` and `hooks` methods, each bound to the host's object: `this` inside is
    * that object, whoever calls them (`src/options.ts`).

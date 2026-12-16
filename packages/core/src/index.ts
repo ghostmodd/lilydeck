@@ -1,5 +1,5 @@
 /**
- * Entry point `lilideck` (13-repo.md): types and schemas, `validate`, `normalize`,
+ * Entry point `lilydeck` (13-repo.md): types and schemas, `validate`, `normalize`,
  * `createDeck`, `createMemoryAssetStore`, the asset gate `admitAsset` with
  * `compareAssetRef` for host stores (02-assets.md), `outline` and `texts` (04-semantic.md),
  * diagnostics.

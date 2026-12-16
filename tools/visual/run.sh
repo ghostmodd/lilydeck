@@ -16,7 +16,7 @@ abs_dir() { (cd "$1" && pwd); }
 sha() { if command -v sha256sum >/dev/null; then sha256sum; else shasum -a 256; fi; }
 
 # The tag changes whenever the Dockerfile or the in-container script changes.
-TAG="lilideck-visual:$(cat "$HERE/Dockerfile" "$HERE/container.sh" | sha | cut -c1-12)"
+TAG="lilydeck-visual:$(cat "$HERE/Dockerfile" "$HERE/container.sh" | sha | cut -c1-12)"
 
 build() {
   if ! docker image inspect "$TAG" >/dev/null 2>&1; then

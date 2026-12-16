@@ -1,6 +1,6 @@
 /**
  * Package skeleton (06-export.md, "Каркас пакета", "Статические части"): document
- * properties, presentation, theme, master, the single layout `lilideck` and the notes
+ * properties, presentation, theme, master, the single layout `lilydeck` and the notes
  * master. Built with the internal/xml writer; child order follows the ECMA-376 schemas.
  * Only the presentation (slide list, size) and the layout (number of body placeholders)
  * depend on the deck.
@@ -10,8 +10,8 @@ import { el, text, xmlDocument, type XmlContent, type XmlFragment } from "../int
 import type { Size } from "../schema/common.ts";
 import { NOTES_SIZE, NS, PRESENTATION_NAMESPACES } from "./ooxml.ts";
 
-const APPLICATION = "lilideck";
-const LAYOUT_NAME = "lilideck";
+const APPLICATION = "lilydeck";
+const LAYOUT_NAME = "lilydeck";
 const THEME_FONT = "Arial";
 
 /** Theme colors (06-export.md, "Статические части"); accents of the default template (03-template.md, "Тема"). */
@@ -301,7 +301,7 @@ export function slideMasterPart(layoutRid: string): XmlFragment {
   );
 }
 
-/** The single layout `lilideck`: a title placeholder and `bodies` body placeholders with idx 1…K. */
+/** The single layout `lilydeck`: a title placeholder and `bodies` body placeholders with idx 1…K. */
 export function slideLayoutPart(bodies: number): XmlFragment {
   return xmlDocument(
     el("p:sldLayout", { ...PRESENTATION_NAMESPACES, preserve: 1 }, [

@@ -171,7 +171,7 @@ describe("B3: host callbacks", () => {
       }),
     ).toThrow(boom);
     const html = renderSlide(deck, id, { assetUrl: () => 42 as unknown as string });
-    expect(html).toContain("data-lilideck-placeholder");
+    expect(html).toContain("data-lilydeck-placeholder");
   });
 
   it("B3: a processor that throws or returns no bytes is a failed conversion", async () => {

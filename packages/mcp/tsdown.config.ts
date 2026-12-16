@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 /**
  * One bundle and one declaration file per public entry point (13-repo.md), plus the
- * executable. Runtime dependencies (`lilideck`, `@modelcontextprotocol/server`, `zod`)
+ * executable. Runtime dependencies (`lilydeck`, `@modelcontextprotocol/server`, `zod`)
  * stay external; the core's JSON Schemas are inlined so that `schema_get` needs no file
  * access (14-mcp.md, `schema_get`). Node modules are only reachable from `src/node/`.
  */
@@ -25,9 +25,9 @@ export default defineConfig({
       /^node:/,
       /^@modelcontextprotocol\/server(\/|$)/,
       "zod",
-      /^lilideck\/(?!schema\/)/,
-      "lilideck",
+      /^lilydeck\/(?!schema\/)/,
+      "lilydeck",
     ],
-    alwaysBundle: [/^lilideck\/schema\/.+\.json$/],
+    alwaysBundle: [/^lilydeck\/schema\/.+\.json$/],
   },
 });

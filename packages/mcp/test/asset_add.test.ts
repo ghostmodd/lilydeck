@@ -4,10 +4,10 @@
  * `mcp/operation-failed` with `asset/*` diagnostics, the byte-source rules of
  * "Рабочая область" and "Лимиты", and the asset is usable by a following change.
  */
-import { admitAsset } from "lilideck";
+import { admitAsset } from "lilydeck";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { DeckChangeEvent, LilideckMcpOptions } from "../src/types.ts";
+import type { DeckChangeEvent, LilydeckMcpOptions } from "../src/types.ts";
 import { GPS_LATITUDE_BYTES, geotaggedJpeg, indexOfBytes } from "./support/binary_files.ts";
 import { makePng, tinyPng, toBase64 } from "./support/fixtures.ts";
 import { connect, expectError, expectOk, type Session } from "./support/harness.ts";
@@ -20,7 +20,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   session = await connect(options);
   return session;
 }

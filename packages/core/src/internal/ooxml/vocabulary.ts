@@ -1,6 +1,6 @@
 /**
  * OOXML vocabulary shared by import and export (ECMA-376, transitional): namespaces,
- * relationship types, content types, hyperlink markers and the `lilideck:` object name.
+ * relationship types, content types, hyperlink markers and the `lilydeck:` object name.
  * The only place these strings live in core; both entry points use them from here.
  */
 
@@ -105,9 +105,9 @@ export const HYPERLINK_COLOR_EXTENSION = "{A12FA001-AC4F-418D-AE19-62706E023703}
 
 /**
  * Prefix of `cSld/@name` of a slide and `p:cNvPr/@name` of an object: export writes
- * `lilideck:<id>` and import restores the id from it (01-canonical.md, "Идентификаторы").
+ * `lilydeck:<id>` and import restores the id from it (01-canonical.md, "Идентификаторы").
  */
-export const OBJECT_NAME_PREFIX = "lilideck:";
+export const OBJECT_NAME_PREFIX = "lilydeck:";
 
-/** `lilideck:<id>`. */
+/** `lilydeck:<id>`. */
 export const objectName = (id: string): string => `${OBJECT_NAME_PREFIX}${id}`;

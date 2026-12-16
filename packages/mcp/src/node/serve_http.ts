@@ -20,7 +20,7 @@ import { settingsOf } from "../create_mcp.ts";
 import { createHttpHandler, type HttpHandler, type HttpOptions } from "../http/index.ts";
 import { settingsOfHandler } from "../http/handler_settings.ts";
 import { newErrorId, reportError } from "../pipeline/report.ts";
-import type { LilideckMcp } from "../types.ts";
+import type { LilydeckMcp } from "../types.ts";
 
 export type ServeHttpOptions = Omit<HttpOptions, "allowedHosts"> & {
   allowedHosts?: readonly string[];
@@ -246,7 +246,7 @@ export function createNodeListener(
 }
 
 export async function serveHttp(
-  mcp: LilideckMcp,
+  mcp: LilydeckMcp,
   options?: ServeHttpOptions,
 ): Promise<{ url: string; close(): Promise<void> }> {
   const { host, port, handlerOptions } = checkServeOptions(options);

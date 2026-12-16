@@ -59,7 +59,7 @@ function placeholder(image: Loose, context: RenderContext): Html {
   return context.element(
     "div",
     {
-      "data-lilideck-placeholder": "image",
+      "data-lilydeck-placeholder": "image",
       style: {
         position: "absolute",
         left: "0",

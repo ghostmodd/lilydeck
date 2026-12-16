@@ -8,9 +8,9 @@
 
 ```
 packages/
-  core/                       — пакет npm `lilideck`
+  core/                       — пакет npm `lilydeck`
     src/
-      index.ts                — точка входа `lilideck`
+      index.ts                — точка входа `lilydeck`
       schema/                 — схемы Zod общих типов: колода, слайд, текст, цвет
       features/
         index.ts              — реестр схем, проекций outline и мест с текстом
@@ -25,27 +25,27 @@ packages/
         units.ts              — пересчёт единиц
         crc32.ts  macrotask.ts
       validate.ts  normalize.ts  outline.ts  texts.ts  create_deck.ts
-      import/                 — точка входа `lilideck/import`
-      export/                 — точка входа `lilideck/export`
-      render/                 — точка входа `lilideck/render`
-      semantic/               — точка входа `lilideck/semantic`
+      import/                 — точка входа `lilydeck/import`
+      export/                 — точка входа `lilydeck/export`
+      render/                 — точка входа `lilydeck/render`
+      semantic/               — точка входа `lilydeck/semantic`
     schema/                   — сгенерированные JSON Schema
-  mcp/                        — пакет npm `lilideck-mcp`, см. [14-mcp.md](14-mcp.md)
+  mcp/                        — пакет npm `lilydeck-mcp`, см. [14-mcp.md](14-mcp.md)
     src/
-      index.ts                — точка входа `lilideck-mcp`
-      create_mcp.ts           — `createLilideckMcp`: параметры, общее состояние, сервер протокола
+      index.ts                — точка входа `lilydeck-mcp`
+      create_mcp.ts           — `createLilydeckMcp`: параметры, общее состояние, сервер протокола
       errors.ts  limits.ts  options.ts  types.ts  instructions.ts
       pipeline/               — конвейер вызова: аутентификация, авторизация, хуки, исход
       tools/                  — по файлу на инструмент и реестр
       stores/                 — хранилище колод в памяти, обёртка с проверкой ответов, блокировки, политика владельца
-      http/                   — точка входа `lilideck-mcp/http`
-      node/                   — точка входа `lilideck-mcp/node`: диск, stdio, сервер HTTP, командная строка
+      http/                   — точка входа `lilydeck-mcp/http`
+      node/                   — точка входа `lilydeck-mcp/node`: диск, stdio, сервер HTTP, командная строка
 apps/
   preview/                    — приложение предпросмотра, не публикуется
 tools/
   visual/                     — обвязка LibreOffice в Docker, не публикуется
   skill_trials/               — пробные прогоны агента со скиллами: вызов инструмента собранного сервера и лист слайдов колоды
-skills/                       — скиллы для агента, который работает с `lilideck-mcp`, см. [14-mcp.md](14-mcp.md#скиллы-для-агента)
+skills/                       — скиллы для агента, который работает с `lilydeck-mcp`, см. [14-mcp.md](14-mcp.md#скиллы-для-агента)
 docs/
   spec/                       — эта спецификация
 ```
@@ -54,22 +54,22 @@ docs/
 
 ## Точки входа
 
-Один пакет `lilideck`; лишний код отсекается точками входа. Связь версии пакета с версией формата задана в [09-extensibility.md](09-extensibility.md#развитие-формата): до 1.0 они совпадают, после 1.0 независимы.
+Один пакет `lilydeck`; лишний код отсекается точками входа. Связь версии пакета с версией формата задана в [09-extensibility.md](09-extensibility.md#развитие-формата): до 1.0 они совпадают, после 1.0 независимы.
 
 | Точка входа | Что экспортирует | Зависимости времени выполнения |
 |---|---|---|
-| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `texts`, `createMemoryAssetStore`, ворота `admitAsset` и сверка `compareAssetRef` для хранилищ хоста, типы диагностик | `zod` |
-| `lilideck/import` | `importPptx` | `zod`, `fflate`, `sax` |
-| `lilideck/export` | `exportPptx` | `zod`, `fflate` |
-| `lilideck/render` | `renderSlide` | `zod` |
-| `lilideck/semantic` | `apply`, `validateTemplate`, `defaultTemplate`, типы операций и шаблона, `TextMeasurer` | `zod` |
-| `lilideck/schema/*.json` | JSON Schema: `deck-1.0.json`, `ops-1.0.json`, `template-1.0.json` | нет |
+| `lilydeck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `texts`, `createMemoryAssetStore`, ворота `admitAsset` и сверка `compareAssetRef` для хранилищ хоста, типы диагностик | `zod` |
+| `lilydeck/import` | `importPptx` | `zod`, `fflate`, `sax` |
+| `lilydeck/export` | `exportPptx` | `zod`, `fflate` |
+| `lilydeck/render` | `renderSlide` | `zod` |
+| `lilydeck/semantic` | `apply`, `validateTemplate`, `defaultTemplate`, типы операций и шаблона, `TextMeasurer` | `zod` |
+| `lilydeck/schema/*.json` | JSON Schema: `deck-1.0.json`, `ops-1.0.json`, `template-1.0.json` | нет |
 
 Каждая точка входа экспортирует и типы своих параметров и результатов: `ImportOptions`, `ImportLimits`, `ExportOptions`, `RenderOptions`, `AssetGateOptions` и так далее.
 
 Пакет — только ESM. В `package.json`: `"type": "module"`, `"sideEffects": false`, карта `exports` с типами для каждой точки входа, `"engines": { "node": ">=22" }`.
 
-MCP-сервер — второй пакет, `lilideck-mcp`, с точками входа `lilideck-mcp`, `lilideck-mcp/http`, `lilideck-mcp/node` и исполняемым файлом. Их состав задан в [14-mcp.md](14-mcp.md#пакет-и-точки-входа). Пакет устроен так же: только ESM, отдельный файл и файл типов на точку входа. Версия у него своя; от ядра он зависит точной версией, потому что до 1.0 формат между выпусками ядра несовместим.
+MCP-сервер — второй пакет, `lilydeck-mcp`, с точками входа `lilydeck-mcp`, `lilydeck-mcp/http`, `lilydeck-mcp/node` и исполняемым файлом. Их состав задан в [14-mcp.md](14-mcp.md#пакет-и-точки-входа). Пакет устроен так же: только ESM, отдельный файл и файл типов на точку входа. Версия у него своя; от ядра он зависит точной версией, потому что до 1.0 формат между выпусками ядра несовместим.
 
 ## Правила зависимостей
 
@@ -84,7 +84,7 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 - `import/`, `export/`, `render/` и `semantic/` не импортируют друг друга.
 - Части одной фичи не импортируют друг друга, кроме `schema.ts`.
 - Части фич берут общий код своей точки входа только через её `contract.ts`: `features/*/export.ts` — из `export/` только `contract.ts` (он реэкспортирует писатель DrawingML), `features/*/render.ts` — из `render/` только `contract.ts` и `read.ts`.
-- `apps/*` импортируют только публичные точки входа пакета `lilideck`; правило проверяется и в `.ts`, и в `.svelte` (парсер `svelte-eslint-parser`).
+- `apps/*` импортируют только публичные точки входа пакета `lilydeck`; правило проверяется и в `.ts`, и в `.svelte` (парсер `svelte-eslint-parser`).
 - `fflate` импортируется только из `internal/zip`, `sax` — только из `internal/xml`. Так библиотеку можно заменить, не трогая остальной код.
 - Из `fflate` используются только потоки deflate и inflate. Функции `unzip`, `unzipSync`, `zip`, `zipSync` запрещены, см. [08-security.md](08-security.md#цепочка-поставки).
 - Правила проверяет линтер; нарушение проваливает CI.
@@ -93,7 +93,7 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 
 | Модуль | Может импортировать |
 |---|---|
-| `src/**`, кроме `http/` и `node/` | публичные точки входа `lilideck`, корень `@modelcontextprotocol/server`, `zod`, модули пакета вне `http/` и `node/` |
+| `src/**`, кроме `http/` и `node/` | публичные точки входа `lilydeck`, корень `@modelcontextprotocol/server`, `zod`, модули пакета вне `http/` и `node/` |
 | `src/http/` | то же |
 | `src/node/` | то же, `src/http/`, `@modelcontextprotocol/server/stdio`, модули Node |
 
@@ -106,7 +106,7 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 - В `packages/core/src` запрещены импорты модулей Node (`node:*`, `fs`, `path`, `buffer`, `stream` и другие) и глобальные объекты `Buffer` и `process`. Проверяет линтер.
 - Двоичные данные — только `Uint8Array`. Хеш — через Web Crypto. Текст — через `TextEncoder` и `TextDecoder`.
 - Поддерживаются Node 22 и новее, две последние версии Chrome, Firefox и Safari, Web Workers.
-- `sax` распространяется как модуль CommonJS с необязательной зависимостью от потоков Node. Сборка ДОЛЖНА включать его в пакет так, чтобы точка входа `lilideck/import` работала в браузере без полифилов; это проверяется тестом в браузере на собранном пакете.
+- `sax` распространяется как модуль CommonJS с необязательной зависимостью от потоков Node. Сборка ДОЛЖНА включать его в пакет так, чтобы точка входа `lilydeck/import` работала в браузере без полифилов; это проверяется тестом в браузере на собранном пакете.
 
 ## Зависимости
 
@@ -118,11 +118,11 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 
 Версии зависимостей времени выполнения записываются в `package.json` без диапазонов. Новая зависимость времени выполнения добавляется только решением, записанным в [decisions.md](decisions.md).
 
-Зависимости времени выполнения пакета `lilideck-mcp`:
+Зависимости времени выполнения пакета `lilydeck-mcp`:
 
 | Пакет | Назначение | Версия |
 |---|---|---|
-| `lilideck` | ядро | точная |
+| `lilydeck` | ядро | точная |
 | `@modelcontextprotocol/server` | протокол: сервер, транспорты, помощники OAuth | точная, 2.4.0 (решение M2) |
 | `zod` | схемы аргументов и результатов инструментов | та же точная версия, что у ядра |
 
@@ -169,6 +169,6 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 
 - `pnpm install && pnpm build && pnpm test` проходит на чистой копии репозитория.
 - Собранный пакет импортируется в Node 22 и в браузере через каждую точку входа.
-- Сборка, использующая только `lilideck`, не содержит кода `fflate` и `sax`.
+- Сборка, использующая только `lilydeck`, не содержит кода `fflate` и `sax`.
 - Линтер отклоняет импорт модуля Node в ядре и импорт между точками входа.
 - Повторная генерация JSON Schema не меняет файлов в репозитории.

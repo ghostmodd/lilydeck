@@ -5,7 +5,7 @@
  * its canonical form differs from the previous one; the serializations are compared, the
  * normal form makes them unambiguous.
  */
-import type { Deck, Outline } from "lilideck";
+import type { Deck, Outline } from "lilydeck";
 
 /** Slides added or changed by `after` (in its order) and slides it removed (in `before` order). */
 export function changedSlides(before: Deck, after: Deck): { changed: string[]; removed: string[] } {

@@ -1,7 +1,7 @@
 // First: Zod must be jitless before the core builds its schemas (08-security.md).
 import "../zod_jitless.ts";
-import { normalize, validate, type AssetStore, type Deck, type Diagnostic } from "lilideck";
-import { importPptx } from "lilideck/import";
+import { normalize, validate, type AssetStore, type Deck, type Diagnostic } from "lilydeck";
+import { importPptx } from "lilydeck/import";
 import { detectFileKind } from "../file_kind.ts";
 import { PREVIEW_LIMITS } from "./limits.ts";
 import {

@@ -56,7 +56,7 @@ export interface CallRequest {
   http?: { authInfo?: AuthInfo; req?: { headers: Headers } } | undefined;
 }
 
-/** Shared state of one `LilideckMcp` instance. */
+/** Shared state of one `LilydeckMcp` instance. */
 export interface PipelineState {
   settings: ToolSettings;
   locks: Locks;

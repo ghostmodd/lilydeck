@@ -2,8 +2,8 @@
  * D6 / 13-repo.md, "Сборка": what the built entry points contain. The package is built into a
  * temporary directory with the repository's tsdown config, and each entry is followed through
  * its relative chunk imports:
- * - `lilideck` (root) pulls in no fflate and no sax code, directly or through chunks;
- * - `lilideck/render` pulls in nothing of the import/export side: no OOXML vocabulary, no
+ * - `lilydeck` (root) pulls in no fflate and no sax code, directly or through chunks;
+ * - `lilydeck/render` pulls in nothing of the import/export side: no OOXML vocabulary, no
  *   package reader or writer, no parsing libraries.
  */
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -17,7 +17,7 @@ const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 let dist: string;
 
 beforeAll(async () => {
-  dist = mkdtempSync(join(tmpdir(), "lilideck-dist-"));
+  dist = mkdtempSync(join(tmpdir(), "lilydeck-dist-"));
   await build({
     config: join(packageRoot, "tsdown.config.ts"),
     cwd: packageRoot,

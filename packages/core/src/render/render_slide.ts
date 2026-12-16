@@ -65,8 +65,8 @@ export function renderSlide(deck: Deck, slideId: string, options?: RenderOptions
   return element(
     "div",
     {
-      class: "lilideck-slide",
-      "data-lilideck-slide": slideId,
+      class: "lilydeck-slide",
+      "data-lilydeck-slide": slideId,
       style: {
         position: "relative",
         width: `${context.number(size.w)}pt`,
@@ -97,7 +97,7 @@ function backgroundImage(
 ): Html {
   if (url === undefined) {
     return context.element("div", {
-      "data-lilideck-placeholder": "background",
+      "data-lilydeck-placeholder": "background",
       style: { ...FULL_SLIDE, "background-color": IMAGE_PLACEHOLDER.fill },
     });
   }

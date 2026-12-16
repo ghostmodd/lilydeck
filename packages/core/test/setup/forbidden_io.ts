@@ -11,7 +11,7 @@ import { afterEach } from "vitest";
 /** Entry points that reach the network, where present in the runtime. */
 const NETWORK_GLOBALS = ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "importScripts"];
 
-const KEY = Symbol.for("lilideck.forbidden_io.violations");
+const KEY = Symbol.for("lilydeck.forbidden_io.violations");
 type Store = { [KEY]?: string[] };
 const store = globalThis as Store;
 const violations: string[] = (store[KEY] ??= []);
@@ -19,7 +19,7 @@ const violations: string[] = (store[KEY] ??= []);
 /** Records an attempt and throws; the throw is what a careless caller sees. */
 export function forbid(what: string): never {
   violations.push(what);
-  throw new Error(`lilideck tests: ${what} is forbidden (core touches no network or disk)`);
+  throw new Error(`lilydeck tests: ${what} is forbidden (core touches no network or disk)`);
 }
 
 /** Returns and clears the recorded attempts. For tests of the guard only. */

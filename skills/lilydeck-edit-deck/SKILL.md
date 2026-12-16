@@ -1,9 +1,9 @@
 ---
-name: lilideck-edit-deck
-description: Changes a lilideck deck that already exists - rewording, adding, moving and removing slides, switching a layout, updating chart or table data, re-exporting - and edits an imported pptx (deck_import). Use when the user asks to change, fix, shorten, reorder or extend a deck that is already on the lilideck server, refers to a slide by number, or hands over a pptx to edit. Covers reading the deck first, the smallest operation for each kind of change, ids, revisions and the limits of imported decks.
+name: lilydeck-edit-deck
+description: Changes a lilydeck deck that already exists - rewording, adding, moving and removing slides, switching a layout, updating chart or table data, re-exporting - and edits an imported pptx (deck_import). Use when the user asks to change, fix, shorten, reorder or extend a deck that is already on the lilydeck server, refers to a slide by number, or hands over a pptx to edit. Covers reading the deck first, the smallest operation for each kind of change, ids, revisions and the limits of imported decks.
 ---
 
-# Changing an existing lilideck deck
+# Changing an existing lilydeck deck
 
 A change is a small batch of operations against the deck on the server. Do not rebuild a deck or a
 slide to change a sentence: every operation that recreates a slide drops what was added to it by
@@ -38,7 +38,7 @@ hand.
 | A slide gone                                   | `removeSlide`                                                 |
 | The same slide in another layout               | `replaceSlide`                                                |
 | Speaker notes added, changed, removed          | `updateSlide` with `set.notes` (a string, or `null`)          |
-| A number in a chart, a cell in a table         | `updateElement` with a pointer key (`lilideck-charts-tables`) |
+| A number in a chart, a cell in a table         | `updateElement` with a pointer key (`lilydeck-charts-tables`) |
 | A word, a color or a font in a shape or a cell | `updateElement` with a pointer key in `set` (below)           |
 | A chart, table or shape gone                   | `removeElement`                                               |
 | Another picture                                | `asset_add`, then `setSlot` with the new `{"asset", "alt"}`   |
@@ -68,7 +68,7 @@ hand.
 - After a batch that removed slides or elements, take ids from its result or read the slide
   again: a freed id can be given to a new element later.
 - Read `diagnostics` of every write, as when building a deck: new text can overflow.
-- A deck can carry backgrounds and decoration (`lilideck-backgrounds-decor`): shapes without text
+- A deck can carry backgrounds and decoration (`lilydeck-backgrounds-decor`): shapes without text
   in `elements` of the outline, and `background` of each slide. A slide you add is bare. In the
   next batch give it what the deck's slides of the same kind have; if the deck has no slide of
   that kind yet, what its look gives that kind.

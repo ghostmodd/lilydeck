@@ -14,7 +14,7 @@ import { defineConfig, type Plugin } from "vitest/config";
  * Runtime calls are covered by test/setup/forbidden_io_node.ts.
  */
 const forbidNodeImportsInSrc: Plugin = {
-  name: "lilideck:no-node-imports-in-src",
+  name: "lilydeck:no-node-imports-in-src",
   enforce: "pre",
   resolveId(source, importer) {
     if (importer === undefined || !/[\\/]packages[\\/]core[\\/]src[\\/]/.test(importer))

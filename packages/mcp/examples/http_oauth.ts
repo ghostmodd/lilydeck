@@ -13,15 +13,15 @@
  * per call. The path of `resourceServerUrl` must equal the endpoint path (`/mcp`).
  */
 import {
-  createLilideckMcp,
+  createLilydeckMcp,
   ownerPolicy,
   type AccessRequest,
   type Action,
   type Authenticate,
   type Authorize,
-} from "lilideck-mcp";
-import { OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from "lilideck-mcp/http";
-import { serveHttp } from "lilideck-mcp/node";
+} from "lilydeck-mcp";
+import { OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from "lilydeck-mcp/http";
+import { serveHttp } from "lilydeck-mcp/node";
 
 export const RESOURCE = new URL("https://mcp.example.com/mcp");
 
@@ -90,7 +90,7 @@ export const authorize: Authorize = (request: AccessRequest) => {
 };
 
 async function main(): Promise<void> {
-  const mcp = createLilideckMcp({ auth: { authenticate, authorize } });
+  const mcp = createLilydeckMcp({ auth: { authenticate, authorize } });
   const server = await serveHttp(mcp, {
     // The proxy that terminates TLS forwards the public Host header.
     host: "127.0.0.1",
@@ -102,7 +102,7 @@ async function main(): Promise<void> {
       metadata: {
         resourceServerUrl: RESOURCE,
         scopesSupported: ["decks:read", "decks:write"],
-        resourceName: "lilideck",
+        resourceName: "lilydeck",
         oauthMetadata: {
           issuer: "https://auth.example.com",
           authorization_endpoint: "https://auth.example.com/authorize",

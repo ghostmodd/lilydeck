@@ -1,4 +1,4 @@
-import type { Deck, Diagnostic, Severity, Slide } from "lilideck";
+import type { Deck, Diagnostic, Severity, Slide } from "lilydeck";
 import type { ActionReport, Target } from "./types.ts";
 
 export const SEVERITY_ORDER: readonly Severity[] = ["error", "warning", "info"];

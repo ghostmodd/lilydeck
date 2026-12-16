@@ -28,7 +28,7 @@ const { runCli } = await import("../../src/node/cli.ts");
 
 let base: string;
 beforeEach(async () => {
-  base = await mkdtemp(join(tmpdir(), "lilideck-cli-"));
+  base = await mkdtemp(join(tmpdir(), "lilydeck-cli-"));
   served.calls.length = 0;
   served.closed = 0;
   served.failWith = undefined;

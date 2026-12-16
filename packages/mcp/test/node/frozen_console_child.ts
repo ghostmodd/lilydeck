@@ -8,12 +8,12 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import { createLilideckMcp } from "../../src/create_mcp.ts";
+import { createLilydeckMcp } from "../../src/create_mcp.ts";
 import { createHttpHandler } from "../../src/http/index.ts";
 import { createNodeListener } from "../../src/node/serve_http.ts";
 
 const errors: string[] = [];
-const mcp = createLilideckMcp({
+const mcp = createLilydeckMcp({
   hooks: { onError: (event) => void errors.push(String(event.error)) },
 });
 const handler = createHttpHandler(mcp, {

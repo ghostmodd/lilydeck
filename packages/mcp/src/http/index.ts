@@ -1,5 +1,5 @@
 /**
- * Entry point `lilideck-mcp/http` (14-mcp.md, "HTTP"): a Fetch API handler for any runtime
+ * Entry point `lilydeck-mcp/http` (14-mcp.md, "HTTP"): a Fetch API handler for any runtime
  * with `Request` and `Response`. Stateless: a new protocol server per `POST`, one JSON
  * document per answer, `transport` is `"http"`.
  *
@@ -35,7 +35,7 @@ import { z } from "zod";
 import { settingsOf } from "../create_mcp.ts";
 import { newErrorId, reportError } from "../pipeline/report.ts";
 import type { ToolSettings } from "../tools/contract.ts";
-import type { LilideckMcp } from "../types.ts";
+import type { LilydeckMcp } from "../types.ts";
 import { readBody } from "./body.ts";
 import { rememberHandlerSettings } from "./handler_settings.ts";
 import { parseHttpOptions, type CheckedHttpOptions, type CheckedOAuth } from "./options.ts";
@@ -138,10 +138,10 @@ function metadataDocument(request: Request, document: unknown): Response {
  * Throws `TypeError` without `authenticate` unless `allowAnonymous`, for `oauth` without
  * `authenticate`, and for invalid options.
  */
-export function createHttpHandler(mcp: LilideckMcp, options: HttpOptions): HttpHandler {
+export function createHttpHandler(mcp: LilydeckMcp, options: HttpOptions): HttpHandler {
   const found = settingsOf(mcp);
   if (found === undefined) {
-    throw new TypeError("createHttpHandler: mcp must be an instance from createLilideckMcp.");
+    throw new TypeError("createHttpHandler: mcp must be an instance from createLilydeckMcp.");
   }
   const settings: ToolSettings = found;
   const checked: CheckedHttpOptions = parseHttpOptions(
@@ -152,7 +152,7 @@ export function createHttpHandler(mcp: LilideckMcp, options: HttpOptions): HttpH
 
   /** Refusals of the protocol layer (bad envelope, wrong version): the client's mistake. */
   const protocolRefusal = (error: Error): void => {
-    settings.logger.debug("lilideck-mcp: HTTP request refused by the protocol layer", {
+    settings.logger.debug("lilydeck-mcp: HTTP request refused by the protocol layer", {
       message: error.message,
     });
   };

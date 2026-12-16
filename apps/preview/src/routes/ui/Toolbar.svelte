@@ -8,7 +8,7 @@
 </script>
 
 <header class="toolbar">
-  <strong class="brand">lilideck preview</strong>
+  <strong class="brand">lilydeck preview</strong>
   <span class="name" title="Current deck">{workspace.fileName}</span>
   <div class="group">
     <FilePicker

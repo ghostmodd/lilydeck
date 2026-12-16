@@ -71,10 +71,10 @@ afterEach(async () => {
 describe("skills/", () => {
   it("has the four skills of the spec", () => {
     expect(names).toEqual([
-      "lilideck-backgrounds-decor",
-      "lilideck-charts-tables",
-      "lilideck-create-deck",
-      "lilideck-edit-deck",
+      "lilydeck-backgrounds-decor",
+      "lilydeck-charts-tables",
+      "lilydeck-create-deck",
+      "lilydeck-edit-deck",
     ]);
   });
 
@@ -91,7 +91,7 @@ describe("skills/", () => {
     });
 
     it("refers only to skills and tools that exist", () => {
-      for (const [, skill] of markdown.matchAll(/`(lilideck-[a-z-]+)`/g)) {
+      for (const [, skill] of markdown.matchAll(/`(lilydeck-[a-z-]+)`/g)) {
         expect(names).toContain(skill);
       }
       for (const block of blocks(markdown)) {

@@ -8,7 +8,7 @@
  * between them and the flags `iu` (decision MI40): case and the kind of whitespace do not
  * matter, and the position of a match is a position in the original text.
  */
-import { texts } from "lilideck";
+import { texts } from "lilydeck";
 import { z } from "zod";
 import { deckNotFound } from "../errors.ts";
 import { defineTool } from "./contract.ts";

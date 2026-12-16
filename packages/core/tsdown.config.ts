@@ -3,7 +3,7 @@ import { defineConfig } from "tsdown";
 /**
  * One bundle and one declaration file per public entry point (13-repo.md).
  * Runtime dependencies stay external except `sax`, which is bundled so that
- * `lilideck/import` works in browsers without Node polyfills.
+ * `lilydeck/import` works in browsers without Node polyfills.
  */
 export default defineConfig({
   entry: {

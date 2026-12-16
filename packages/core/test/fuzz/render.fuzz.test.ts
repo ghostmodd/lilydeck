@@ -74,7 +74,7 @@ it(
           expect(report.problems).toEqual([]);
           expect(report.sources).toEqual([]);
           const pictures = slide.elements.filter((e) => e.type === "image").length;
-          expect(html.split('data-lilideck-placeholder="image"').length - 1).toBe(pictures);
+          expect(html.split('data-lilydeck-placeholder="image"').length - 1).toBe(pictures);
         }
       }),
       budget,

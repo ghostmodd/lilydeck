@@ -4,9 +4,9 @@
  * from `mcp.createServer`. Only protocol messages are written to standard output.
  */
 import { serveStdio as serveSdkStdio } from "@modelcontextprotocol/server/stdio";
-import type { LilideckMcp } from "../types.ts";
+import type { LilydeckMcp } from "../types.ts";
 
-export function serveStdio(mcp: LilideckMcp): { close(): Promise<void> } {
+export function serveStdio(mcp: LilydeckMcp): { close(): Promise<void> } {
   const handle = serveSdkStdio(() => mcp.createServer({ transport: "stdio" }));
   return { close: () => handle.close() };
 }

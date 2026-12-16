@@ -10,7 +10,7 @@ PLATFORM=linux/amd64 # fixed on purpose: identical rendering on every host
 SHOTS="$REPO/packages/core/test/browser/__screenshots__/render_visual.test.ts"
 
 sha() { if command -v sha256sum >/dev/null; then sha256sum; else shasum -a 256; fi; }
-TAG="lilideck-browser:$(cat "$HERE/Dockerfile" "$HERE/container.sh" | sha | cut -c1-12)"
+TAG="lilydeck-browser:$(cat "$HERE/Dockerfile" "$HERE/container.sh" | sha | cut -c1-12)"
 
 if ! docker image inspect "$TAG" >/dev/null 2>&1; then
   echo "building $TAG (first run takes several minutes)..." >&2

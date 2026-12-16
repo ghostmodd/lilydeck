@@ -14,7 +14,7 @@ tar -C /repo \
 cd "$work"
 
 pnpm config set store-dir /pnpm-store >/dev/null
-pnpm install --frozen-lockfile --filter 'lilideck...' >&2
+pnpm install --frozen-lockfile --filter 'lilydeck...' >&2
 cd packages/core
 
 case "$mode" in

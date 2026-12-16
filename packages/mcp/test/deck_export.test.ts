@@ -4,12 +4,12 @@
  * revision, `assetGate.limits` threaded to the export, the name rules, `overwrite`,
  * `maxInlineBytes`, the `onExport` event and `ownerPolicy`.
  */
-import { createMemoryAssetStore } from "lilideck";
-import { exportPptx } from "lilideck/export";
-import { importPptx } from "lilideck/import";
+import { createMemoryAssetStore } from "lilydeck";
+import { exportPptx } from "lilydeck/export";
+import { importPptx } from "lilydeck/import";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
-import type { ExportEvent, LilideckMcpOptions } from "../src/types.ts";
+import type { ExportEvent, LilydeckMcpOptions } from "../src/types.ts";
 import { fromBase64 } from "./support/binary_files.ts";
 import { makePng, semanticExampleOps, toBase64 } from "./support/fixtures.ts";
 import {
@@ -28,7 +28,7 @@ afterEach(async () => {
   session = undefined;
 });
 
-async function open(options?: LilideckMcpOptions): Promise<Session> {
+async function open(options?: LilydeckMcpOptions): Promise<Session> {
   session = await connect(options);
   return session;
 }
@@ -71,7 +71,7 @@ describe("deck_export", () => {
       bytes: bytes.length,
       mimeType: PPTX,
       delivery: "inline",
-      uri: `lilideck://exports/${deckId}/Q3%20results.pptx`,
+      uri: `lilydeck://exports/${deckId}/Q3%20results.pptx`,
       diagnostics: [],
     });
     expect(resource).toEqual({ uri: value.uri, mimeType: PPTX, blob: resource.blob });
@@ -190,13 +190,13 @@ describe("deck_export", () => {
     const pptx = expectOk(await s.call("deck_export", { deckId, name: "report.pptx" }));
     expect(pptx).toMatchObject({
       name: "report.pptx",
-      uri: `lilideck://exports/${deckId}/report.pptx`,
+      uri: `lilydeck://exports/${deckId}/report.pptx`,
     });
     const cyrillic = expectOk(await s.call("deck_export", { deckId, name: "Отчёт.PPTX" }));
     expect(cyrillic).toMatchObject({
       name: "Отчёт.pptx",
       mimeType: PPTX,
-      uri: `lilideck://exports/${deckId}/${encodeURIComponent("Отчёт.pptx")}`,
+      uri: `lilydeck://exports/${deckId}/${encodeURIComponent("Отчёт.pptx")}`,
     });
 
     const untitled = await exampleDeck(s);

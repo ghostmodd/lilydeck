@@ -1,7 +1,19 @@
 {
-  "name": "lilideck",
+  "name": "lilydeck",
   "version": "0.1.0",
   "description": "Lightweight JSON model of presentations: pptx import/export, HTML render, deck operations.",
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "presentation",
+    "slides",
+    "deck",
+    "json",
+    "ooxml",
+    "ai",
+    "agent",
+    "llm"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

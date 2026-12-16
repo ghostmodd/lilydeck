@@ -10,7 +10,7 @@
 
 ## API
 
-Точка входа `lilideck/render`.
+Точка входа `lilydeck/render`.
 
 ```ts
 function renderSlide(deck: Deck, slide: SlideId, options?: RenderOptions): string;
@@ -30,7 +30,7 @@ interface RenderOptions {
 ## Структура вывода
 
 ```html
-<div class="lilideck-slide" data-lilideck-slide="s1"
+<div class="lilydeck-slide" data-lilydeck-slide="s1"
      style="position:relative;width:960pt;height:540pt;overflow:hidden;background-color:#FFFFFF">
   <!-- элементы в порядке массива elements -->
 </div>
@@ -38,7 +38,7 @@ interface RenderOptions {
 
 - Корень имеет размер слайда в пунктах CSS. Масштабирование — задача хоста: корень помещается в обёртку с `transform: scale(...)`.
 - Фон-картинка — первый потомок корня: `<img>`, растянутый на весь слайд.
-- Каждый элемент — блок с `position:absolute`, координатами и размерами в пунктах и атрибутом `data-lilideck-element` с идентификатором.
+- Каждый элемент — блок с `position:absolute`, координатами и размерами в пунктах и атрибутом `data-lilydeck-element` с идентификатором.
 - Поворот и отражение — `transform: rotate(<угол>deg) scale(<±1>, <±1>)` вокруг центра блока.
 - Все стили встроены в атрибут `style`. Внешних таблиц стилей и блоков `<style>` нет.
 - Порядок наложения задаётся порядком в разметке, `z-index` не используется.
@@ -48,7 +48,7 @@ interface RenderOptions {
 | Ссылка | Разметка |
 |---|---|
 | `{ url }` | `<a href="..." target="_blank" rel="noopener noreferrer">` |
-| `{ slide }` | `<span data-lilideck-link-slide="s3">`; переход реализует хост |
+| `{ slide }` | `<span data-lilydeck-link-slide="s3">`; переход реализует хост |
 
 Адрес попадает в `href` только после повторной проверки схемы: `http:`, `https:`, `mailto:`.
 
@@ -57,7 +57,7 @@ interface RenderOptions {
 Строку рендера хост вставляет в страницу, поэтому вывод — граница доверия. Правила действуют и для колоды, не прошедшей `validate`: тип `Deck` на входе не считается доказательством.
 
 - **Белый список тегов.** `div`, `p`, `span`, `br`, `a`, `img`, `table`, `colgroup`, `col`, `tbody`, `tr`, `td`, `svg`, `g`, `path`, `rect`, `ellipse`, `line`, `polygon`, `text`, `tspan`. Других тегов в выводе нет.
-- **Белый список атрибутов.** `class`, `style`, `href`, `target`, `rel`, `src`, `alt`, `colspan`, `rowspan`, атрибуты `data-lilideck-*`, атрибуты геометрии и оформления SVG. Атрибутов-обработчиков событий нет.
+- **Белый список атрибутов.** `class`, `style`, `href`, `target`, `rel`, `src`, `alt`, `colspan`, `rowspan`, атрибуты `data-lilydeck-*`, атрибуты геометрии и оформления SVG. Атрибутов-обработчиков событий нет.
 - **Экранирование.** Весь текст экранируется: `&`, `<`, `>`, `"`, `'`. Значения атрибутов всегда в двойных кавычках и экранированы.
 - **Стили только из проверенных значений.** Числа форматируются кодом рендера; значение, не являющееся конечным числом, заменяется нулём. Цвет повторно проверяется по образцу `#RRGGBB`, иначе заменяется на `#000000`. Имя шрифта повторно проверяется по ограничению схемы, иначе заменяется на Arial, и всегда берётся в кавычки. Значения перечислений переводятся в CSS по таблицам.
 - **Адреса картинок.** Результат `assetUrl` допускается только со схемами `blob:`, `https:`, `http:` и `data:` с типом `image/png`, `image/jpeg` или `image/gif`. Иначе рисуется заглушка.
