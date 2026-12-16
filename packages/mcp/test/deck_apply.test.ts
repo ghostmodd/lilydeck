@@ -410,8 +410,8 @@ describe("deck_apply", () => {
 
   it("returns only the diagnostics of the batch: warnings about unchanged slides are not repeated", async () => {
     const { s, deckId } = await setup();
-    const codes = (value: { diagnostics: { code: string; path?: string }[] }) =>
-      value.diagnostics.map((d) => `${d.code} ${d.path ?? ""}`);
+    const codes = (value: ReturnType<typeof expectOk>) =>
+      value.diagnostics.map((d: { code: string; path?: string }) => `${d.code} ${d.path ?? ""}`);
     const offSlide = { type: "shape", geometry: "rect", x: 2000, y: 10, w: 10, h: 10 };
     const added = expectOk(
       await s.call("deck_apply", {
