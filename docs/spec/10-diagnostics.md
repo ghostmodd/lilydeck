@@ -36,7 +36,7 @@ type Result<T> =
 - Коды стабильны в пределах мажорной версии формата. Новый код — дополнение; смысл существующего кода не меняется.
 - Тексты `message` пишутся на английском и могут меняться между выпусками. Программная логика опирается только на `code`, `path` и `data`.
 - `path` для колоды указывает внутрь колоды (`/slides/2/elements/0/text/paragraphs/1`), для пакета операций — внутрь массива операций (`/3/slots/body`).
-- Асинхронны импорт, экспорт и работа с хранилищем. `validate`, `normalize`, `outline`, `apply`, `renderSlide` синхронны.
+- Асинхронны импорт, экспорт и работа с хранилищем. `validate`, `normalize`, `outline`, `texts`, `apply`, `renderSlide` синхронны.
 
 ## Реестр кодов
 
@@ -162,6 +162,8 @@ type Result<T> =
 | `op/template-mismatch` | error | имя или размер шаблона не совпадают с колодой |
 | `op/index-out-of-range` | error | позиция вне допустимого диапазона |
 | `op/immutable-field` | error | попытка изменить `id` или `type` |
+| `op/invalid-path` | error | указатель в `updateElement.set` нарушает RFC 6901, содержит `-` или `__proto__` или пересекается с другим ключом того же `set` |
+| `op/path-not-found` | error | указатель в `updateElement.set` ведёт мимо существующего места: поля нет или индекс за концом массива |
 | `op/slot-overflow` | warning | таблица не помещается в слот |
 | `op/slot-unfilled` | info | необязательный слот оставлен пустым |
 
@@ -169,7 +171,7 @@ type Result<T> =
 
 | Код | Уровень | Смысл |
 |---|---|---|
-| `text/overflow` | warning | текст не помещается; коэффициент заполнения в `data.ratio` |
+| `text/overflow` | warning | текст не помещается; коэффициент заполнения в `data.ratio`, у `updateElement` текста, который не помещался и до операции, прежний коэффициент в `data.before` |
 | `text/shrunk` | info | шрифт уменьшен; размеры в `data.from` и `data.to` |
 | `text/unknown-font-metrics` | warning | для шрифта нет метрик, оценка неточна |
 | `image/distorted` | warning | пропорции прямоугольника и картинки расходятся больше чем на 2% |

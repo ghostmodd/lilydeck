@@ -61,7 +61,7 @@ describe("createNodeListener", () => {
       );
       await client.connect(new StreamableHTTPClientTransport(url));
       try {
-        expect((await client.listTools()).tools).toHaveLength(12);
+        expect((await client.listTools()).tools).toHaveLength(14);
         const call = async (name: string, args: Record<string, unknown>) =>
           parseResult((await client.callTool({ name, arguments: args })) as CallToolResult);
         const deck = expectOk(await call("deck_create", { title: "Listener" }));
@@ -106,7 +106,7 @@ describe("createNodeListener", () => {
         body: LIST,
       });
       expect(listed.status).toBe(200);
-      expect((await listed.json()).result.tools).toHaveLength(12);
+      expect((await listed.json()).result.tools).toHaveLength(14);
       await new Promise((resolve) => setImmediate(resolve));
       expect(crashes).toEqual([]);
     } finally {
@@ -170,10 +170,10 @@ describe("a frozen console", () => {
     };
     expect(report.frozen).toBe(true);
     expect(report.results).toEqual({
-      "legacy/fetch": "2025-11-25 tools=12 isError=false",
-      "legacy/socket": "2025-11-25 tools=12 isError=false",
-      "modern/fetch": "2026-07-28 tools=12 isError=false",
-      "modern/socket": "2026-07-28 tools=12 isError=false",
+      "legacy/fetch": "2025-11-25 tools=14 isError=false",
+      "legacy/socket": "2025-11-25 tools=14 isError=false",
+      "modern/fetch": "2026-07-28 tools=14 isError=false",
+      "modern/socket": "2026-07-28 tools=14 isError=false",
     });
     expect(report.errors).toEqual([]);
     // The SDK's warning about the JSON response mode is never printed.

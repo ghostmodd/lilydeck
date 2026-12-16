@@ -1,6 +1,7 @@
 /**
  * 14-mcp.md, `slide_get` and `slide_render`: an unknown slide is `mcp/slide-not-found`;
- * `slide_get` returns the canonical slide and its index; `slide_render` returns the string
+ * `slide_get` returns the canonical slide and its index, with `elementIds` only the named
+ * elements (an unknown one is `mcp/element-not-found`); `slide_render` returns the string
  * of `renderSlide` as the only text block, with picture addresses from the host's
  * `assetUrl`, whose exception or non-string answer is `mcp/internal`.
  */
@@ -59,6 +60,58 @@ describe("slide_get", () => {
       "mcp/slide-not-found",
     );
     expect(error.data).toEqual({ slideId: "s99" });
+  });
+});
+
+describe("slide_get with elementIds", () => {
+  it("returns only the named elements, in z-order, and counts the rest", async () => {
+    const { store, deckId, deck } = await pictureDeck();
+    const s = await open({ store });
+    const slide = JSON.parse(JSON.stringify(deck.slides[1])) as {
+      elements: { id: string; type: string }[];
+    };
+    expect(slide.elements.length).toBeGreaterThan(1);
+    const image = slide.elements.find((element) => element.type === "image")!;
+    const value = expectOk(
+      await s.call("slide_get", { deckId, slideId: "s2", elementIds: [image.id] }),
+    );
+    expect(value).toEqual({
+      deckId,
+      revision: 1,
+      index: 1,
+      slide: { ...slide, elements: [image] },
+      elementsOmitted: slide.elements.length - 1,
+    });
+    // Every element named, in any order: the whole slide, nothing omitted.
+    const everything = expectOk(
+      await s.call("slide_get", {
+        deckId,
+        slideId: "s2",
+        elementIds: slide.elements.map((element) => element.id).reverse(),
+      }),
+    );
+    expect(everything).toEqual({ deckId, revision: 1, index: 1, slide });
+  });
+
+  it("an element the slide does not have is mcp/element-not-found", async () => {
+    const { store, deckId, deck } = await pictureDeck();
+    const s = await open({ store });
+    const other = deck.slides[0]!.elements[0]!.id;
+    for (const elementId of ["e999", other]) {
+      const error = expectError(
+        await s.call("slide_get", { deckId, slideId: "s2", elementIds: [elementId] }),
+        "mcp/element-not-found",
+      );
+      expect(error.data).toEqual({ elementId });
+    }
+    expectError(
+      await s.call("slide_get", { deckId, slideId: "s2", elementIds: [] }),
+      "mcp/invalid-arguments",
+    );
+    expectError(
+      await s.call("slide_get", { deckId, slideId: "s99", elementIds: ["e1"] }),
+      "mcp/slide-not-found",
+    );
   });
 });
 

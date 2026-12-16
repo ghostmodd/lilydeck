@@ -5,6 +5,7 @@ import { decodeBase64 } from "../src/tools/support/bytes.ts";
 import { capDiagnostics } from "../src/tools/support/diagnostics.ts";
 import { defaultExportFileName, exportFileName } from "../src/tools/support/export_name.ts";
 import { changedSlides, referencedAssets } from "../src/tools/support/outline.ts";
+import { fitPage } from "../src/tools/support/page.ts";
 import { fitMutationResult } from "../src/tools/support/truncate.ts";
 import { toBase64 } from "./support/fixtures.ts";
 
@@ -193,6 +194,41 @@ describe("export names", () => {
     expect(defaultExportFileName(undefined, "d_1")).toBe("deck-d_1.pptx");
     expect(defaultExportFileName("???", "d_1")).toBe("deck-d_1.pptx");
     expect(defaultExportFileName("x".repeat(150), "d_1")).toBe(`${"x".repeat(100)}.pptx`);
+  });
+});
+
+describe("fitPage", () => {
+  const items = Array.from({ length: 10 }, (_, i) => `item-${i}`);
+  const build = (page: string[], nextOffset: number | undefined) => ({ page, nextOffset });
+
+  it("takes limit items from start and names the next offset while items remain", () => {
+    expect(fitPage(items, { start: 2, limit: 3, maxChars: 1000 }, build)).toEqual({
+      page: ["item-2", "item-3", "item-4"],
+      nextOffset: 5,
+    });
+    expect(fitPage(items, { start: 8, limit: 3, maxChars: 1000 }, build)).toEqual({
+      page: ["item-8", "item-9"],
+      nextOffset: undefined,
+    });
+    expect(fitPage(items, { start: 10, limit: 3, maxChars: 1000 }, build)).toEqual({
+      page: [],
+      nextOffset: undefined,
+    });
+  });
+
+  it("stops before the item that does not fit, and fails when not even one fits", () => {
+    const fitted = fitPage(items, { start: 0, limit: 10, maxChars: 60 }, build);
+    expect(JSON.stringify(fitted).length).toBeLessThanOrEqual(60);
+    expect(fitted.page.length).toBeGreaterThan(0);
+    expect(fitted.nextOffset).toBe(fitted.page.length);
+    try {
+      fitPage(items, { start: 0, limit: 10, maxChars: 20 }, build);
+      expect.fail("fitPage did not throw");
+    } catch (error) {
+      expect(error).toBeInstanceOf(ToolError);
+      expect((error as ToolError).code).toBe("mcp/limit-exceeded");
+      expect((error as ToolError).data).toEqual({ limit: "maxResultChars" });
+    }
   });
 });
 

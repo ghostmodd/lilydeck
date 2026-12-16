@@ -239,6 +239,61 @@ describe("table: canonical operations (features/table.md, text/overflow)", () =>
   });
 });
 
+describe("table: updateElement with a pointer (04-semantic.md, ElementPatch)", () => {
+  it("table: a pointer changes one cell run and keeps fonts, fills and borders", () => {
+    const d = deck();
+    const key = "/rows/1/cells/0/text/paragraphs/0/runs/0";
+    const result = apply(d, [
+      {
+        op: "updateElement",
+        element: "e1",
+        set: { [`${key}/text`]: "Translated", [`${key}/color`]: "#2563EB" },
+      },
+    ] as Op[]);
+    expect(result.diagnostics).toEqual([]);
+    const expected = structuredClone(table(d));
+    Object.assign(expected.rows[1]!.cells[0]!.text!.paragraphs[0]!.runs[0]!, {
+      text: "Translated",
+      color: "#2563EB",
+    });
+    expect(result.ok && table(result.value.deck)).toEqual(expected);
+  });
+
+  it("table: a cell text set by a pointer is estimated, and a broken grid is reported", () => {
+    const long = { text: "x ".repeat(80), font: "Arial", size: 14, color: "#1F2933" };
+    const overflow = apply(deck(), [
+      {
+        op: "updateElement",
+        element: "e1",
+        set: { "/rows/1/cells/0/text/paragraphs/0/runs/0": long },
+      },
+    ] as Op[]);
+    expect(overflow.diagnostics.map((x) => `${x.code} ${x.path ?? ""}`)).toEqual([
+      "text/overflow /0/set/rows/1/cells/0/text",
+    ]);
+    const shorter = { ...long, text: "x ".repeat(60) };
+    const overflowing = (overflow as { value: { deck: Deck } }).value.deck;
+    const second = apply(overflowing, [
+      {
+        op: "updateElement",
+        element: "e1",
+        set: {
+          "/rows/1/cells/0/text/paragraphs/0/runs/0": shorter,
+          "/rows/1/cells/1/text/paragraphs/0/runs/0": long,
+        },
+      },
+    ] as Op[]);
+    expect(second.diagnostics.map((x) => `${x.code} ${x.path ?? ""}`)).toEqual([
+      "text/overflow /0/set/rows/1/cells/1/text",
+    ]);
+    const covered = apply(deck(), [
+      { op: "updateElement", element: "e1", set: { "/rows/1/cells/0": null } },
+    ] as Op[]);
+    expect(covered.ok).toBe(false);
+    expect(covered.diagnostics.map((x) => x.code)).toContain("schema/table-grid");
+  });
+});
+
 describe("table: outline of a slot-labelled table (04-semantic.md, SlotValue)", () => {
   it("table outline: a table with a slot label is a TableValue in slots", () => {
     const d = grid(2, 1);

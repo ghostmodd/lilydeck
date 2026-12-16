@@ -56,10 +56,23 @@ export interface OutlineElementBase {
   readonly type: string;
 }
 
+/** One place of an element that holds text (04-semantic.md, "Тексты"). */
+export interface ElementText {
+  /** JSON Pointer inside the element: `/text`, `/rows/1/cells/0/text`, `/categories/2`. */
+  readonly path: string;
+  /** Text without markup; `\n` between paragraphs. */
+  readonly text: string;
+}
+
 /**
  * `outline.ts` part: projection of one element for the agent (04-semantic.md, Outline).
  * Pure and deterministic, no geometry and no style; text is inline Markdown.
  */
 export interface FeatureOutliner<E, O extends OutlineElementBase = OutlineElementBase> {
   outline(element: E): O;
+  /**
+   * Every place of the element that holds text a reader sees, in reading order: never an
+   * id, an enum value or a number. Empty texts may be listed; `texts` drops them.
+   */
+  texts(element: E): ElementText[];
 }

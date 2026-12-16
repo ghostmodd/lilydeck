@@ -10,7 +10,7 @@ import { z } from "zod";
 import type { Diagnostic } from "../diagnostics/types.ts";
 import { chartOutliner } from "./chart/outline.ts";
 import { chartFeature } from "./chart/schema.ts";
-import type { CheckContext, FeatureOutliner, OutlineElementBase } from "./contract.ts";
+import type { CheckContext, ElementText, FeatureOutliner, OutlineElementBase } from "./contract.ts";
 import { imageOutliner } from "./image/outline.ts";
 import { imageFeature } from "./image/schema.ts";
 import { shapeOutliner } from "./shape/outline.ts";
@@ -63,4 +63,10 @@ export function checkElement(element: Element, context: CheckContext): Diagnosti
 export function outlineElement(element: Element): OutlineElement {
   const outliner = FEATURES[element.type].outline as FeatureOutliner<Element, OutlineElementBase>;
   return outliner.outline(element) as OutlineElement;
+}
+
+/** Lists the text places of one element through its feature's outliner. */
+export function elementTexts(element: Element): ElementText[] {
+  const outliner = FEATURES[element.type].outline as FeatureOutliner<Element, OutlineElementBase>;
+  return outliner.texts(element);
 }

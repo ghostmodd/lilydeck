@@ -41,6 +41,10 @@ const Output = z.strictObject({
           slots: z.array(SlotOut),
         }),
       ),
+      theme: z.strictObject({
+        colors: z.record(z.string(), z.string()),
+        fonts: z.strictObject({ heading: z.string(), body: z.string() }),
+      }),
     }),
   ),
 });
@@ -67,6 +71,10 @@ function describe(template: Template): Described {
         };
       }),
     })),
+    theme: {
+      colors: { ...template.theme.colors },
+      fonts: { heading: template.theme.fonts.heading, body: template.theme.fonts.body },
+    },
   };
 }
 
@@ -75,8 +83,9 @@ export const templateDescribe = defineTool({
   title: "Describe templates",
   description:
     "Lists the layouts of the server's templates with their slots: kind, whether required, " +
-    "what fits and the slot frame in points (judge picture proportions by it). Call it " +
-    "before writing addSlide or setSlot operations. Next: deck_create, then deck_apply.",
+    "what fits and the slot frame in points (judge picture proportions by it). Also the " +
+    "slide size and the theme colors and fonts: style charts, tables and shapes with them. " +
+    "Call it before writing addSlide or setSlot operations. Next: deck_create, then deck_apply.",
   action: "info:read",
   annotations: { readOnlyHint: true, idempotentHint: true },
   input: Input,

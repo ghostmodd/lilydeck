@@ -2,7 +2,8 @@
  * `deck_create` (14-mcp.md): a new deck of the size of its template, optionally with a
  * first batch of operations. The deck is created only if the batch applied: a rejected
  * batch is `mcp/operation-failed` and nothing is stored. The server does not check the
- * operations, the core does (decision M6).
+ * operations, the core does (decision M6). The result holds a short record of every created
+ * slide, not its text (decision M26).
  *
  * `onDeckChange` with `created` runs right after `create`, outside the deck lock: the store
  * hands out the id of the new deck, so its lock cannot be taken in advance (14-mcp.md,
@@ -14,16 +15,15 @@ import { z } from "zod";
 import { defineTool, type ToolSettings } from "./contract.ts";
 import { operationFailed } from "./support/core_result.ts";
 import { capDiagnostics } from "./support/diagnostics.ts";
-import { outlineSlides } from "./support/outline.ts";
 import {
   CreatedOut,
   DeckIdArg,
-  OutlineSlideOut,
   TitleArg,
   diagnosticsOut,
   opsArg,
   publishOps,
 } from "./support/schemas.ts";
+import { SlideSummaryOut, slideSummaries } from "./support/summary.ts";
 import { requireTemplate } from "./support/templates.ts";
 import { fitMutationResult } from "./support/truncate.ts";
 
@@ -48,7 +48,7 @@ const Output = z.strictObject({
   slideCount: z.number().int().nonnegative(),
   created: z.array(CreatedOut),
   createdOmitted: z.number().int().positive().optional(),
-  slides: z.array(OutlineSlideOut),
+  slides: z.array(SlideSummaryOut),
   slidesOmitted: z.number().int().positive().optional(),
   ...diagnosticsOut,
 });
@@ -73,8 +73,9 @@ function description(settings: ToolSettings): string {
   return (
     "Creates a deck and returns its deckId. Optionally applies a first batch of operations: " +
     "the deck is created only if the whole batch applies. The operation syntax is that of " +
-    `deck_apply. ${layouts} Returns the outline of the created slides and diagnostics. ` +
-    "Next: change it with deck_apply. Read it with deck_outline. Get a file with deck_export."
+    `deck_apply. ${layouts} Returns a short record of every created slide (id, index, ` +
+    "layout, title, element counts) and diagnostics. Next: change it with deck_apply. Check " +
+    "it with slide_list. Get a file with deck_export."
   );
 }
 
@@ -124,7 +125,7 @@ export const deckCreate = defineTool({
         template: name,
         slideCount: deck.slides.length,
         created,
-        slides: outlineSlides(deck),
+        slides: slideSummaries(deck),
         ...capDiagnostics(diagnostics, settings.limits.maxDiagnostics),
       },
       settings.limits.maxResultChars,

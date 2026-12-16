@@ -49,7 +49,8 @@ export const deckList = defineTool({
   description:
     "Lists the decks you may read: id, title, template, slide count, revision, last change. " +
     "Paged: if nextCursor is present, call again with cursor = nextCursor to get more; a " +
-    "page can be shorter than limit even when more decks follow. Next: deck_outline to read one.",
+    "page can be shorter than limit even when more decks follow. Next: slide_list for the map " +
+    "of one.",
   action: "deck:list",
   annotations: { readOnlyHint: true, idempotentHint: true },
   input: Input,

@@ -1,4 +1,5 @@
 import { runsToMarkdown } from "../../internal/inline_markdown/serialize.ts";
+import { plainText } from "../../internal/text/plain.ts";
 import type { FeatureOutliner } from "../contract.ts";
 import type { TableElement } from "./schema.ts";
 
@@ -32,5 +33,15 @@ export const tableOutliner: FeatureOutliner<TableElement, TableOutline> = {
         ),
       },
     };
+  },
+  /** One place per cell with text, row by row. */
+  texts(element) {
+    return element.rows.flatMap((row, r) =>
+      row.cells.flatMap((cell, c) =>
+        cell?.text === undefined
+          ? []
+          : [{ path: `/rows/${r}/cells/${c}/text`, text: plainText(cell.text) }],
+      ),
+    );
   },
 };

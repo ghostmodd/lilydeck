@@ -11,6 +11,8 @@ const round2 = (n: number) => roundToStep(n, PRECISION.hundredths);
 /**
  * Text estimate with the fitting rule (04-semantic.md, "Оценка высоты"; see
  * `SlotContext.fitText`). Reports an unknown font once per batch.
+ * Without `fit`, `before` is the fill ratio of the same text box before the operation:
+ * text that did not fit before is reported only when its ratio grew, with `data.before`.
  */
 export class TextFitter {
   private readonly measurer: TextMeasurer;
@@ -27,6 +29,7 @@ export class TextFitter {
     box: { w: number; h: number },
     fit: { minSize: number } | undefined,
     path: string,
+    before?: number,
   ): TextBody {
     const measurer = this.measurer;
     for (const font of fontsOf(body)) {
@@ -43,9 +46,11 @@ export class TextFitter {
     if (ratio <= 1) return body;
     const nominal = body.paragraphs[0]?.runs[0]?.size;
     if (fit === undefined || nominal === undefined || nominal <= fit.minSize) {
+      const was = fit === undefined && before !== undefined && before > 1 ? round2(before) : 1;
+      if (was > 1 && round2(ratio) <= was) return body;
       this.sink.add("text/overflow", "The text does not fit its box.", {
         path,
-        data: { ratio: round2(ratio) },
+        data: was > 1 ? { ratio: round2(ratio), before: was } : { ratio: round2(ratio) },
       });
       return body;
     }
@@ -68,5 +73,10 @@ export class TextFitter {
       });
     }
     return fitted;
+  }
+
+  /** The fill ratio of `body` in `box`, without diagnostics. */
+  ratio(body: TextBody, box: { w: number; h: number }): number {
+    return fillRatio(body, box, this.measurer);
   }
 }

@@ -1,21 +1,37 @@
 /**
- * `deck_outline` (14-mcp.md): the main way to read a deck, one page at a time. Slides are
+ * `deck_outline` (14-mcp.md): the text and data of slides, one page at a time. `slideIds`
+ * narrows the read to the named slides, in deck order, and `offset` and `limit` then count
+ * inside that selection; `notes: false` leaves speaker notes out (decision M26). Slides are
  * added to the page one by one while the result fits in `maxResultChars`; a page has at
  * least one slide, and a slide that does not fit even alone becomes `{ id, omitted: true }`
- * (at the start of a page; slides that fit may follow it) so the agent can read the rest. `assets` holds only the assets of the page's slides. An
- * `offset` past the end gives an empty page.
+ * (at the start of a page; slides that fit may follow it) so the agent can read the rest.
+ * `assets` holds only the assets of the page's slides. An `offset` past the end gives an
+ * empty page.
  */
-import { outline, type OutlineSlide } from "lilideck";
+import { SlideIdSchema, outline, type OutlineSlide } from "lilideck";
 import { z } from "zod";
 import { deckNotFound } from "../errors.ts";
 import { defineTool } from "./contract.ts";
 import { referencedAssets } from "./support/outline.ts";
 import { AssetsOut, DeckIdArg, OutlineSlideOut, SizeOut } from "./support/schemas.ts";
+import { slideNotFound } from "./support/slide.ts";
 import { deckTemplateName } from "./support/templates.ts";
 
 const Input = z.strictObject({
   deckId: DeckIdArg,
-  offset: z.number().int().nonnegative().optional().describe("First slide, from 0. Default 0."),
+  slideIds: z
+    .array(SlideIdSchema)
+    .min(1)
+    .max(200)
+    .optional()
+    .describe("Read only these slides, in deck order. Default: every slide."),
+  notes: z.boolean().optional().describe("false leaves speaker notes out. Default true."),
+  offset: z
+    .number()
+    .int()
+    .nonnegative()
+    .optional()
+    .describe("First slide of the page, from 0, counted among slideIds when given. Default 0."),
   limit: z
     .number()
     .int()
@@ -41,15 +57,19 @@ const Output = z.strictObject({
 
 type Page = z.output<typeof Output>;
 
+const withoutNotes = ({ notes: _notes, ...slide }: OutlineSlide): OutlineSlide => slide;
+
 export const deckOutline = defineTool({
   name: "deck_outline",
   title: "Read a deck outline",
   description:
-    "Reads a deck as an outline: per slide its id, layout, slot values in the syntax of " +
-    "setSlot and the other elements, without geometry. Paged: if nextOffset is present, " +
-    "call again with offset = nextOffset; a page can be shorter than limit. A slide too " +
-    "large for one page comes as { id, omitted: true }. Read it with slide_get. Use slide " +
-    "ids from here in deck_apply operations.",
+    "Reads slides as an outline: per slide its id, layout, slot values in the syntax of " +
+    "setSlot and the other elements, without geometry. Pass slideIds to read only those " +
+    "slides. Without it the whole deck is read, page by page. For a large deck call " +
+    "slide_list first and read only the slides you need. Paged: if nextOffset is present, " +
+    "call again with the same arguments and offset = nextOffset; a page can be shorter " +
+    "than limit. A slide too large for one page comes as { id, omitted: true }. Read it " +
+    "with slide_get. Use slide ids from here in deck_apply operations.",
   action: "deck:read",
   annotations: { readOnlyHint: true, idempotentHint: true },
   input: Input,
@@ -59,8 +79,17 @@ export const deckOutline = defineTool({
     const record = await env.store.get(args.deckId);
     if (record === undefined) throw deckNotFound(args.deckId);
     const full = outline(record.deck);
+    let selected = full.slides;
+    if (args.slideIds !== undefined) {
+      const known = new Set(full.slides.map((slide) => slide.id));
+      const unknown = args.slideIds.find((id) => !known.has(id));
+      if (unknown !== undefined) throw slideNotFound(record.id, unknown);
+      const wanted = new Set(args.slideIds);
+      selected = full.slides.filter((slide) => wanted.has(slide.id));
+    }
+    if (args.notes === false) selected = selected.map(withoutNotes);
     const start = args.offset ?? 0;
-    const end = Math.min(full.slides.length, start + (args.limit ?? 50));
+    const end = Math.min(selected.length, start + (args.limit ?? 50));
     const base = {
       deckId: record.id,
       revision: record.revision,
@@ -74,15 +103,15 @@ export const deckOutline = defineTool({
       ...base,
       assets: referencedAssets(full.assets, slides),
       slides,
-      ...(next < full.slides.length ? { nextOffset: next } : {}),
+      ...(next < selected.length ? { nextOffset: next } : {}),
     });
     const fits = (value: Page) => JSON.stringify(value).length <= max;
 
-    if (start >= full.slides.length) return { ...base, assets: {}, slides: [] };
+    if (start >= selected.length) return { ...base, assets: {}, slides: [] };
     const slides: Page["slides"] = [];
     let result = page(slides, start);
     for (let index = start; index < end; index++) {
-      const slide = full.slides[index] as OutlineSlide;
+      const slide = selected[index] as OutlineSlide;
       const candidate = page([...slides, slide], index + 1);
       if (fits(candidate)) {
         slides.push(slide);

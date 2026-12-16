@@ -2943,7 +2943,12 @@
                 "description": "Cannot be changed: op/immutable-field."
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "patternProperties": {
+              "^/": {
+                "description": "JSON Pointer inside the element: the value replaces one place."
+              }
+            }
           }
         },
         "required": [

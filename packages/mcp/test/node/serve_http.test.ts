@@ -74,7 +74,7 @@ describe("defaults", () => {
         body: LIST,
       });
       expect(answer.status, host).toBe(200);
-      expect(JSON.parse(answer.body).result.tools).toHaveLength(12);
+      expect(JSON.parse(answer.body).result.tools).toHaveLength(14);
     }
     const foreign = await raw(served.url, {
       headers: { ...JSON_HEADERS, host: `evil.example:${url.port}` },
@@ -121,7 +121,7 @@ describe("sessions over sockets", () => {
     );
     await client.connect(new StreamableHTTPClientTransport(new URL(served.url)));
     try {
-      expect((await client.listTools()).tools).toHaveLength(12);
+      expect((await client.listTools()).tools).toHaveLength(14);
       const call = async (name: string, args: Record<string, unknown>) =>
         parseResult((await client.callTool({ name, arguments: args })) as CallToolResult);
       const deck = expectOk(await call("deck_create", { title: "Socket" }));

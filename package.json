@@ -14,6 +14,7 @@
     "test:browser:update-linux": "bash tools/browser/run.sh update",
     "test:visual": "bash tools/visual/run.sh",
     "visual:cases": "pnpm --filter lilideck run visual:cases",
+    "unpack": "pnpm --filter lilideck run unpack",
     "test:fuzz": "pnpm --filter lilideck run test:fuzz",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

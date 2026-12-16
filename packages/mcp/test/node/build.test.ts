@@ -171,7 +171,7 @@ describe("built package", () => {
         post("http://localhost/mcp", { jsonrpc: "2.0", id: 1, method: "tools/list" }),
       );
       expect(listed.status).toBe(200);
-      expect((await listed.json()).result.tools).toHaveLength(12);
+      expect((await listed.json()).result.tools).toHaveLength(14);
     } finally {
       await handler.close();
     }

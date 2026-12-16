@@ -5,12 +5,12 @@
  * are serialized under the deck lock, the result never fails because of size, and the
  * template of the deck decides what semantic operations can do.
  */
-import { outline } from "lilideck";
 import { afterEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
 import type { ToolDefinition } from "../src/tools/contract.ts";
 import { deckApply } from "../src/tools/deck_apply.ts";
+import { slideSummaries } from "../src/tools/support/summary.ts";
 import type { DeckChangeEvent, DeckStore, LilideckMcpOptions } from "../src/types.ts";
 import { semanticExampleOps } from "./support/fixtures.ts";
 import {
@@ -59,7 +59,70 @@ describe("deck_apply", () => {
     );
     const record = await store.get(deckId, context);
     expect(record?.revision).toBe(2);
-    expect(value.slides).toEqual(JSON.parse(JSON.stringify(outline(record!.deck).slides)));
+    expect(value.slides).toEqual(slideSummaries(record!.deck));
+  });
+
+  it("applies the literal chart example of its description without errors or warnings", async () => {
+    const store = createMemoryDeckStore();
+    const s = await open({ store });
+    const { tools } = await s.client.listTools();
+    const description = tools.find((t) => t.name === "deck_apply")?.description ?? "";
+    const example = /Chart example: (\{.*\})$/m.exec(description)?.[1];
+    expect(example).toBeDefined();
+    const { deckId } = expectOk(
+      await s.call("deck_create", { ops: [{ op: "addSlide", layout: "blank" }] }),
+    );
+    const value = expectOk(
+      await s.call("deck_apply", { deckId, ops: [JSON.parse(example as string)] }),
+    );
+    expect(value.diagnostics).toEqual([]);
+    const slide = (await store.get(deckId, context))?.deck.slides[0];
+    expect(slide?.elements.find((e) => e.type === "chart")).toMatchObject({
+      chart: "bar",
+      categories: ["Q1", "Q2", "Q3"],
+    });
+  });
+
+  it("applies the literal pointer example of its description: one run changes, the rest stays", async () => {
+    const store = createMemoryDeckStore();
+    const s = await open({ store });
+    const { tools } = await s.client.listTools();
+    const description = tools.find((t) => t.name === "deck_apply")?.description ?? "";
+    const example = /Pointer example: (\{.*\})$/m.exec(description)?.[1];
+    expect(example).toBeDefined();
+    const run = { text: "Income", font: "Arial", size: 24, color: "#1F2933", bold: true };
+    const shape = {
+      type: "shape",
+      geometry: "rect",
+      x: 60,
+      y: 60,
+      w: 400,
+      h: 60,
+      text: { paragraphs: [{ runs: [run], align: "center" }] },
+    };
+    const { deckId } = expectOk(
+      await s.call("deck_create", {
+        ops: [{ op: "addSlide", layout: "blank" }],
+      }),
+    );
+    expectOk(
+      await s.call("deck_apply", {
+        deckId,
+        ops: [{ op: "addElement", slide: "s1", element: shape }],
+      }),
+    );
+    const value = expectOk(
+      await s.call("deck_apply", { deckId, ops: [JSON.parse(example as string)] }),
+    );
+    expect(value.diagnostics).toEqual([]);
+    const element = (await store.get(deckId, context))?.deck.slides[0]?.elements[0];
+    expect(element).toEqual({
+      id: "e1",
+      ...shape,
+      text: {
+        paragraphs: [{ runs: [{ ...run, text: "Revenue", color: "#2563EB" }], align: "center" }],
+      },
+    });
   });
 
   it("an error in the last operation is mcp/operation-failed with a path from the ops array; nothing changes", async () => {
@@ -208,7 +271,7 @@ describe("deck_apply", () => {
     expect(events[1]?.after).toEqual(record?.deck);
   });
 
-  it("returns the outline of added and changed slides in deck order and the removed ids", async () => {
+  it("returns the summaries of added and changed slides in deck order and the removed ids, without their text", async () => {
     const { s, store, deckId, events } = await setup();
     const value = expectOk(
       await s.call("deck_apply", {
@@ -217,6 +280,7 @@ describe("deck_apply", () => {
           { op: "setSlot", slide: "s3", slot: "title", value: "Three, changed" },
           { ...titleSlide("New first"), at: 0 },
           { op: "removeSlide", slide: "s2" },
+          { op: "updateSlide", slide: "s3", set: { notes: "Say it slowly." } },
         ],
       }),
     );
@@ -227,8 +291,14 @@ describe("deck_apply", () => {
     expect(record?.deck.slides.map((slide) => slide.id)).toEqual([added, "s1", "s3"]);
     expect(value).toMatchObject({ revision: 2, changed: true, slideCount: 3 });
     expect(value.slides.map((slide: { id: string }) => slide.id)).toEqual([added, "s3"]);
-    const full = JSON.parse(JSON.stringify(outline(record!.deck).slides));
+    const full = slideSummaries(record!.deck);
     expect(value.slides).toEqual([full[0], full[2]]);
+    expect(value.slides).toMatchObject([
+      { id: added, index: 0, layout: "title", title: "New first" },
+      { id: "s3", index: 2, layout: "title", title: "Three, changed", notes: true },
+    ]);
+    // Speaker notes are not echoed back.
+    expect(JSON.stringify(value)).not.toContain("Say it slowly.");
     expect(value.removedSlides).toEqual(["s2"]);
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({ type: "updated", deckId, revision: 2, tool: "deck_apply" });
@@ -336,5 +406,33 @@ describe("deck_apply", () => {
     );
     const record = await store.get(deckId, context);
     expect(record?.deck.assets[pic.ref.id]).toEqual(pic.ref.meta);
+  });
+
+  it("returns only the diagnostics of the batch: warnings about unchanged slides are not repeated", async () => {
+    const { s, deckId } = await setup();
+    const codes = (value: { diagnostics: { code: string; path?: string }[] }) =>
+      value.diagnostics.map((d) => `${d.code} ${d.path ?? ""}`);
+    const offSlide = { type: "shape", geometry: "rect", x: 2000, y: 10, w: 10, h: 10 };
+    const added = expectOk(
+      await s.call("deck_apply", {
+        deckId,
+        ops: [{ op: "addElement", slide: "s2", element: offSlide }],
+      }),
+    );
+    expect(codes(added)).toEqual(["schema/element-off-slide /slides/1/elements/2"]);
+    const elsewhere = expectOk(
+      await s.call("deck_apply", {
+        deckId,
+        ops: [{ op: "setSlot", slide: "s3", slot: "title", value: "Three, again" }],
+      }),
+    );
+    expect(codes(elsewhere)).toEqual([]);
+    const same = expectOk(
+      await s.call("deck_apply", {
+        deckId,
+        ops: [{ op: "setSlot", slide: "s2", slot: "title", value: "Two, again" }],
+      }),
+    );
+    expect(codes(same)).toEqual(["schema/element-off-slide /slides/1/elements/2"]);
   });
 });

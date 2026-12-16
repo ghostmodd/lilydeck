@@ -45,7 +45,7 @@ interface ToolResult {
 }
 
 describe.each(["legacy", "modern"] as const)("stdio e2e, %s era", (era) => {
-  it("lists twelve tools, creates a deck, exports it into the workspace and imports it back", async () => {
+  it("lists fourteen tools, creates a deck, exports it into the workspace and imports it back", async () => {
     const client = new Client(
       { name: "lilideck-e2e", version: "1.0.0" },
       era === "modern" ? { versionNegotiation: { mode: "auto" } } : {},
@@ -67,7 +67,7 @@ describe.each(["legacy", "modern"] as const)("stdio e2e, %s era", (era) => {
       };
 
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(12);
+      expect(tools).toHaveLength(14);
       expect(tools.map((tool) => tool.name)).toContain("deck_export");
 
       const created = await call("deck_create", { title: "End to end" });
@@ -160,7 +160,7 @@ describe("stdio process", () => {
     });
     expect(messages.length).toBeGreaterThanOrEqual(5);
     for (const message of messages) expect(message.jsonrpc).toBe("2.0");
-    expect(messages.find((m) => m.id === 2)?.result.tools).toHaveLength(12);
+    expect(messages.find((m) => m.id === 2)?.result.tools).toHaveLength(14);
 
     // The notice that file references are unavailable goes to stderr, never to stdout.
     expect(proc.stderr()).toMatch(/no --workspace.*file references are unavailable/);
@@ -189,7 +189,7 @@ describe("stdio process", () => {
 
     await request(1, "initialize", initialize.params);
     send(proc.child, { jsonrpc: "2.0", method: "notifications/initialized" });
-    expect((await request(2, "tools/list")).result.tools).toHaveLength(12);
+    expect((await request(2, "tools/list")).result.tools).toHaveLength(14);
     const { deckId } = await call(3, "deck_create", { title: "raw e2e" });
     await call(4, "deck_apply", { deckId, ops: semanticExampleOps() });
     const exported = await call(5, "deck_export", { deckId, name: "raw" });

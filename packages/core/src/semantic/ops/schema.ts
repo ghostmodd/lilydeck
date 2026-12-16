@@ -5,6 +5,7 @@ import { BackgroundSchema } from "../../schema/common.ts";
 import { LIMITS } from "../../schema/limits.ts";
 import { ElementIdSchema, SlideIdSchema, text } from "../../schema/primitives.ts";
 import { safeRecord } from "../../schema/safe_record.ts";
+import { isRecord } from "../../schema/walk.ts";
 import { SlotValueSchema } from "../slots/index.ts";
 
 /** Operations per batch (04-semantic.md, "Применение"). */
@@ -32,9 +33,10 @@ export const NewElementSchema = z.discriminatedUnion(
 
 /**
  * `ElementPatch`: top-level fields of any element type; a value replaces the field,
- * `null` removes an optional one. Whether a field belongs to the target element's type,
- * and the merged element, are checked by `updateElement`. `id` and `type` are accepted
- * here so that changing them is reported as `op/immutable-field`.
+ * `null` removes an optional one. A key starting with `/` is a JSON Pointer inside the
+ * element and takes any value. Whether a field belongs to the target element's type,
+ * the pointers and the merged element are checked by `updateElement`. `id` and `type`
+ * are accepted here so that changing them is reported as `op/immutable-field`.
  */
 function patchSchema() {
   const fields = new Map<string, z.core.$ZodType[]>();
@@ -59,8 +61,42 @@ function patchSchema() {
   for (const key of IMMUTABLE_FIELDS) {
     shape[key] = z.unknown().describe("Cannot be changed: op/immutable-field.").exactOptional();
   }
-  return z.strictObject(shape);
+  return (
+    new ZodPointerObject({ type: "object", shape, catchall: z.unknown() }) as z.ZodObject
+  ).meta({
+    additionalProperties: false,
+    patternProperties: {
+      "^/": { description: "JSON Pointer inside the element: the value replaces one place." },
+    },
+  });
 }
+
+/**
+ * A strict object that also admits keys starting with `/`, each with any value. Other
+ * unknown keys are `unrecognized_keys` issues found in the input, as `z.strictObject`
+ * finds them: a catchall alone would accept them, and would drop an own `__proto__` key
+ * from the output unseen (08-security.md, "Правила JSON-входа"). Clones (`.meta`) keep
+ * the check because they are built by the same constructor.
+ */
+const ZodPointerObject: z.core.$constructor<z.ZodObject> = z.core.$constructor(
+  "ZodPointerObject",
+  (inst, def) => {
+    z.ZodObject.init(inst, def);
+    const parse = inst._zod.parse;
+    inst._zod.parse = (payload, ctx) => {
+      const input = payload.value;
+      if (isRecord(input)) {
+        const keys = Object.keys(input).filter(
+          (key) => !Object.hasOwn(def.shape, key) && !key.startsWith("/"),
+        );
+        if (keys.length > 0) {
+          payload.issues.push({ code: "unrecognized_keys", keys, input, path: [], inst });
+        }
+      }
+      return parse(payload, ctx);
+    };
+  },
+);
 
 export const ElementPatchSchema = patchSchema() as unknown as z.ZodType<Record<string, unknown>>;
 

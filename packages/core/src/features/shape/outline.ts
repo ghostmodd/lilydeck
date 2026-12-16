@@ -1,4 +1,5 @@
 import { runsToMarkdown } from "../../internal/inline_markdown/serialize.ts";
+import { plainText } from "../../internal/text/plain.ts";
 import type { TextBody } from "../../schema/text.ts";
 import type { TextItem, TextValue } from "../../schema/values.ts";
 import type { FeatureOutliner } from "../contract.ts";
@@ -55,5 +56,8 @@ export const shapeOutliner: FeatureOutliner<ShapeElement, ShapeOutline> = {
       ...(element.role === undefined ? {} : { role: element.role }),
       ...(element.text === undefined ? {} : { text: textBodyToValue(element.text) }),
     };
+  },
+  texts(element) {
+    return element.text === undefined ? [] : [{ path: "/text", text: plainText(element.text) }];
   },
 };

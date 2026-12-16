@@ -35,7 +35,7 @@ describe.each(["legacy", "modern"] as const)("runCli over real HTTP, %s era", (e
     try {
       expect(client.getProtocolEra()).toBe(era);
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(12);
+      expect(tools).toHaveLength(14);
       const result = await client.callTool({
         name: "deck_create",
         arguments: { title: "Over HTTP" },

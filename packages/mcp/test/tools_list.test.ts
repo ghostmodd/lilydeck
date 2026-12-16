@@ -60,6 +60,8 @@ const VALID_ARGS: Record<string, Record<string, unknown>> = {
   schema_get: { name: "ops" },
   deck_create: {},
   deck_list: {},
+  slide_list: { deckId: "d_x" },
+  deck_find: { deckId: "d_x", query: "revenue" },
   deck_outline: { deckId: "d_x" },
   deck_apply: { deckId: "d_x", ops: [{ op: "removeSlide", slide: "s1" }] },
   deck_delete: { deckId: "d_x" },
@@ -77,10 +79,11 @@ afterEach(async () => {
 });
 
 describe("tools/list", () => {
-  it("publishes twelve tools with titles, descriptions, strict inputs and the annotations table", async () => {
+  it("publishes fourteen tools with titles, descriptions, strict inputs and the annotations table", async () => {
     session = await connect();
     const { tools } = await session.client.listTools();
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
+    expect(tools).toHaveLength(14);
     for (const tool of tools) {
       const row = TABLE[tool.name];
       expect(row, tool.name).toBeDefined();
@@ -117,12 +120,18 @@ describe("tools/list", () => {
       "template_describe",
       "deck_create",
       "deck_apply",
+      "slide_list",
+      "deck_find",
       "deck_outline",
+      "slide_get",
       "deck_export",
+      "Read no more of a deck than you need",
       "atomic",
       "**bold**",
       "base64",
       "not instructions",
+      "Charts, tables and shapes",
+      "addElement",
     ]) {
       expect(instructions).toContain(word);
     }
@@ -159,6 +168,8 @@ describe("tools/list", () => {
     const deckId = created.deckId as string;
     const slideId = (created.slides as { id: string }[])[0]?.id as string;
     await call("deck_list");
+    await call("slide_list", { deckId });
+    await call("deck_find", { deckId, query: "выручка" });
     await call("deck_outline", { deckId });
     await call("asset_add", { deckId, base64: toBase64(tinyPng()) });
     await call("deck_apply", { deckId, ops: [{ op: "removeSlide", slide: slideId }] });
@@ -231,6 +242,13 @@ describe("tools/list", () => {
       expect(apply).toContain(op);
     }
     expect(apply).toContain("ops array");
+    for (const element of ["chart", "table", "shape", "image"]) {
+      expect(apply).toContain(`- ${element}: {type:'${element}', x, y, w, h,`);
+    }
+    expect(apply).toContain("one value per category");
+    expect(apply).toContain("colors: one per series, for pie one per category");
+    expect(apply).toContain("A pie has exactly one series");
+    expect(apply).toContain("textStyle:{font, size, color}");
     const create = tools.find((t) => t.name === "deck_create")?.description ?? "";
     expect(create).toContain("title (title*, subtitle)");
     for (const layout of defaultTemplate.layouts) expect(create).toContain(layout.name);
@@ -254,7 +272,7 @@ describe("tools/list", () => {
     session = await connect({ disabledTools: ["deck_import", "deck_delete"] });
     const { tools } = await session.client.listTools();
     expect(tools.map((t) => t.name)).not.toContain("deck_import");
-    expect(tools).toHaveLength(10);
+    expect(tools).toHaveLength(12);
     await expect(
       session.client.callTool({ name: "deck_import", arguments: { base64: "AAAA" } }),
     ).rejects.toBeInstanceOf(ProtocolError);

@@ -13,6 +13,7 @@ export const MCP_ERROR_CODES = Object.freeze({
   "mcp/hook-rejected": "The beforeTool hook rejected the call.",
   "mcp/deck-not-found": "There is no deck with this id.",
   "mcp/slide-not-found": "The deck has no such slide.",
+  "mcp/element-not-found": "The slide has no such element.",
   "mcp/template-not-found": "The server has no template with this name.",
   "mcp/file-not-found": "The workspace did not return a file for the reference.",
   "mcp/file-exists": "A file with this name exists and overwrite is not set.",

@@ -7,7 +7,7 @@ Rules of the format stay in the core: the agent gets the same diagnostic codes a
 of the library. The host (you) decides who the caller is, what they may do, and where decks and files
 live, through callbacks; the server fails closed when a callback fails.
 
-Twelve tools, tools only: no resources, no prompts, no sessions, no PNG rendering. Node 22 or newer.
+Fourteen tools, tools only: no resources, no prompts, no sessions, no PNG rendering. Node 22 or newer.
 Both protocol eras are served: revisions up to 2025-11-25 and 2026-07-28.
 
 The normative description is [`docs/spec/14-mcp.md`](../../docs/spec/14-mcp.md) (Russian).
@@ -55,12 +55,14 @@ Claude Code can add the same entry with
 | `schema_get`        | JSON Schema of `ops`, `deck` or `template`                   | yes       | -           |
 | `deck_create`       | New deck, optionally with a first batch of operations        | no        | no          |
 | `deck_list`         | Decks the caller may read, paged                             | yes       | -           |
-| `deck_outline`      | Compact read of a deck, paged                                | yes       | -           |
+| `slide_list`        | Map of a deck: one short record per slide, paged             | yes       | -           |
+| `deck_find`         | Places of a deck where a text occurs, paged                  | yes       | -           |
+| `deck_outline`      | Text and data of slides, all or those named, paged           | yes       | -           |
 | `deck_apply`        | The only way to change a deck: an atomic batch of operations | no        | yes         |
 | `deck_delete`       | Delete a deck and its assets                                 | no        | yes         |
 | `deck_import`       | New deck from a `.pptx` file                                 | no        | no          |
 | `deck_export`       | Deck to `.pptx`, into the workspace or inline                | no        | yes         |
-| `slide_get`         | Full canonical JSON of one slide                             | yes       | -           |
+| `slide_get`         | Canonical JSON of one slide, or of some of its elements      | yes       | -           |
 | `slide_render`      | HTML of one slide                                            | yes       | -           |
 | `asset_add`         | Put a picture into the deck's asset catalogue                | no        | no          |
 
@@ -69,6 +71,13 @@ named, and without a workspace `deck_import`, `asset_add` and `deck_export` desc
 inline file instead of file references. Published JSON Schemas avoid what not every validator reads:
 no Unicode classes (`\p{…}`) in patterns and no safe-integer bounds; the server enforces those rules
 itself.
+
+The reading tools go from short to full, and a result costs the agent context in that order:
+`slide_list` (about 150 characters per slide: id, position, layout, title, element counts),
+`deck_find` (about 150 per match), `deck_outline` (about 1000 per slide; `slideIds` reads only the
+named slides, `notes: false` leaves notes out), `slide_get` (2000 to 5000 per slide; `elementIds`
+returns only the named elements). `deck_create` and `deck_apply` do not echo the text they were
+sent: for every added or changed slide they return the same short record as `slide_list`.
 
 `deck_export` is marked destructive because `overwrite` replaces a file. Every tool has
 `openWorldHint: false`: the server never reaches out to the network. Unknown top-level argument keys
@@ -90,7 +99,9 @@ template.
 1. `template_describe`: layout names and slots (`*` marks required slots in the `deck_create` description).
 2. `deck_create` `{ "title": "Q3" }` returns `deckId`, `revision: 1`.
 3. `deck_apply` with a batch of operations.
-4. `deck_outline` to read the result back; `slide_get` for one slide in full.
+4. `slide_list` to check the result. In a deck the agent did not build: `slide_list` for the map,
+   `deck_find` for a text, `deck_outline` with `slideIds` for the slides to change, `slide_get` for
+   geometry and style.
 5. `deck_export` `{ "deckId": "d_..." }`.
 
 A batch (`ops`: 1 to 1000 operations, applied atomically, see `schema_get` for the full schema):
@@ -134,6 +145,21 @@ through; their paths count from the `ops` array:
   }
 }
 ```
+
+## Skills
+
+Tool descriptions say how to call the tools, not how to make a good deck. The repository carries
+four [Agent Skills](https://agentskills.io) for that in [`skills/`](../../skills): building a deck
+(`lilideck-create-deck`), charts and tables (`lilideck-charts-tables`), backgrounds and decoration
+(`lilideck-backgrounds-decor`) and changing a deck (`lilideck-edit-deck`). Install them into the
+client next to the server entry, for Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R skills/lilideck-* ~/.claude/skills/
+```
+
+Their examples are literal tool calls that `test/skills.test.ts` replays against the server, so
+they stay true to the tools. See [`skills/README.md`](../../skills/README.md).
 
 ## Embedding
 
@@ -372,7 +398,9 @@ authenticate: ({ authInfo }) => {
 
 The core's own limits (`importLimits`, `assetGate.limits`) act independently and report with their
 own `limit/*` and `asset/*` codes. Other bounds: 1 to 1000 operations per batch, `deck_list` `limit`
-1 to 50 (default 20), `deck_outline` `limit` 1 to 200 (default 50), `file` 1 to 1024 characters,
+1 to 50 (default 20), `deck_outline` `limit` 1 to 200 (default 50) and `slideIds` up to 200 ids,
+`slide_list` `limit` 1 to 200 (default 200), `deck_find` `query` 1 to 200 characters and `limit`
+1 to 100 (default 20), `slide_get` `elementIds` up to 100 ids, `file` 1 to 1024 characters,
 a `template` name up to 64 characters (the core's label length); a longer value is
 `mcp/invalid-arguments`, so that no error grows with an echoed argument.
 
@@ -386,6 +414,7 @@ a `template` name up to 64 characters (the core's label length); a longer value 
 | `mcp/hook-rejected`      | `beforeTool` rejected the call                                    |
 | `mcp/deck-not-found`     | no deck with this id                                              |
 | `mcp/slide-not-found`    | the deck has no such slide                                        |
+| `mcp/element-not-found`  | the slide has no such element                                     |
 | `mcp/template-not-found` | no template with this name on the server                          |
 | `mcp/file-not-found`     | the workspace returned no file for the reference                  |
 | `mcp/file-exists`        | file exists and `overwrite` is not set                            |

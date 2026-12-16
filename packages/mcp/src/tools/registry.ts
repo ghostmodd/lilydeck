@@ -8,11 +8,13 @@ import { deckApply } from "./deck_apply.ts";
 import { deckCreate } from "./deck_create.ts";
 import { deckDelete } from "./deck_delete.ts";
 import { deckExport } from "./deck_export.ts";
+import { deckFind } from "./deck_find.ts";
 import { deckImport } from "./deck_import.ts";
 import { deckList } from "./deck_list.ts";
 import { deckOutline } from "./deck_outline.ts";
 import { schemaGet } from "./schema_get.ts";
 import { slideGet } from "./slide_get.ts";
+import { slideList } from "./slide_list.ts";
 import { slideRender } from "./slide_render.ts";
 import { templateDescribe } from "./template_describe.ts";
 
@@ -21,6 +23,8 @@ export const TOOLS: readonly ToolDefinition[] = Object.freeze([
   schemaGet,
   deckCreate,
   deckList,
+  slideList,
+  deckFind,
   deckOutline,
   deckApply,
   deckDelete,

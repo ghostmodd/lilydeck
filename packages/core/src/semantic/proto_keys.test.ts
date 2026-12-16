@@ -33,6 +33,23 @@ describe("F1 / S-L1: __proto__ keys in semantic inputs", () => {
     );
   });
 
+  it("F1: updateElement set with an own __proto__ key or segment is an error at the key", () => {
+    const built = apply(deck(), [{ op: "addSlide", layout: "title", slots: { title: "Hi" } }], {
+      template: defaultTemplate,
+    });
+    if (!built.ok) throw new Error("setup");
+    const update = (set: string) =>
+      apply(
+        built.value.deck,
+        JSON.parse(`[{"op":"updateElement","element":"e1","set":${set}}]`) as Op[],
+      );
+    const own = update('{"__proto__":{"x":1}}');
+    expect(own.ok).toBe(false);
+    expect(codes(own.diagnostics)).toEqual(["op/invalid /0/set/__proto__"]);
+    const segment = update('{"/__proto__/x":1}');
+    expect(codes(segment.diagnostics)).toEqual(["op/invalid-path /0/set/~1__proto__~1x"]);
+  });
+
   it("F1: context.assets with an own __proto__ key is schema/invalid-value at /assets/__proto__", () => {
     const result = apply(deck(), [], { assets: JSON.parse('{"__proto__":{"evil":1}}') });
     expect(result.ok).toBe(false);

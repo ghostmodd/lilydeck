@@ -1,6 +1,7 @@
 /**
  * 14-mcp.md, `deck_outline`: pages under `maxResultChars`, every slide exactly once,
- * `assets` only of the page, an oversized slide as `{ id, omitted: true }`.
+ * `assets` only of the page, an oversized slide as `{ id, omitted: true }`; `slideIds`
+ * narrows the read to the named slides and `notes: false` leaves speaker notes out.
  */
 import { admitAsset, createDeck, type AssetMeta, type Deck } from "lilideck";
 import { apply, defaultTemplate } from "lilideck/semantic";
@@ -144,6 +145,92 @@ describe("deck_outline", () => {
     expect(second.slides[0]).toEqual({ id: "s2", omitted: true });
     expect(second.slides.map((slide: { id: string }) => slide.id)).toEqual(["s2", "s3"]);
     expect(second.nextOffset).toBeUndefined();
+  });
+
+  it("reads only the slides named in slideIds, in deck order, with the assets of those slides", async () => {
+    const store = createMemoryDeckStore();
+    const [a, b] = [await picture(1), await picture(2)];
+    const imageSlide = (asset: string) => ({
+      op: "addSlide",
+      layout: "image-text",
+      slots: { title: "Picture", image: { asset, alt: "A picture" } },
+    });
+    const deckId = await seed(
+      store,
+      [textSlide(1), imageSlide(a.ref.id), textSlide(3), imageSlide(b.ref.id), textSlide(5)],
+      [a, b],
+    );
+    const s = await open({ store });
+    const all = expectOk(await s.call("deck_outline", { deckId }));
+    const page = expectOk(await s.call("deck_outline", { deckId, slideIds: ["s4", "s1", "s4"] }));
+    expect(page.slides).toEqual([all.slides[0], all.slides[3]]);
+    expect(page).toMatchObject({ deckId, revision: 1, slideCount: 5 });
+    expect(Object.keys(page.assets)).toEqual([b.ref.id]);
+    expect(page.nextOffset).toBeUndefined();
+  });
+
+  it("counts offset and limit inside the slides named in slideIds", async () => {
+    const store = createMemoryDeckStore();
+    const deckId = await seed(
+      store,
+      Array.from({ length: 10 }, (_, i) => textSlide(i)),
+    );
+    let s = await open({ store });
+    const slideIds = ["s2", "s4", "s6", "s8"];
+    const ids = (page: Record<string, unknown>) =>
+      (page.slides as { id: string }[]).map((slide) => slide.id);
+    const first = expectOk(await s.call("deck_outline", { deckId, slideIds, limit: 3 }));
+    expect(ids(first)).toEqual(["s2", "s4", "s6"]);
+    expect(first.nextOffset).toBe(3);
+    const rest = expectOk(await s.call("deck_outline", { deckId, slideIds, limit: 3, offset: 3 }));
+    expect(ids(rest)).toEqual(["s8"]);
+    expect(rest.nextOffset).toBeUndefined();
+    const past = expectOk(await s.call("deck_outline", { deckId, slideIds, offset: 4 }));
+    expect(past).toMatchObject({ slides: [], assets: {}, slideCount: 10 });
+    await s.close();
+
+    // Under a small maxResultChars the selection is paged like the whole deck.
+    s = await open({ store, limits: { maxResultChars: 600 } });
+    const seen: string[] = [];
+    let offset: number | undefined = 0;
+    let pages = 0;
+    while (offset !== undefined) {
+      const page = expectOk(await s.call("deck_outline", { deckId, slideIds, offset }));
+      seen.push(...ids(page));
+      offset = page.nextOffset;
+      pages++;
+    }
+    expect(pages).toBeGreaterThan(1);
+    expect(seen).toEqual(slideIds);
+  });
+
+  it("a slide id the deck does not have is mcp/slide-not-found", async () => {
+    const store = createMemoryDeckStore();
+    const deckId = await seed(store, [textSlide(1)]);
+    const s = await open({ store });
+    const error = expectError(
+      await s.call("deck_outline", { deckId, slideIds: ["s1", "s99"] }),
+      "mcp/slide-not-found",
+    );
+    expect(error.data).toEqual({ slideId: "s99" });
+    expectError(await s.call("deck_outline", { deckId, slideIds: [] }), "mcp/invalid-arguments");
+  });
+
+  it("notes: false leaves speaker notes out and nothing else", async () => {
+    const store = createMemoryDeckStore();
+    const noted = { ...textSlide(1), notes: "Say this aloud." };
+    const deckId = await seed(store, [noted, textSlide(2)]);
+    const s = await open({ store });
+    const full = expectOk(await s.call("deck_outline", { deckId }));
+    expect(full.slides[0].notes).toBe("Say this aloud.");
+    for (const args of [{ notes: false }, { notes: false, slideIds: ["s1", "s2"] }]) {
+      const bare = expectOk(await s.call("deck_outline", { deckId, ...args }));
+      const { notes: _notes, ...first } = full.slides[0];
+      expect(bare.slides).toEqual([first, full.slides[1]]);
+    }
+    expect(expectOk(await s.call("deck_outline", { deckId, notes: true })).slides).toEqual(
+      full.slides,
+    );
   });
 
   it("an unknown deck is mcp/forbidden under ownerPolicy and mcp/deck-not-found when allowed", async () => {

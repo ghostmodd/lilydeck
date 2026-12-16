@@ -61,6 +61,9 @@ const imageDeck = () =>
     ]),
   ).deck;
 const shape = (deck: Deck, s: number, e: number) => deck.slides[s]!.elements[e] as ShapeElement;
+/** The title shape of the first slide. */
+const title = (deck: Deck) =>
+  deck.slides[0]!.elements.find((e) => e.slot === "title") as ShapeElement;
 
 describe("04: apply — the spec example", () => {
   it("04: the example without the chart slide applies to an empty deck without errors and warnings; the result passes validate", () => {
@@ -698,6 +701,178 @@ describe("04: element operations", () => {
     expect(
       errors(run(exampleDeck(), [{ op: "updateElement", element: "e1", set: { w: -5 } }])),
     ).toEqual(["op/invalid /0/set/w"]);
+  });
+
+  it("04: updateElement with a pointer changes one place and keeps the rest of the field", () => {
+    const deck = exampleDeck();
+    const before = title(deck);
+    const result = value(
+      run(deck, [
+        {
+          op: "updateElement",
+          element: before.id,
+          set: {
+            "/text/paragraphs/0/runs/0/color": "#2563EB",
+            "/text/paragraphs/0/runs/0/text": "New title",
+            "/text/paragraphs/0/runs/0/italic": true,
+          },
+        },
+      ]),
+    ).deck;
+    const expected = structuredClone(before);
+    Object.assign(expected.text!.paragraphs[0]!.runs[0]!, {
+      color: "#2563EB",
+      text: "New title",
+      italic: true,
+    });
+    expect(title(result)).toEqual(expected);
+    expect(title(deck)).toEqual(before);
+  });
+
+  it("04: a pointer null removes an optional field and is a no-op for an absent one", () => {
+    const deck = exampleDeck();
+    const before = title(deck);
+    const result = value(
+      run(deck, [
+        {
+          op: "updateElement",
+          element: before.id,
+          set: { "/text/valign": null, "/text/paragraphs/0/runs/0/strike": null },
+        },
+      ]),
+    ).deck;
+    const { valign: _valign, ...text } = before.text!;
+    expect(title(result)).toEqual({ ...before, text });
+    expect(
+      errors(
+        run(deck, [
+          {
+            op: "updateElement",
+            element: before.id,
+            set: { "/text/paragraphs/0/runs/0/font": null },
+          },
+        ]),
+      ),
+    ).toEqual(["op/invalid /0/set/~1text~1paragraphs~10~1runs~10~1font"]);
+  });
+
+  it("04: a pointer through a missing place is op/path-not-found", () => {
+    const deck = exampleDeck();
+    const id = title(deck).id;
+    const fail = (key: string) =>
+      errors(run(deck, [{ op: "updateElement", element: id, set: { [key]: "#2563EB" } }]));
+    expect(fail("/text/paragraphs/9/runs/0/color")).toEqual([
+      "op/path-not-found /0/set/~1text~1paragraphs~19~1runs~10~1color",
+    ]);
+    expect(fail("/text/paragraphs/00/runs/0/color")).toEqual([
+      "op/path-not-found /0/set/~1text~1paragraphs~100~1runs~10~1color",
+    ]);
+    expect(fail("/text/paragraphs/0/runs/1")).toEqual([
+      "op/path-not-found /0/set/~1text~1paragraphs~10~1runs~11",
+    ]);
+    expect(fail("/text/paragraphs/0/runs/0/color/x")).toEqual([
+      "op/path-not-found /0/set/~1text~1paragraphs~10~1runs~10~1color~1x",
+    ]);
+    expect(fail("/fill/color")).toEqual(["op/path-not-found /0/set/~1fill~1color"]);
+  });
+
+  it("04: a malformed, appending, prototype or overlapping pointer is op/invalid-path", () => {
+    const deck = exampleDeck();
+    const id = title(deck).id;
+    const fail = (set: Record<string, unknown>) =>
+      errors(run(deck, [{ op: "updateElement", element: id, set }]));
+    expect(fail({ "/text/paragraphs/-": {} })).toEqual([
+      "op/invalid-path /0/set/~1text~1paragraphs~1-",
+    ]);
+    expect(fail({ "/text/~2": 1 })).toEqual(["op/invalid-path /0/set/~1text~1~02"]);
+    expect(fail({ "/text/__proto__/x": 1 })).toEqual([
+      "op/invalid-path /0/set/~1text~1__proto__~1x",
+    ]);
+    expect(fail({ text: null, "/text/valign": "top" })).toEqual([
+      "op/invalid-path /0/set/~1text~1valign",
+    ]);
+    expect(fail({ "/text/valign": "top", "/text": null })).toEqual([
+      "op/invalid-path /0/set/~1text",
+    ]);
+    expect(fail({ x: 1, "/x": 2 })).toEqual(["op/invalid-path /0/set/~1x"]);
+  });
+
+  it("04: a pointer field is checked like a top-level key", () => {
+    const deck = exampleDeck();
+    const id = title(deck).id;
+    const fail = (set: Record<string, unknown>) =>
+      errors(run(deck, [{ op: "updateElement", element: id, set }]));
+    expect(fail({ "/id": "e9" })).toEqual(["op/immutable-field /0/set/~1id"]);
+    expect(fail({ "/asset/x": ASSET })).toEqual(["op/invalid /0/set/~1asset~1x"]);
+    expect(fail({ "/": 1 })).toEqual(["op/invalid /0/set/~1"]);
+    expect(fail({ colour: "x", w: "wide" })).toEqual([
+      "op/invalid /0/set/colour",
+      "op/invalid /0/set/w",
+    ]);
+  });
+
+  it("04: schema problems inside a pointer value are reported inside its key", () => {
+    const deck = exampleDeck();
+    const id = title(deck).id;
+    expect(
+      errors(
+        run(deck, [
+          {
+            op: "updateElement",
+            element: id,
+            set: { "/text/paragraphs/0": { runs: [{ text: "x", size: 12, color: "#000000" }] } },
+          },
+        ]),
+      ),
+    ).toEqual(["op/invalid /0/set/~1text~1paragraphs~10/runs/0/font"]);
+    expect(
+      errors(
+        run(deck, [
+          { op: "updateElement", element: id, set: { "/text/paragraphs/0/runs/0/color": "blue" } },
+        ]),
+      ),
+    ).toEqual(["op/invalid /0/set/~1text~1paragraphs~10~1runs~10~1color"]);
+  });
+
+  it("04: a pointer that adds text may give text/overflow", () => {
+    const deck = exampleDeck();
+    const id = title(deck).id;
+    const result = run(deck, [
+      {
+        op: "updateElement",
+        element: id,
+        set: { "/text/paragraphs/0/runs/0/text": "x ".repeat(200) },
+      },
+    ]);
+    expect(codes(result.diagnostics)).toEqual(["text/overflow /0/set"]);
+  });
+
+  it("04: updateElement reports text that did not fit before only when its ratio grew", () => {
+    const words = (n: number) => "word ".repeat(n).trim();
+    const body = (text: string) => ({
+      paragraphs: [{ runs: [{ text, font: "Arial", size: 12, color: "#000000" }] }],
+    });
+    const blank = value(run(createDeck(), [{ op: "addSlide", layout: "blank" }])).deck;
+    const added = run(blank, [
+      { op: "addElement", slide: "s1", element: { ...rect, text: body(words(40)) } },
+    ]);
+    const before = added.diagnostics.find((d) => d.code === "text/overflow")!.data!.ratio;
+    expect(before).toBeGreaterThan(1.5);
+    const deck = value(added).deck;
+    const id = deck.slides[0]!.elements[0]!.id;
+    const text = (n: number) => [
+      { op: "updateElement", element: id, set: { "/text/paragraphs/0/runs/0/text": words(n) } },
+    ];
+    expect(run(deck, text(30)).diagnostics).toEqual([]);
+    expect(run(deck, [{ op: "updateElement", element: id, set: { x: 20 } }]).diagnostics).toEqual(
+      [],
+    );
+    const worse = run(deck, text(80)).diagnostics;
+    expect(codes(worse)).toEqual(["text/overflow /0/set"]);
+    expect(worse[0]!.data).toEqual({ ratio: expect.any(Number), before });
+    expect(worse[0]!.data!.ratio).toBeGreaterThan(before as number);
+    const whole = run(deck, [{ op: "updateElement", element: id, set: { text: body(words(80)) } }]);
+    expect(codes(whole.diagnostics)).toEqual(["text/overflow /0/set"]);
   });
 
   it("04: a canonical operation that adds text may give text/overflow but never changes the size", () => {

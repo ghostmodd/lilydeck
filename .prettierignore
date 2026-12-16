@@ -6,6 +6,7 @@ docs/
 .omc/
 .claude/
 .agents/
+skills/
 skills-lock.json
 CLAUDE.md
 packages/core/schema/

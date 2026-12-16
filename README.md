@@ -8,6 +8,7 @@
 | ------------------------------ | ----------------------------------------------------- |
 | [packages/core](packages/core) | пакет npm `lilideck`: ядро                            |
 | [packages/mcp](packages/mcp)   | пакет npm `lilideck-mcp`: MCP-сервер над ядром        |
+| [skills](skills)               | скиллы для агента, который работает с `lilideck-mcp`  |
 | [apps/preview](apps/preview)   | приложение предпросмотра на SvelteKit, не публикуется |
 | [tools/visual](tools/visual)   | визуальная регрессия: LibreOffice в Docker            |
 | [tools/browser](tools/browser) | браузерные тесты ядра в закреплённом Linux-контейнере |
@@ -78,12 +79,13 @@ pnpm --filter lilideck exec playwright install chromium
 
 ### Проверки и генерация
 
-| Команда                  | Действие                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `pnpm check:features`    | полнота фич по [контракту расширения](docs/spec/09-extensibility.md)                                   |
-| `pnpm check:diagnostics` | сверка кодов диагностик с реестром [10-diagnostics.md](docs/spec/10-diagnostics.md)                    |
-| `pnpm gen:schema`        | JSON Schema из схем Zod в `packages/core/schema/`; результат коммитится, CI проверяет, что он актуален |
-| `pnpm visual:cases`      | экспорт эталонных колод фич в `tools/visual/cases/*.pptx`                                              |
+| Команда                      | Действие                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm check:features`        | полнота фич по [контракту расширения](docs/spec/09-extensibility.md)                                   |
+| `pnpm check:diagnostics`     | сверка кодов диагностик с реестром [10-diagnostics.md](docs/spec/10-diagnostics.md)                    |
+| `pnpm gen:schema`            | JSON Schema из схем Zod в `packages/core/schema/`; результат коммитится, CI проверяет, что он актуален |
+| `pnpm visual:cases`          | экспорт эталонных колод фич в `tools/visual/cases/*.pptx`                                              |
+| `pnpm unpack <pptx> [папка]` | импорт pptx в `<папка>/deck.json` и `<папка>/assets/<id>.<ext>`; пути — от корня репозитория           |
 
 ## packages/mcp — `lilideck-mcp`
 

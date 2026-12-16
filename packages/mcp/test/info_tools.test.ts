@@ -46,6 +46,7 @@ describe("template_describe", () => {
       frame: { w: 420, h: 368 },
     });
     expect(image).not.toHaveProperty("role");
+    expect(one.templates[0].theme).toEqual(defaultTemplate.theme);
   });
 
   it("an unknown template is mcp/template-not-found", async () => {

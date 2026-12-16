@@ -1,15 +1,11 @@
 /**
- * Outline pieces of tool results (14-mcp.md, `deck_create`, `deck_apply`, `deck_outline`).
- * A slide counts as changed when its canonical form differs from the previous one; the
- * serializations are compared, the normal form makes them unambiguous.
+ * Pieces of tool results (14-mcp.md, `deck_apply`, `deck_outline`): which slides a batch
+ * changed, which of its diagnostics concern it and which assets a page of the outline
+ * refers to. A slide counts as changed when
+ * its canonical form differs from the previous one; the serializations are compared, the
+ * normal form makes them unambiguous.
  */
-import { outline, type Deck, type Outline, type OutlineSlide } from "lilideck";
-
-/** Outline of the slides with the given ids, in deck order; all slides without `ids`. */
-export function outlineSlides(deck: Deck, ids?: ReadonlySet<string>): OutlineSlide[] {
-  const slides = outline(deck).slides;
-  return ids === undefined ? slides : slides.filter((slide) => ids.has(slide.id));
-}
+import type { Deck, Outline } from "lilideck";
 
 /** Slides added or changed by `after` (in its order) and slides it removed (in `before` order). */
 export function changedSlides(before: Deck, after: Deck): { changed: string[]; removed: string[] } {
@@ -21,6 +17,23 @@ export function changedSlides(before: Deck, after: Deck): { changed: string[]; r
       .map((slide) => slide.id),
     removed: before.slides.filter((slide) => !present.has(slide.id)).map((slide) => slide.id),
   };
+}
+
+/**
+ * The diagnostics of a batch that concern it (14-mcp.md, `deck_apply`): a diagnostic of
+ * the final check of the deck that points into a slide the batch neither added nor changed
+ * was there before the batch and is dropped; all others are kept.
+ */
+export function batchDiagnostics<D extends { path?: string }>(
+  diagnostics: readonly D[],
+  after: Deck,
+  changed: readonly string[],
+): D[] {
+  const touched = new Set(changed);
+  return diagnostics.filter(({ path }) => {
+    const [, root, index] = path?.split("/") ?? [];
+    return root !== "slides" || touched.has(after.slides[Number(index)]?.id ?? "");
+  });
 }
 
 /**

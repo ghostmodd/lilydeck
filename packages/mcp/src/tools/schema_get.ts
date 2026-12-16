@@ -34,8 +34,8 @@ export const schemaGet = defineTool({
   description:
     "Returns the JSON Schema (draft 2020-12) of a core document: 'ops' for the full " +
     "operation syntax, 'deck' for canonical slides and elements, 'template'. Call it when " +
-    "you need canonical operations (addElement, updateElement) beyond the cheat sheet of " +
-    "deck_apply.",
+    "you need an element field or limit that the Elements section of deck_apply does not " +
+    "name. The schema gives structure only; the chart rules are in deck_apply.",
   action: "info:read",
   annotations: { readOnlyHint: true, idempotentHint: true },
   input: Input,

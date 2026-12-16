@@ -110,6 +110,8 @@ export const DIAGNOSTIC_CODES = {
   "op/template-mismatch": { severity: "error" },
   "op/index-out-of-range": { severity: "error" },
   "op/immutable-field": { severity: "error" },
+  "op/invalid-path": { severity: "error" },
+  "op/path-not-found": { severity: "error" },
   "op/slot-overflow": { severity: "warning" },
   "op/slot-unfilled": { severity: "info" },
 

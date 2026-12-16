@@ -322,7 +322,7 @@ describe("statelessness", () => {
       expect(response.headers.get("content-type")).toBe("application/json");
       expect(response.headers.get("mcp-session-id")).toBeNull();
       const body = (await response.json()) as { result: { tools: unknown[] } };
-      expect(body.result.tools).toHaveLength(12);
+      expect(body.result.tools).toHaveLength(14);
     }
     expect(spy).toHaveBeenCalledTimes(3);
     expect(new Set(spy.mock.contexts).size).toBe(3);

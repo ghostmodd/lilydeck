@@ -45,7 +45,8 @@
     "check:features": "node scripts/check_features.ts",
     "check:diagnostics": "node scripts/check_diagnostics.ts",
     "gen:schema": "node scripts/gen_schema.ts",
-    "visual:cases": "node --experimental-transform-types --no-warnings scripts/export_visual_cases.ts"
+    "visual:cases": "node --experimental-transform-types --no-warnings scripts/export_visual_cases.ts",
+    "unpack": "node --experimental-transform-types --no-warnings scripts/unpack_pptx.ts"
   },
   "dependencies": {
     "fflate": "0.8.3",

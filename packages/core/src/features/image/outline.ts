@@ -19,4 +19,7 @@ export const imageOutliner: FeatureOutliner<ImageElement, ImageOutline> = {
       },
     };
   },
+  texts(element) {
+    return element.alt === undefined ? [] : [{ path: "/alt", text: element.alt }];
+  },
 };

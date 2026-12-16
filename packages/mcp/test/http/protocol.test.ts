@@ -56,7 +56,7 @@ describe.each(ERAS)("%s era", (era) => {
     );
 
     const listed = await c.client.listTools();
-    expect(listed.tools).toHaveLength(12);
+    expect(listed.tools).toHaveLength(14);
     const created = expectOk(await c.call("deck_create", { title: "Q3" }));
     expect(created.revision).toBe(1);
     const outline = expectOk(await c.call("deck_outline", { deckId: created.deckId }));

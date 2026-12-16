@@ -8,6 +8,8 @@ export const TOOL_NAMES = Object.freeze([
   "schema_get",
   "deck_create",
   "deck_list",
+  "slide_list",
+  "deck_find",
   "deck_outline",
   "deck_apply",
   "deck_delete",

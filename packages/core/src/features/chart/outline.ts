@@ -48,6 +48,8 @@ export interface ChartOutline {
 const optional = <K extends string, V>(key: K, value: V | undefined) =>
   (value === undefined ? {} : { [key]: value }) as { [P in K]?: V };
 
+const AXIS_TITLES = ["categoryAxisTitle", "valueAxisTitle", "secondaryAxisTitle"] as const;
+
 /**
  * The legend is always given: an element without one projects as `"none"`, because
  * `setSlot` would otherwise put the creation default back (04-semantic.md, Outline).
@@ -89,5 +91,18 @@ export const chartOutliner: FeatureOutliner<ChartElement, ChartOutline> = {
           ? { chart: "line", ...base, ...axes }
           : { chart: "pie", ...base };
     return { id: element.id, type: "chart", chart };
+  },
+  /** The title, the categories, the series names and the axis titles. */
+  texts(element) {
+    const titled = (key: "title" | (typeof AXIS_TITLES)[number]) => {
+      const text = element[key];
+      return text === undefined ? [] : [{ path: `/${key}`, text }];
+    };
+    return [
+      ...titled("title"),
+      ...element.categories.map((text, i) => ({ path: `/categories/${i}`, text })),
+      ...element.series.map((s, i) => ({ path: `/series/${i}/name`, text: s.name })),
+      ...AXIS_TITLES.flatMap(titled),
+    ];
   },
 };

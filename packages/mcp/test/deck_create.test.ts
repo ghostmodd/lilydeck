@@ -1,12 +1,13 @@
 /**
- * 14-mcp.md, `deck_create` and its criteria: a rejected batch creates nothing, an unknown
+ * 14-mcp.md, `deck_create` and its criteria: the result summarizes the created slides
+ * without their text, a rejected batch creates nothing, an unknown
  * template is `mcp/template-not-found`, a state-changing tool never fails because of size,
  * and diagnostics above `maxDiagnostics` come errors first.
  */
-import { outline } from "lilideck";
 import { defaultTemplate } from "lilideck/semantic";
 import { afterEach, describe, expect, it } from "vitest";
 import { createMemoryDeckStore } from "../src/stores/memory_deck_store.ts";
+import { slideSummaries } from "../src/tools/support/summary.ts";
 import type { DeckChangeEvent, LilideckMcpOptions } from "../src/types.ts";
 import { semanticExampleOps } from "./support/fixtures.ts";
 import {
@@ -57,7 +58,14 @@ describe("deck_create", () => {
         owner: "anonymous",
       });
       expect(record?.deck.size).toEqual(defaultTemplate.size);
-      expect(value.slides).toEqual(JSON.parse(JSON.stringify(outline(record!.deck).slides)));
+      // A short record per created slide, not the text the agent has just sent.
+      expect(value.slides).toEqual(slideSummaries(record!.deck));
+      expect(value.slides).toMatchObject([
+        { id: "s1", index: 0, layout: "title", title: "Итоги третьего квартала" },
+        { id: "s2", index: 1, layout: "title-content", title: "Главное", notes: true },
+      ]);
+      expect(JSON.stringify(value)).not.toContain("Выручка выросла");
+      expect(JSON.stringify(value)).not.toContain("Начать с выручки");
       expect(events).toHaveLength(1);
       expect(events[0]).toMatchObject({
         type: "created",

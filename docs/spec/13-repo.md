@@ -13,7 +13,7 @@ packages/
       index.ts                — точка входа `lilideck`
       schema/                 — схемы Zod общих типов: колода, слайд, текст, цвет
       features/
-        index.ts              — реестр схем и проекций outline
+        index.ts              — реестр схем, проекций outline и мест с текстом
         shape/  image/  table/  chart/
                               — schema.ts, import.ts, export.ts, render.ts, outline.ts, fixtures/
       assets/                 — ворота, обходчики PNG, JPEG, GIF, хранилище в памяти
@@ -24,7 +24,7 @@ packages/
         inline_markdown/      — разбор и сериализация
         units.ts              — пересчёт единиц
         crc32.ts  macrotask.ts
-      validate.ts  normalize.ts  outline.ts  create_deck.ts
+      validate.ts  normalize.ts  outline.ts  texts.ts  create_deck.ts
       import/                 — точка входа `lilideck/import`
       export/                 — точка входа `lilideck/export`
       render/                 — точка входа `lilideck/render`
@@ -44,11 +44,13 @@ apps/
   preview/                    — приложение предпросмотра, не публикуется
 tools/
   visual/                     — обвязка LibreOffice в Docker, не публикуется
+  skill_trials/               — пробные прогоны агента со скиллами: вызов инструмента собранного сервера и лист слайдов колоды
+skills/                       — скиллы для агента, который работает с `lilideck-mcp`, см. [14-mcp.md](14-mcp.md#скиллы-для-агента)
 docs/
   spec/                       — эта спецификация
 ```
 
-Имена папок — в `snake_case`. Весь код — на TypeScript, файлов `.js` в исходниках нет.
+Имена папок — в `snake_case`; исключение — папки скиллов в `skills/`, их имена задаёт формат скиллов. Весь код — на TypeScript, файлов `.js` в исходниках нет.
 
 ## Точки входа
 
@@ -56,7 +58,7 @@ docs/
 
 | Точка входа | Что экспортирует | Зависимости времени выполнения |
 |---|---|---|
-| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `createMemoryAssetStore`, ворота `admitAsset` и сверка `compareAssetRef` для хранилищ хоста, типы диагностик | `zod` |
+| `lilideck` | типы и схемы, `validate`, `normalize`, `createDeck`, `outline`, `texts`, `createMemoryAssetStore`, ворота `admitAsset` и сверка `compareAssetRef` для хранилищ хоста, типы диагностик | `zod` |
 | `lilideck/import` | `importPptx` | `zod`, `fflate`, `sax` |
 | `lilideck/export` | `exportPptx` | `zod`, `fflate` |
 | `lilideck/render` | `renderSlide` | `zod` |
@@ -73,7 +75,7 @@ MCP-сервер — второй пакет, `lilideck-mcp`, с точками 
 
 | Модуль | Может импортировать |
 |---|---|
-| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `internal/ooxml/`, `internal/text/`, `internal/crc32.ts`, `internal/macrotask.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts`, `create_deck.ts` | только модули корня |
+| корень: `schema/`, `diagnostics/`, `assets/`, `internal/inline_markdown`, `internal/units.ts`, `internal/ooxml/`, `internal/text/`, `internal/crc32.ts`, `internal/macrotask.ts`, `features/*/schema.ts`, `features/*/outline.ts`, `validate.ts`, `normalize.ts`, `outline.ts`, `texts.ts`, `create_deck.ts` | только модули корня |
 | `import/` | корень, `internal/zip`, `internal/xml`, `features/*/import.ts` |
 | `export/` | корень, `internal/zip`, `internal/xml`, `features/*/export.ts` |
 | `render/` | корень, `features/*/render.ts` |

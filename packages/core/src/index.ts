@@ -1,7 +1,8 @@
 /**
  * Entry point `lilideck` (13-repo.md): types and schemas, `validate`, `normalize`,
  * `createDeck`, `createMemoryAssetStore`, the asset gate `admitAsset` with
- * `compareAssetRef` for host stores (02-assets.md), `outline` (04-semantic.md), diagnostics.
+ * `compareAssetRef` for host stores (02-assets.md), `outline` and `texts` (04-semantic.md),
+ * diagnostics.
  */
 export { validate } from "./validate.ts";
 export { normalize } from "./normalize.ts";
@@ -9,6 +10,8 @@ export { createDeck } from "./create_deck.ts";
 export type { CreateDeckOptions } from "./create_deck.ts";
 export { outline } from "./outline.ts";
 export type { Outline, OutlineSlide, OutlineSlotValue } from "./outline.ts";
+export { texts } from "./texts.ts";
+export type { DeckText } from "./texts.ts";
 
 export * from "./schema/index.ts";
 export { ElementSchema, ELEMENT_TYPES } from "./features/index.ts";
