@@ -15,6 +15,13 @@
     "llm"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ghostmodd/lilydeck.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/ghostmodd/lilydeck#readme",
+  "bugs": "https://github.com/ghostmodd/lilydeck/issues",
   "type": "module",
   "sideEffects": false,
   "engines": {
